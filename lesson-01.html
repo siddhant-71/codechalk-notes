@@ -1,0 +1,55 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 1: What is C++? | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 1</div>
+<h1>What is C++?</h1><div class="sub">Programs, computers and the language they understand</div></div>
+<div class="big">A program is a list of steps in the right order. C++ is a language we use to write those steps.</div>
+<h2>Key points</h2><ol><li>A <b>computer</b> is a very fast machine that follows instructions <b>exactly</b>. It can't guess what you meant.</li><li>A <b>program</b> is a list of steps in the right <b>order</b>, like a tea recipe. Change the order and the result changes.</li><li>Inside, a computer only understands <b>machine code</b>: zeros and ones.</li><li>A <b>programming language</b> lets us write the steps in words. A <b>compiler</b> translates those words into machine code.</li><li><b>C++</b> was created by <b>Bjarne Stroustrup</b> at Bell Labs (work began in 1979; named C++ in 1983). It's used in games, web browsers, operating systems and apps that need to be fast.</li></ol><h2>Your first program</h2><div class="code"><div class="ctitle">hello.cpp</div><pre>#include &lt;iostream&gt;        // bring in the tools for printing
+using namespace std;       // so we can write cout instead of std::cout
+
+int main() {               // the program starts here
+    cout &lt;&lt; &quot;Hello, world!&quot;;   // print this text on the screen
+    return 0;              // &quot;all done, no problems&quot;
+}</pre></div><p class="out">Output: <code>Hello, world!</code></p><h2>The tea recipe as a program</h2><div class="code"><div class="ctitle">tea.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;1. Boil some water&quot; &lt;&lt; endl;      // endl = go to a new line
+    cout &lt;&lt; &quot;2. Put a tea bag in a cup&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;3. Pour the hot water&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;4. Wait two minutes&quot; &lt;&lt; endl;
+    return 0;
+}</pre></div><p>Lines run from <b>top to bottom</b>. Swap two lines and the steps print in the wrong order.</p><h2>The mistake almost every beginner makes</h2><div class="warn"><p>Forgetting the <b>semicolon</b> <code>;</code> at the end of a line:</p><div class="code"><pre>cout &lt;&lt; &quot;Hello, world!&quot;      // &lt;- missing ;
+return 0;</pre></div><p>The compiler says: <code>error: expected ';' before 'return'</code><br>Fix: put <code>;</code> after <code>"Hello, world!"</code>.</p></div><h2>Words to remember</h2><ul><li><b>Program</b>: steps for the computer, in order.</li><li><b>Machine code</b>: the zeros and ones a computer understands.</li><li><b>Source code</b>: the program you write, in a .cpp file.</li><li><b>Compiler</b>: translates source code into machine code.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li>Write the steps to make a sandwich, in order. What goes wrong if you swap step 1 and the last step?</li><li>Change the Hello program so it prints your own name.</li><li>Find the bug: <code>cout &lt;&lt; "Hi"</code> on one line, then <code>return 0;</code> on the next.</li></ol><div class="ans">Answers: 3: the semicolon is missing after "Hi".</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>

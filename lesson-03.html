@@ -1,0 +1,49 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3: What you need to run C++ | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 3</div>
+<h1>What you need to run C++</h1><div class="sub">Setting up a compiler and VS Code</div></div>
+<div class="big">You need 3 things: a place to write code, a compiler to translate it, and a terminal to run it.</div>
+<h2>The 3 things</h2><ol><li><b>Code editor</b>: where you type. We use <b>VS Code</b> (free), plus the <b>C/C++ extension</b> by Microsoft.</li><li><b>Compiler</b>: <b>g++</b>. It turns your code into a program.</li><li><b>Terminal</b>: the window where you type commands like <code>g++</code>.</li></ol><p class="tip"><b>Big confusion:</b> VS Code is <b>not</b> the compiler. It's only the editor. You must install g++ too.</p><h2>Install the compiler</h2><table><tr><th>Windows</th><th>Mac</th><th>Linux (Ubuntu)</th></tr><tr><td>Install <b>MSYS2</b>, open the <b>UCRT64</b> terminal and run:<br><code>pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain</code><br>Then add <code>C:\msys64\ucrt64\bin</code> to your <b>PATH</b>.</td><td><code>xcode-select --install</code><br>(here <code>g++</code> runs Apple's clang compiler)</td><td><code>sudo apt install g++</code></td></tr></table><p>Check it worked, in a <b>new</b> terminal: <code>g++ --version</code></p><h2>Your first program on your own computer</h2><div class="code"><div class="ctitle">main.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;Hello from my computer!&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;My C++ setup works!&quot; &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Save, compile, run</div><pre>$ g++ main.cpp -o hello
+$ ./hello              # Windows: .\hello.exe
+Hello from my computer!
+My C++ setup works!</pre></div><h2>Two mistakes almost every beginner makes</h2><div class="warn"><ol><li><b>Not saving the file.</b> A white dot on the tab means unsaved. Press <b>Ctrl+S</b> (Mac: Cmd+S) before compiling.</li><li><b>"'g++' is not recognized"</b> (or "command not found"). Fix: install the compiler, add <code>C:\msys64\ucrt64\bin</code> to PATH on Windows, then <b>close the terminal and open a new one</b>.</li></ol></div>
+<div class="practice"><h2>Try it yourself</h2><ol><li>Name the 3 things you need to run C++.</li><li>Make VS Code print 3 lines about you (your name, your city, your favourite food).</li><li>Your terminal says "'g++' is not recognized". What are the 3 things to check?</li></ol><div class="ans">Answers: 1: a code editor, a compiler (g++), a terminal. 3: the compiler is installed, the PATH is set (Windows), and you opened a new terminal.</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>

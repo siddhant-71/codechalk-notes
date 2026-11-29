@@ -1,0 +1,51 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: Your first C++ program | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 4</div>
+<h1>Your first C++ program</h1><div class="sub">The skeleton of a .cpp file, line by line</div></div>
+<div class="big">Almost every C++ program starts with the same skeleton. Learn it once and you'll use it forever.</div>
+<h2>The skeleton</h2><div class="code"><div class="ctitle">main.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;Hello from my computer!&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;My C++ setup works!&quot; &lt;&lt; endl;
+    return 0;
+}</pre></div><h2>Line by line</h2><table><tr><th>Line</th><th>What it means</th></tr><tr><td><code>#include &lt;iostream&gt;</code></td><td>Brings in the toolbox for input and output (printing).</td></tr><tr><td><code>using namespace std;</code></td><td><code>std</code> is the "family name" of the standard tools. This line lets us write <code>cout</code> instead of <code>std::cout</code>.</td></tr><tr><td><code>int main() {</code></td><td>Where every program starts. A program has <b>exactly one</b> main.</td></tr><tr><td><code>cout &lt;&lt; "..."</code></td><td>Prints the text in quotes on the screen.</td></tr><tr><td><code>endl</code></td><td>Ends the line, so the next text starts on a new line.</td></tr><tr><td><code>return 0;</code></td><td>Tells the computer "all done, no problems".</td></tr><tr><td><code>{ }</code></td><td>The walls of main. They always come in pairs.</td></tr></table><h2>Rules to remember</h2><ul><li>Lines inside main run from <b>top to bottom</b>.</li><li>Most lines end with a <b>semicolon</b> <code>;</code></li><li>C++ cares about <b>capital letters</b>: <code>cout</code> works, <code>Cout</code> doesn't.</li><li>Blank lines and indents are for humans. They make code easier to read.</li><li><code>// comment</code>: everything after <code>//</code> is a note for humans. The computer ignores it.</li></ul><h2>The same program with the full name</h2><div class="code"><div class="ctitle">full_name.cpp</div><pre>#include &lt;iostream&gt;
+
+int main() {
+    std::cout &lt;&lt; &quot;Hello from my computer!&quot; &lt;&lt; std::endl;
+    return 0;
+}</pre></div><h2>Two mistakes almost every beginner makes</h2><div class="warn"><ol><li><b>Capital letter:</b> <code>Cout</code> instead of <code>cout</code><br><code>error: 'Cout' was not declared in this scope</code></li><li><b>Missing semicolon</b> at the end of a line<br><code>error: expected ';' before 'cout'</code></li></ol></div>
+<div class="practice"><h2>Try it yourself</h2><ol><li>Write <code>my_intro.cpp</code> that prints two lines about you, with a <code>//</code> comment at the top.</li><li>What does <code>return 0;</code> tell the computer?</li><li>Find 2 bugs: <code>Cout &lt;&lt; "Hi" &lt;&lt; endl</code></li></ol><div class="ans">Answers: 2: the program finished with no problems. 3: Cout should be cout, and the semicolon is missing at the end.</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>
