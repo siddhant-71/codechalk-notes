@@ -1,0 +1,30 @@
+{
+ "n": 3,
+ "title": "What you need to run C++",
+ "sub": "Setting up a compiler and VS Code",
+ "big": "You need 3 things: a place to write code, a compiler to translate it, and a terminal to run it.",
+ "sections": [
+  {
+   "heading": "The 3 things",
+   "html": "<ol><li><b>Code editor</b>: where you type. We use <b>VS Code</b> (free), plus the <b>C/C++ extension</b> by Microsoft.</li><li><b>Compiler</b>: <b>g++</b>. It turns your code into a program.</li><li><b>Terminal</b>: the window where you type commands like <code>g++</code>.</li></ol><p class=\"tip\"><b>Big confusion:</b> VS Code is <b>not</b> the compiler. It's only the editor. You must install g++ too.</p>"
+  },
+  {
+   "heading": "Install the compiler",
+   "html": "<table><tr><th>Windows</th><th>Mac</th><th>Linux (Ubuntu)</th></tr><tr><td>Install <b>MSYS2</b>, open the <b>UCRT64</b> terminal and run:<br><code>pacman -S --needed base-devel mingw-w64-ucrt-x86_64-toolchain</code><br>Then add <code>C:\\msys64\\ucrt64\\bin</code> to your <b>PATH</b>.</td><td><code>xcode-select --install</code><br>(here <code>g++</code> runs Apple's clang compiler)</td><td><code>sudo apt install g++</code></td></tr></table><p>Check it worked, in a <b>new</b> terminal: <code>g++ --version</code></p>"
+  },
+  {
+   "heading": "Your first program on your own computer",
+   "html": "<div class=\"code\"><div class=\"ctitle\">main.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    cout &lt;&lt; &quot;Hello from my computer!&quot; &lt;&lt; endl;\n    cout &lt;&lt; &quot;My C++ setup works!&quot; &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Save, compile, run</div><pre>$ g++ main.cpp -o hello\n$ ./hello              # Windows: .\\hello.exe\nHello from my computer!\nMy C++ setup works!</pre></div>"
+  },
+  {
+   "heading": "Two mistakes almost every beginner makes",
+   "html": "<div class=\"warn\"><ol><li><b>Not saving the file.</b> A white dot on the tab means unsaved. Press <b>Ctrl+S</b> (Mac: Cmd+S) before compiling.</li><li><b>\"'g++' is not recognized\"</b> (or \"command not found\"). Fix: install the compiler, add <code>C:\\msys64\\ucrt64\\bin</code> to PATH on Windows, then <b>close the terminal and open a new one</b>.</li></ol></div>"
+  }
+ ],
+ "practice": [
+  "Name the 3 things you need to run C++.",
+  "Make VS Code print 3 lines about you (your name, your city, your favourite food).",
+  "Your terminal says \"'g++' is not recognized\". What are the 3 things to check?"
+ ],
+ "answers": "1: a code editor, a compiler (g++), a terminal. 3: the compiler is installed, the PATH is set (Windows), and you opened a new terminal."
+}

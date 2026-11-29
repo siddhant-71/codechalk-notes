@@ -1,0 +1,34 @@
+{
+ "n": 1,
+ "title": "What is C++?",
+ "sub": "Programs, computers and the language they understand",
+ "big": "A program is a list of steps in the right order. C++ is a language we use to write those steps.",
+ "sections": [
+  {
+   "heading": "Key points",
+   "html": "<ol><li>A <b>computer</b> is a very fast machine that follows instructions <b>exactly</b>. It can't guess what you meant.</li><li>A <b>program</b> is a list of steps in the right <b>order</b>, like a tea recipe. Change the order and the result changes.</li><li>Inside, a computer only understands <b>machine code</b>: zeros and ones.</li><li>A <b>programming language</b> lets us write the steps in words. A <b>compiler</b> translates those words into machine code.</li><li><b>C++</b> was created by <b>Bjarne Stroustrup</b> at Bell Labs (work began in 1979; named C++ in 1983). It's used in games, web browsers, operating systems and apps that need to be fast.</li></ol>"
+  },
+  {
+   "heading": "Your first program",
+   "html": "<div class=\"code\"><div class=\"ctitle\">hello.cpp</div><pre>#include &lt;iostream&gt;        // bring in the tools for printing\nusing namespace std;       // so we can write cout instead of std::cout\n\nint main() {               // the program starts here\n    cout &lt;&lt; &quot;Hello, world!&quot;;   // print this text on the screen\n    return 0;              // &quot;all done, no problems&quot;\n}</pre></div><p class=\"out\">Output: <code>Hello, world!</code></p>"
+  },
+  {
+   "heading": "The tea recipe as a program",
+   "html": "<div class=\"code\"><div class=\"ctitle\">tea.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    cout &lt;&lt; &quot;1. Boil some water&quot; &lt;&lt; endl;      // endl = go to a new line\n    cout &lt;&lt; &quot;2. Put a tea bag in a cup&quot; &lt;&lt; endl;\n    cout &lt;&lt; &quot;3. Pour the hot water&quot; &lt;&lt; endl;\n    cout &lt;&lt; &quot;4. Wait two minutes&quot; &lt;&lt; endl;\n    return 0;\n}</pre></div><p>Lines run from <b>top to bottom</b>. Swap two lines and the steps print in the wrong order.</p>"
+  },
+  {
+   "heading": "The mistake almost every beginner makes",
+   "html": "<div class=\"warn\"><p>Forgetting the <b>semicolon</b> <code>;</code> at the end of a line:</p><div class=\"code\"><pre>cout &lt;&lt; &quot;Hello, world!&quot;      // &lt;- missing ;\nreturn 0;</pre></div><p>The compiler says: <code>error: expected ';' before 'return'</code><br>Fix: put <code>;</code> after <code>\"Hello, world!\"</code>.</p></div>"
+  },
+  {
+   "heading": "Words to remember",
+   "html": "<ul><li><b>Program</b>: steps for the computer, in order.</li><li><b>Machine code</b>: the zeros and ones a computer understands.</li><li><b>Source code</b>: the program you write, in a .cpp file.</li><li><b>Compiler</b>: translates source code into machine code.</li></ul>"
+  }
+ ],
+ "practice": [
+  "Write the steps to make a sandwich, in order. What goes wrong if you swap step 1 and the last step?",
+  "Change the Hello program so it prints your own name.",
+  "Find the bug: <code>cout &lt;&lt; \"Hi\"</code> on one line, then <code>return 0;</code> on the next."
+ ],
+ "answers": "3: the semicolon is missing after \"Hi\"."
+}

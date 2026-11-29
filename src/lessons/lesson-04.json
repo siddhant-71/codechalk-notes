@@ -1,0 +1,34 @@
+{
+ "n": 4,
+ "title": "Your first C++ program",
+ "sub": "The skeleton of a .cpp file, line by line",
+ "big": "Almost every C++ program starts with the same skeleton. Learn it once and you'll use it forever.",
+ "sections": [
+  {
+   "heading": "The skeleton",
+   "html": "<div class=\"code\"><div class=\"ctitle\">main.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    cout &lt;&lt; &quot;Hello from my computer!&quot; &lt;&lt; endl;\n    cout &lt;&lt; &quot;My C++ setup works!&quot; &lt;&lt; endl;\n    return 0;\n}</pre></div>"
+  },
+  {
+   "heading": "Line by line",
+   "html": "<table><tr><th>Line</th><th>What it means</th></tr><tr><td><code>#include &lt;iostream&gt;</code></td><td>Brings in the toolbox for input and output (printing).</td></tr><tr><td><code>using namespace std;</code></td><td><code>std</code> is the \"family name\" of the standard tools. This line lets us write <code>cout</code> instead of <code>std::cout</code>.</td></tr><tr><td><code>int main() {</code></td><td>Where every program starts. A program has <b>exactly one</b> main.</td></tr><tr><td><code>cout &lt;&lt; \"...\"</code></td><td>Prints the text in quotes on the screen.</td></tr><tr><td><code>endl</code></td><td>Ends the line, so the next text starts on a new line.</td></tr><tr><td><code>return 0;</code></td><td>Tells the computer \"all done, no problems\".</td></tr><tr><td><code>{ }</code></td><td>The walls of main. They always come in pairs.</td></tr></table>"
+  },
+  {
+   "heading": "Rules to remember",
+   "html": "<ul><li>Lines inside main run from <b>top to bottom</b>.</li><li>Most lines end with a <b>semicolon</b> <code>;</code></li><li>C++ cares about <b>capital letters</b>: <code>cout</code> works, <code>Cout</code> doesn't.</li><li>Blank lines and indents are for humans. They make code easier to read.</li><li><code>// comment</code>: everything after <code>//</code> is a note for humans. The computer ignores it.</li></ul>"
+  },
+  {
+   "heading": "The same program with the full name",
+   "html": "<div class=\"code\"><div class=\"ctitle\">full_name.cpp</div><pre>#include &lt;iostream&gt;\n\nint main() {\n    std::cout &lt;&lt; &quot;Hello from my computer!&quot; &lt;&lt; std::endl;\n    return 0;\n}</pre></div>"
+  },
+  {
+   "heading": "Two mistakes almost every beginner makes",
+   "html": "<div class=\"warn\"><ol><li><b>Capital letter:</b> <code>Cout</code> instead of <code>cout</code><br><code>error: 'Cout' was not declared in this scope</code></li><li><b>Missing semicolon</b> at the end of a line<br><code>error: expected ';' before 'cout'</code></li></ol></div>"
+  }
+ ],
+ "practice": [
+  "Write <code>my_intro.cpp</code> that prints two lines about you, with a <code>//</code> comment at the top.",
+  "What does <code>return 0;</code> tell the computer?",
+  "Find 2 bugs: <code>Cout &lt;&lt; \"Hi\" &lt;&lt; endl</code>"
+ ],
+ "answers": "2: the program finished with no problems. 3: Cout should be cout, and the semicolon is missing at the end."
+}

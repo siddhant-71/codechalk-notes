@@ -1,0 +1,35 @@
+{
+ "n": 2,
+ "title": "How your C++ code runs",
+ "sub": "Compiler, linker and the final program",
+ "big": "Your code takes a short journey: it's prepared, translated, joined, and then run.",
+ "sections": [
+  {
+   "heading": "The journey, step by step",
+   "html": "<ol><li><b>Source code</b>: you write <code>main.cpp</code>. To the computer, it's just text.</li><li><b>Preprocessor</b>: handles lines starting with <code>#</code>. <code>#include &lt;iostream&gt;</code> pastes in the whole iostream file (our 7 lines become 36,000+).</li><li><b>Compiler</b>: checks the rules (like semicolons), then translates your code into an <b>object file</b>, <code>main.o</code>.</li><li><b>Linker</b>: joins <code>main.o</code> with the ready-made <b>standard library</b> code (like <code>cout</code>) into one <b>executable</b>.</li><li><b>Run</b>: the operating system loads the executable into memory and starts at <code>main</code>.</li></ol>"
+  },
+  {
+   "heading": "On a real computer",
+   "html": "<div class=\"code\"><div class=\"ctitle\">One step</div><pre>$ g++ main.cpp -o hello      # compile + link, make a program called &quot;hello&quot;\n$ ./hello                    # run it\nHello, world!</pre></div><div class=\"code\"><div class=\"ctitle\">Two steps (to see the linker on its own)</div><pre>$ g++ -c main.cpp            # compile only -&gt; main.o\n$ g++ main.o -o hello        # link -&gt; hello\n$ ./hello</pre></div>"
+  },
+  {
+   "heading": "Two kinds of errors",
+   "html": "<table><tr><th>Compile error</th><th>Linker error</th></tr><tr><td>Found by the <b>compiler</b>.<br>Example: a missing <code>;</code><br><code>error: expected ';' before 'return'</code></td><td>Found by the <b>linker</b>.<br>Example: <code>main</code> spelled <code>mian</code><br><code>undefined reference to `main'</code></td></tr></table>"
+  },
+  {
+   "heading": "The mistake almost every beginner makes",
+   "html": "<div class=\"warn\"><p>You change <code>\"Hello, world!\"</code> to <code>\"Hello, C++!\"</code>, run <code>./hello</code>... and it still says <b>Hello, world!</b></p><p>Why? You didn't compile again. The old program is still there. <b>Every time you change the code, run g++ again.</b></p></div>"
+  },
+  {
+   "heading": "Words to remember",
+   "html": "<ul><li><b>Object file</b> (<code>main.o</code>): your code in machine code, not ready to run yet.</li><li><b>Standard library</b>: ready-made tools that come with C++, like <code>cout</code>.</li><li><b>Executable</b>: the final program you can run.</li></ul>"
+  }
+ ],
+ "practice": [
+  "Put these in order: linker, source code, compiler, preprocessor, run.",
+  "Which tool complains about a missing semicolon: the compiler or the linker?",
+  "What file does <code>g++ -c main.cpp</code> make?",
+  "You edited your code but the output didn't change. What did you forget?"
+ ],
+ "answers": "1: source code, preprocessor, compiler, linker, run. 2: the compiler. 3: main.o. 4: to compile again with g++."
+}
