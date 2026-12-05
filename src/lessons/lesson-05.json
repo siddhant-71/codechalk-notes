@@ -1,0 +1,39 @@
+{
+ "n": 5,
+ "title": "Output and input: cout and cin",
+ "sub": "Make your program ask a question and hear your answer",
+ "big": "cout talks, and cin listens. Follow the arrows, and you follow the data.",
+ "sections": [
+  {
+   "heading": "Two pipes",
+   "html": "<ol><li><code>cout</code> (say <b>see-out</b>) is a pipe <b>out</b> to your screen. The c is for <b>character</b>.</li><li>The arrows <code>&lt;&lt;</code> push things into cout. They are called the <b>insertion operator</b> (insert = put in).</li><li>Join many pieces in one line with more arrows. Spaces go <b>inside the quotes</b>.</li><li>Text in quotes is printed exactly. No quotes = C++ does the maths: <code>\"2 + 3\"</code> prints <code>2 + 3</code>, but <code>2 + 3</code> prints <code>5</code>.</li><li>New line: <code>endl</code> or <code>\\n</code> inside the quotes. Both work.</li><li><code>cin</code> (say <b>see-in</b>) is a pipe <b>in</b> from your keyboard. Its arrows <code>&gt;&gt;</code> are the <b>extraction operator</b> (extract = take out).</li></ol><div class=\"code\"><div class=\"ctitle\">chain.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    cout &lt;&lt; &quot;Hi! &quot; &lt;&lt; &quot;I am Riya.&quot; &lt;&lt; endl;          // 2 pieces, one line\n    cout &lt;&lt; &quot;I am &quot; &lt;&lt; 12 &lt;&lt; &quot; years old.&quot; &lt;&lt; endl;  // a number needs no quotes\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Hi! I am Riya.\nI am 12 years old.</pre></div>"
+  },
+  {
+   "heading": "Ask, wait, reply",
+   "html": "<div class=\"code\"><div class=\"ctitle\">age.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int age;                      // a box called age, for a whole number\n    cout &lt;&lt; &quot;How old are you? &quot;;  // the prompt (space at the end)\n    cin &gt;&gt; age;                   // wait, then put the answer in age\n    cout &lt;&lt; &quot;Next year you will be &quot; &lt;&lt; age + 1 &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Run (you type 12)</div><pre>How old are you? 12\nNext year you will be 13</pre></div><p class=\"tip\">When the program reaches <code>cin</code>, it <b>stops and waits</b> until you type and press Enter.</p>"
+  },
+  {
+   "heading": "Follow the arrows",
+   "html": "<table><tr><th>Tool</th><th>Arrows</th><th>Where the data goes</th></tr><tr><td><code>cout</code></td><td><code>cout &lt;&lt; \"Hi\";</code></td><td>Arrows point <b>towards cout</b>. Text flows out to the screen.</td></tr><tr><td><code>cin</code></td><td><code>cin &gt;&gt; age;</code></td><td>Arrows point <b>away from cin</b>, into your box.</td></tr></table><p>A <b>variable</b> is a box with a name. <code>int</code> boxes hold whole numbers. <code>string</code> boxes hold text (add <code>#include &lt;string&gt;</code>).</p>"
+  },
+  {
+   "heading": "Text and two numbers",
+   "html": "<div class=\"code\"><div class=\"ctitle\">name.cpp</div><pre>#include &lt;iostream&gt;\n#include &lt;string&gt;                 // the toolbox for string\nusing namespace std;\n\nint main() {\n    string name;                  // a box for text\n    cout &lt;&lt; &quot;What is your name? &quot;;\n    cin &gt;&gt; name;                  // reads ONE word\n    cout &lt;&lt; &quot;Hi, &quot; &lt;&lt; name &lt;&lt; &quot;!&quot; &lt;&lt; endl;  // no quotes: what is IN the box\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Run</div><pre>What is your name? Riya\nHi, Riya!\nWhat is your name? Riya Sharma\nHi, Riya!</pre></div><p class=\"tip\"><b>cin stops at a space.</b> It reads one word, so Sharma is lost. To read a whole line, there is <code>getline</code>. We learn it later, in the lesson on strings.</p><div class=\"code\"><div class=\"ctitle\">sum.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int a;\n    int b;\n    cout &lt;&lt; &quot;Enter two numbers: &quot;;\n    cin &gt;&gt; a &gt;&gt; b;                // first number into a, second into b\n    cout &lt;&lt; &quot;Sum: &quot; &lt;&lt; a + b &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Run</div><pre>Enter two numbers: 4 6\nSum: 10</pre></div><p>You can also type 4, press Enter, then type 6. It works the same way.</p>"
+  },
+  {
+   "heading": "Two mistakes almost every beginner makes",
+   "html": "<div class=\"warn\"><ol><li><b>No prompt before cin.</b> The screen is blank and the program looks stuck. It is not stuck, it is waiting. Fix: always <code>cout</code> a question before <code>cin</code>.</li><li><b>Arrows the wrong way:</b> <code>cin &lt;&lt; age;</code><br><code>error: no match for 'operator&lt;&lt;' (operand types are 'std::istream' {aka 'std::basic_istream&lt;char&gt;'} and 'int')</code><br>Fix: <code>cin &gt;&gt; age;</code></li></ol></div>"
+  },
+  {
+   "heading": "Words to remember",
+   "html": "<ul><li><b>Output</b>: what comes out of the program (text on the screen).</li><li><b>Input</b>: what goes into the program (keys you type).</li><li><b>Prompt</b>: a question that tells the user what to type.</li><li><b>User</b>: the person who runs your program.</li><li><b>Variable</b>: a box with a name that keeps a value.</li><li><b>String</b>: a row of characters, like text in quotes.</li><li><b>Data</b>: information, like text or numbers.</li></ul>"
+  }
+ ],
+ "practice": [
+  "Write <code>talk.cpp</code>: ask the user's name and age, then print <code>Hi, &lt;name&gt;!</code> and their age in 10 years.",
+  "What does each line print? <code>cout &lt;&lt; \"4 + 4\";</code> and <code>cout &lt;&lt; 4 + 4;</code>",
+  "Find the bug: <code>cin &lt;&lt; age;</code>",
+  "You type <code>Riya Sharma</code> into <code>cin &gt;&gt; name;</code>. What is in the box?"
+ ],
+ "answers": "2: the first prints 4 + 4, the second prints 8. 3: the arrows point the wrong way; it should be cin &gt;&gt; age;. 4: only Riya. cin stops reading at a space."
+}

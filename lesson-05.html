@@ -1,0 +1,81 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5: Output and input: cout and cin | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 5</div>
+<h1>Output and input: cout and cin</h1><div class="sub">Make your program ask a question and hear your answer</div></div>
+<div class="big">cout talks, and cin listens. Follow the arrows, and you follow the data.</div>
+<h2>Two pipes</h2><ol><li><code>cout</code> (say <b>see-out</b>) is a pipe <b>out</b> to your screen. The c is for <b>character</b>.</li><li>The arrows <code>&lt;&lt;</code> push things into cout. They are called the <b>insertion operator</b> (insert = put in).</li><li>Join many pieces in one line with more arrows. Spaces go <b>inside the quotes</b>.</li><li>Text in quotes is printed exactly. No quotes = C++ does the maths: <code>"2 + 3"</code> prints <code>2 + 3</code>, but <code>2 + 3</code> prints <code>5</code>.</li><li>New line: <code>endl</code> or <code>\n</code> inside the quotes. Both work.</li><li><code>cin</code> (say <b>see-in</b>) is a pipe <b>in</b> from your keyboard. Its arrows <code>&gt;&gt;</code> are the <b>extraction operator</b> (extract = take out).</li></ol><div class="code"><div class="ctitle">chain.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;Hi! &quot; &lt;&lt; &quot;I am Riya.&quot; &lt;&lt; endl;          // 2 pieces, one line
+    cout &lt;&lt; &quot;I am &quot; &lt;&lt; 12 &lt;&lt; &quot; years old.&quot; &lt;&lt; endl;  // a number needs no quotes
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Hi! I am Riya.
+I am 12 years old.</pre></div><h2>Ask, wait, reply</h2><div class="code"><div class="ctitle">age.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age;                      // a box called age, for a whole number
+    cout &lt;&lt; &quot;How old are you? &quot;;  // the prompt (space at the end)
+    cin &gt;&gt; age;                   // wait, then put the answer in age
+    cout &lt;&lt; &quot;Next year you will be &quot; &lt;&lt; age + 1 &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Run (you type 12)</div><pre>How old are you? 12
+Next year you will be 13</pre></div><p class="tip">When the program reaches <code>cin</code>, it <b>stops and waits</b> until you type and press Enter.</p><h2>Follow the arrows</h2><table><tr><th>Tool</th><th>Arrows</th><th>Where the data goes</th></tr><tr><td><code>cout</code></td><td><code>cout &lt;&lt; "Hi";</code></td><td>Arrows point <b>towards cout</b>. Text flows out to the screen.</td></tr><tr><td><code>cin</code></td><td><code>cin &gt;&gt; age;</code></td><td>Arrows point <b>away from cin</b>, into your box.</td></tr></table><p>A <b>variable</b> is a box with a name. <code>int</code> boxes hold whole numbers. <code>string</code> boxes hold text (add <code>#include &lt;string&gt;</code>).</p><h2>Text and two numbers</h2><div class="code"><div class="ctitle">name.cpp</div><pre>#include &lt;iostream&gt;
+#include &lt;string&gt;                 // the toolbox for string
+using namespace std;
+
+int main() {
+    string name;                  // a box for text
+    cout &lt;&lt; &quot;What is your name? &quot;;
+    cin &gt;&gt; name;                  // reads ONE word
+    cout &lt;&lt; &quot;Hi, &quot; &lt;&lt; name &lt;&lt; &quot;!&quot; &lt;&lt; endl;  // no quotes: what is IN the box
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Run</div><pre>What is your name? Riya
+Hi, Riya!
+What is your name? Riya Sharma
+Hi, Riya!</pre></div><p class="tip"><b>cin stops at a space.</b> It reads one word, so Sharma is lost. To read a whole line, there is <code>getline</code>. We learn it later, in the lesson on strings.</p><div class="code"><div class="ctitle">sum.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a;
+    int b;
+    cout &lt;&lt; &quot;Enter two numbers: &quot;;
+    cin &gt;&gt; a &gt;&gt; b;                // first number into a, second into b
+    cout &lt;&lt; &quot;Sum: &quot; &lt;&lt; a + b &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Run</div><pre>Enter two numbers: 4 6
+Sum: 10</pre></div><p>You can also type 4, press Enter, then type 6. It works the same way.</p><h2>Two mistakes almost every beginner makes</h2><div class="warn"><ol><li><b>No prompt before cin.</b> The screen is blank and the program looks stuck. It is not stuck, it is waiting. Fix: always <code>cout</code> a question before <code>cin</code>.</li><li><b>Arrows the wrong way:</b> <code>cin &lt;&lt; age;</code><br><code>error: no match for 'operator&lt;&lt;' (operand types are 'std::istream' {aka 'std::basic_istream&lt;char&gt;'} and 'int')</code><br>Fix: <code>cin &gt;&gt; age;</code></li></ol></div><h2>Words to remember</h2><ul><li><b>Output</b>: what comes out of the program (text on the screen).</li><li><b>Input</b>: what goes into the program (keys you type).</li><li><b>Prompt</b>: a question that tells the user what to type.</li><li><b>User</b>: the person who runs your program.</li><li><b>Variable</b>: a box with a name that keeps a value.</li><li><b>String</b>: a row of characters, like text in quotes.</li><li><b>Data</b>: information, like text or numbers.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li>Write <code>talk.cpp</code>: ask the user's name and age, then print <code>Hi, &lt;name&gt;!</code> and their age in 10 years.</li><li>What does each line print? <code>cout &lt;&lt; "4 + 4";</code> and <code>cout &lt;&lt; 4 + 4;</code></li><li>Find the bug: <code>cin &lt;&lt; age;</code></li><li>You type <code>Riya Sharma</code> into <code>cin &gt;&gt; name;</code>. What is in the box?</li></ol><div class="ans">Answers: 2: the first prints 4 + 4, the second prints 8. 3: the arrows point the wrong way; it should be cin &gt;&gt; age;. 4: only Riya. cin stops reading at a space.</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>
