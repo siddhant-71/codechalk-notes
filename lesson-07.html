@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7: Data types: int, double, char, bool and string | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 7</div>
+<h1>Data types: int, double, char, bool and string</h1><div class="sub">Five kinds of boxes, and how to pick the right one</div></div>
+<div class="big">The data type says what kind of value a box holds. Pick the box that fits the value.</div>
+<h2>Key points</h2><ol><li>In <code>int age = 20;</code> the first word, <code>int</code>, is the <b>data type</b>. Data = values. Type = kind.</li><li>Like containers in a kitchen (egg tray, bottle, jar), each box is made for <b>one kind</b> of value.</li><li>The data type also tells the computer <b>how much space</b> the box needs.</li><li><b>Count</b> with <code>int</code>. <b>Measure</b> with <code>double</code>.</li><li>A <code>char</code> goes in <b>single quotes</b> <code>'A'</code>. A <code>string</code> goes in <b>double quotes</b> <code>"Riya"</code>.</li><li><code>true</code> and <code>false</code> have no quotes. <code>cout</code> prints them as <b>1</b> and <b>0</b>.</li></ol><h2>The five types</h2><table><tr><th>Type</th><th>What it holds</th><th>Example</th></tr><tr><td><code>int</code></td><td>Whole numbers: positive, negative or zero. Up to about two billion (2,147,483,647).</td><td><code>int students = 30;</code></td></tr><tr><td><code>double</code></td><td>Numbers with a decimal point. Write a dot, never a comma.</td><td><code>double price = 49.99;</code></td></tr><tr><td><code>char</code></td><td>Exactly one character: a letter, a digit or a sign.</td><td><code>char grade = 'A';</code></td></tr><tr><td><code>bool</code></td><td>Only <code>true</code> or <code>false</code>.</td><td><code>bool isOpen = true;</code></td></tr><tr><td><code>string</code></td><td>Text: many characters in a row. Needs <code>#include &lt;string&gt;</code>.</td><td><code>string name = "Riya";</code></td></tr></table><p class="tip">Why the name <b>double</b>? It has about double the space of an older type called <code>float</code>. In this course, we use double.</p><h2>int and double</h2><div class="code"><div class="ctitle">int.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int students = 30;       // a whole number
+    int temperature = -5;    // an int can be negative
+    cout &lt;&lt; students &lt;&lt; endl;
+    cout &lt;&lt; temperature &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>30
+-5</pre></div><div class="code"><div class="ctitle">double.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double price = 49.99;    // a dot, not a comma
+    double height = 1.75;
+    cout &lt;&lt; price &lt;&lt; endl;
+    cout &lt;&lt; height &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>49.99
+1.75</pre></div><h2>char and bool</h2><div class="code"><div class="ctitle">char.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char grade = 'A';        // one character, in single quotes
+    char size = 'M';
+    cout &lt;&lt; &quot;Grade: &quot; &lt;&lt; grade &lt;&lt; endl;
+    cout &lt;&lt; &quot;Size: &quot; &lt;&lt; size &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Grade: A
+Size: M</pre></div><div class="code"><div class="ctitle">bool.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    bool isOpen = true;      // no quotes around true
+    bool isRaining = false;
+    cout &lt;&lt; isOpen &lt;&lt; endl;
+    cout &lt;&lt; isRaining &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1
+0</pre></div><p>Inside the computer, true is kept as 1 and false as 0. <b>Tip:</b> start a bool name with <b>is</b>, like <code>isOpen</code>. It reads like a question.</p><h2>string</h2><div class="code"><div class="ctitle">string.cpp</div><pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name = &quot;Riya&quot;;    // text, in double quotes
+    string city = &quot;Delhi&quot;;
+    cout &lt;&lt; &quot;Hello, &quot; &lt;&lt; name &lt;&lt; endl;
+    cout &lt;&lt; name &lt;&lt; &quot; lives in &quot; &lt;&lt; city &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Hello, Riya
+Riya lives in Delhi</pre></div><p><code>'A'</code> is a char: exactly one character. <code>"A"</code> is a string: it can hold many characters (here just one).</p><h2>The whole shopping order</h2><div class="code"><div class="ctitle">order.cpp</div><pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string item = &quot;T-shirt&quot;;  // text
+    int quantity = 2;          // we count shirts
+    double price = 9.99;       // it has a dot
+    char size = 'M';           // one letter
+    bool isPaid = true;        // yes or no
+    cout &lt;&lt; item &lt;&lt; &quot;, size &quot; &lt;&lt; size &lt;&lt; endl;
+    cout &lt;&lt; quantity &lt;&lt; &quot; x &quot; &lt;&lt; price &lt;&lt; endl;
+    cout &lt;&lt; &quot;Paid: &quot; &lt;&lt; isPaid &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>T-shirt, size M
+2 x 9.99
+Paid: 1</pre></div><p><code>cin</code> works with every type. It fills the box you give it:</p><div class="code"><div class="ctitle">cin.cpp</div><pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    string name = &quot;&quot;;
+    double height = 0.0;
+    cout &lt;&lt; &quot;Your name: &quot;;
+    cin &gt;&gt; name;             // reads one word (up to the first space)
+    cout &lt;&lt; &quot;Your height: &quot;;
+    cin &gt;&gt; height;
+    cout &lt;&lt; name &lt;&lt; &quot; is &quot; &lt;&lt; height &lt;&lt; &quot; m tall&quot; &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Run</div><pre>Your name: Riya
+Your height: 1.62
+Riya is 1.62 m tall</pre></div><p class="tip">A phone number is all digits, but most programs use a <b>string</b>. You never do maths with it, and a ten digit number is often too big for an int.</p><h2>Two mistakes beginners make</h2><div class="warn"><ol><li><b>Double quotes around a char:</b> <code>char grade = "A";</code><br><code>error: invalid conversion from 'const char*' to 'char'</code><br>Double quotes make a string. Fix: <code>char grade = 'A';</code></li><li><b>The wrong box (no error!):</b> <code>int price = 9.99;</code> prints <code>9</code>. An int holds only whole numbers, so C++ throws away everything after the dot. The program runs, but the answer is wrong. Fix: <code>double price = 9.99;</code></li></ol></div><h2>Words to remember</h2><ul><li><b>Data type</b>: the kind of value a box can hold.</li><li><b>Integer</b>: a whole number, with no dot.</li><li><b>Decimal point</b>: the dot in a number like 49.99.</li><li><b>Character</b>: one single symbol, like one key on your keyboard.</li><li><b>Negative</b>: below zero, like -5.</li><li><b>String</b>: many characters in a row, like beads on one thread.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li>Pick the type for each: eggs in a tray, your weight 62.5 kilos, the first letter of your name, is the door locked?, the name of your city.</li><li>Write <code>me.cpp</code> with one box of each type about you (age, height, first letter, isStudent, city), then print them all.</li><li>Find the bug: <code>char grade = "A";</code></li><li>What does this print? <code>int price = 9.99; cout &lt;&lt; price;</code></li></ol><div class="ans">Answers: 1: int, double, char, bool, string. 3: a char needs single quotes: char grade = 'A';. 4: 9. An int cuts off the part after the dot, with no error.</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>

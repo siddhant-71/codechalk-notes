@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6: Variables: boxes that store values | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 6</div>
+<h1>Variables: boxes that store values</h1><div class="sub">Make a box, put a value in it, change it and print it</div></div>
+<div class="big">A variable is a named box in memory. It holds one value, and that value can change.</div>
+<h2>Key points</h2><ol><li><b>Memory</b> is where a program keeps things while it runs. Think of a cupboard with many shelves.</li><li>A <b>variable</b> is a box with a <b>name</b> on it. Inside the box there is a <b>value</b>. You just say the name, and C++ finds the box for you.</li><li>It is called a variable because the value can <b>vary</b> (change).</li><li><code>int</code> is short for <b>integer</b>: a whole number, like 5, 20 or -3. No dots, no parts.</li><li><b>Declare</b> = make the box: <code>int age;</code></li><li><b>Assign</b> = put a value in: <code>age = 20;</code> Here <code>=</code> means <b>put into</b>. Read it from <b>right to left</b>: take 20, put it into age.</li><li><b>Initialize</b> = give a box its first value when you make it: <code>int age = 20;</code> Good habit: always give a new box a value.</li><li>A box holds <b>only one value at a time</b>. When a new value goes in, the old one is gone.</li></ol><h2>Make a box and print it</h2><div class="code"><div class="ctitle">declare.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age;              // declare: make a box called age
+    age = 20;             // assign: put 20 into age
+    cout &lt;&lt; age &lt;&lt; endl;  // prints 20
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">print.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age = 20;         // make the box and fill it, all at once
+    cout &lt;&lt; age &lt;&lt; endl;  // no quotes: open the box, print the value
+    cout &lt;&lt; &quot;I am &quot; &lt;&lt; age &lt;&lt; &quot; years old&quot; &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>20
+I am 20 years old</pre></div><p class="tip">No quotes means <b>use the box</b>. Quotes mean <b>print the words</b> just as they are.</p><h2>Change a value</h2><div class="code"><div class="ctitle">score.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int score = 50;
+    cout &lt;&lt; score &lt;&lt; endl;
+    score = 60;              // no int: the box already exists. 50 is thrown away
+    cout &lt;&lt; score &lt;&lt; endl;
+    score = score + 10;      // look inside (60), add 10, put 70 back
+    cout &lt;&lt; score &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>50
+60
+70</pre></div><p>In maths, <code>score = score + 10</code> looks wrong. But read it right to left. If this line runs one more time, the score becomes 80.</p><h2>Copying and a dry run</h2><div class="code"><div class="ctitle">copy.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 5;
+    int b = a;     // b gets a copy of 5 (like a photocopy)
+    a = 9;         // changing a does not change b
+    cout &lt;&lt; &quot;a is &quot; &lt;&lt; a &lt;&lt; endl;
+    cout &lt;&lt; &quot;b is &quot; &lt;&lt; b &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>a is 9
+b is 5</pre></div><p>A <b>dry run</b> means you run the code in your head, line by line, with boxes. Follow the code from top to bottom, and update each box as you go.</p><div class="code"><div class="ctitle">dryrun.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int apples = 3;
+    int oranges = 4;
+    int fruits = apples + oranges;   // 3 + 4 = 7 goes into fruits
+    apples = 10;                     // fruits does not change
+    cout &lt;&lt; fruits &lt;&lt; endl;          // prints 7
+    return 0;
+}</pre></div><p>The box does not remember how 7 was made. It only keeps the value.</p><h2>Fill a box with cin</h2><div class="code"><div class="ctitle">cin.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age = 0;
+    cout &lt;&lt; &quot;Enter your age: &quot;;
+    cin &gt;&gt; age;                  // what the user types goes into age
+    cout &lt;&lt; &quot;Next year you will be &quot; &lt;&lt; age + 1 &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Run (you type 20)</div><pre>Enter your age: 20
+Next year you will be 21</pre></div><p class="tip">Printing <code>age + 1</code> does <b>not</b> change the box. It still holds 20. Only <code>=</code> or <code>cin</code> puts a new value in.</p><h2>Naming rules</h2><table><tr><th>Rule</th><th>Wrong</th><th>Right</th></tr><tr><td>1. Use letters, digits and the underscore <code>_</code></td><td></td><td><code>total_marks</code></td></tr><tr><td>2. A name cannot start with a digit</td><td><code>2score</code></td><td><code>score2</code></td></tr><tr><td>3. No spaces inside a name</td><td><code>my age</code></td><td><code>myAge</code></td></tr><tr><td>4. You cannot use <b>keywords</b>, words C++ already owns</td><td><code>int</code></td><td><code>score</code></td></tr><tr><td>5. Big and small letters matter</td><td colspan="2"><code>Age</code> and <code>age</code> are two different boxes</td></tr></table><p><b>Tip:</b> choose names that say what is inside. <code>x</code> tells you nothing, <code>score</code> tells you everything. For two words, start the second word with a capital: <code>totalPrice</code>.</p><h2>Three mistakes beginners make</h2><div class="warn"><ol><li><b>Using a box before you make it.</b><div class="code"><pre>cout &lt;&lt; marks &lt;&lt; endl;   // &lt;- no box called marks yet
+int marks = 90;</pre></div><code>error: 'marks' was not declared in this scope</code><br>Fix: make the box first, then use it.</li><li><b>Using a box before you put a value in it.</b> <code>int coins;</code> then <code>cout &lt;&lt; coins;</code> The box holds some old leftover number, so it may print a strange number. With <code>-Wall</code> g++ warns:<br><code>warning: 'coins' is used uninitialized</code><br>Fix: <code>int coins = 0;</code></li><li><b>Quotes around the name:</b> <code>cout &lt;&lt; "age";</code> prints the word <b>age</b>, not 20. The box is never opened. Fix: <code>cout &lt;&lt; age;</code></li></ol></div><h2>Words to remember</h2><ul><li><b>Variable</b>: a named box in memory. Its value can change.</li><li><b>Memory</b>: where a program keeps things while it runs.</li><li><b>Integer</b> (<code>int</code>): a whole number.</li><li><b>Declare</b>: make a new box.</li><li><b>Assign</b>: put a value into a box.</li><li><b>Initialize</b>: give a box its first value.</li><li><b>Dry run</b>: follow the code in your head, line by line.</li><li><b>Keyword</b>: a special word that C++ already owns, like <code>int</code>.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li>Write <code>my_box.cpp</code>: make a box <code>score</code> with 50, add 10 two times with <code>score = score + 10;</code>, and print it after each change.</li><li>Dry run: <code>int a = 5; int b = a; a = 9;</code> What is in <code>b</code>?</li><li>Which names are wrong? <code>2score</code>, <code>score2</code>, <code>my age</code>, <code>total_marks</code>, <code>int</code></li><li>What does each line print? <code>cout &lt;&lt; "age";</code> and <code>cout &lt;&lt; age;</code> (age holds 20)</li></ol><div class="ans">Answers: 2: 5. b got a copy; changing a later does not change b. 3: 2score (starts with a digit), my age (has a space) and int (a keyword). 4: the first prints the word age, the second prints 20.</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>

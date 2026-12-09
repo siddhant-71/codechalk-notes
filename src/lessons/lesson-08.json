@@ -1,0 +1,47 @@
+{
+ "n": 8,
+ "title": "Operators part 1: maths and assignment",
+ "sub": "Do maths with your boxes, and change their values",
+ "big": "C++ works out the right side first, then fills the box on the left.",
+ "sections": [
+  {
+   "heading": "Key points",
+   "html": "<ol><li>An <b>operator</b> is a symbol that does one job, like a button on a calculator.</li><li>The values an operator works on are <b>operands</b>. In <code>5 + 3</code>, the operands are 5 and 3, and the operator is <code>+</code>.</li><li>Five maths operators: <code>+</code> <code>-</code> <code>*</code> (times) <code>/</code> (divide) <code>%</code> (remainder).</li><li>With two whole numbers, <code>/</code> keeps only the whole part: <code>7 / 2</code> is <b>3</b>. This is <b>integer division</b>.</li><li><code>%</code> does not mean percent. It gives the <b>remainder</b>: what is left over. People call it <b>mod</b>. <code>7 % 2</code> is 1. It works only with whole numbers.</li><li>If a number <code>% 2</code> is 0, the number is <b>even</b>. If it is 1, the number is <b>odd</b>.</li><li><code>=</code> is the <b>assignment operator</b>. It puts the value on the right into the box on the left.</li></ol>"
+  },
+  {
+   "heading": "Maths with boxes",
+   "html": "<div class=\"code\"><div class=\"ctitle\">plus_minus.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int apples = 5;\n    int more = 3;\n    cout &lt;&lt; apples + more &lt;&lt; endl;   // 8\n    cout &lt;&lt; apples - more &lt;&lt; endl;   // 2 (apples is still 5)\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">times_divide.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int boxes = 4;\n    int pens = boxes * 6;            // right side first: 24 goes into pens\n    cout &lt;&lt; pens &lt;&lt; endl;            // 24\n    cout &lt;&lt; pens / 3 &lt;&lt; endl;        // 8\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">share.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int chocolates = 7;\n    int friends = 2;\n    cout &lt;&lt; &quot;Each gets: &quot; &lt;&lt; chocolates / friends &lt;&lt; endl;   // whole share\n    cout &lt;&lt; &quot;Left over: &quot; &lt;&lt; chocolates % friends &lt;&lt; endl;   // remainder\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Each gets: 3\nLeft over: 1</pre></div><p class=\"tip\">Printing <code>apples + more</code> does not change any box. To change a box, you must use <code>=</code>.</p>"
+  },
+  {
+   "heading": "Which goes first?",
+   "html": "<table><tr><th>Order</th><th>Operators</th></tr><tr><td>1. Brackets</td><td><code>( )</code></td></tr><tr><td>2. Times, divide, mod</td><td><code>*</code> <code>/</code> <code>%</code></td></tr><tr><td>3. Plus, minus</td><td><code>+</code> <code>-</code></td></tr></table><div class=\"code\"><div class=\"ctitle\">order.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    cout &lt;&lt; 2 + 3 * 4 &lt;&lt; endl;      // 3 * 4 = 12, then 2 + 12 = 14\n    cout &lt;&lt; (2 + 3) * 4 &lt;&lt; endl;    // brackets first: 5 * 4 = 20\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>14\n20</pre></div><p>Good habit: when you are not sure, add brackets. They make code easy to read.</p>"
+  },
+  {
+   "heading": "Assignment: change a box",
+   "html": "<div class=\"code\"><div class=\"ctitle\">assign.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int score = 0;\n    score = score + 10;   // look inside (0), add 10, put 10 back\n    cout &lt;&lt; score &lt;&lt; endl;\n    score = score + 5;    // 10 + 5 = 15\n    cout &lt;&lt; score &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>10\n15</pre></div><p>Read <code>=</code> as <b>gets</b>: score gets score + 10. A box holds only one value at a time. The new value replaces the old one.</p>"
+  },
+  {
+   "heading": "Short ways to write it",
+   "html": "<table><tr><th>Short</th><th>Means the same as</th></tr><tr><td><code>score += 10;</code></td><td><code>score = score + 10;</code></td></tr><tr><td><code>coins -= 3;</code></td><td><code>coins = coins - 3;</code></td></tr><tr><td><code>coins *= 2;</code></td><td><code>coins = coins * 2;</code></td></tr><tr><td><code>pens /= 3;</code></td><td><code>pens = pens / 3;</code></td></tr><tr><td><code>lives++;</code></td><td>add 1 (<b>increment</b>)</td></tr><tr><td><code>lives--;</code></td><td>take away 1 (<b>decrement</b>)</td></tr></table><div class=\"code\"><div class=\"ctitle\">shortcuts.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int coins = 10;\n    coins += 5;      // 15\n    coins -= 3;      // 12\n    coins *= 2;      // 24\n    cout &lt;&lt; &quot;Coins: &quot; &lt;&lt; coins &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">plusplus.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int lives = 3;\n    lives++;         // one extra life: 4\n    cout &lt;&lt; &quot;Lives: &quot; &lt;&lt; lives &lt;&lt; endl;\n    lives--;         // lose two lives: 2\n    lives--;\n    cout &lt;&lt; &quot;Lives: &quot; &lt;&lt; lives &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Coins: 24\nLives: 4\nLives: 2</pre></div><p class=\"tip\"><b>Fun fact:</b> the name C++ comes from <code>++</code>. It says: C, plus one. One step after the C language.</p>"
+  },
+  {
+   "heading": "Riya's notebooks",
+   "html": "<div class=\"code\"><div class=\"ctitle\">bill.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int price = 40;\n    int quantity = 3;\n    int paid = 200;\n    int total = price * quantity;   // 120\n    int change = paid - total;      // 80\n    cout &lt;&lt; &quot;Total: &quot; &lt;&lt; total &lt;&lt; endl;\n    cout &lt;&lt; &quot;Change: &quot; &lt;&lt; change &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Total: 120\nChange: 80</pre></div>"
+  },
+  {
+   "heading": "Two mistakes beginners make",
+   "html": "<div class=\"warn\"><ol><li><b>Writing x for times:</b> <code>int total = 3 x 4;</code><br><code>error: expected ',' or ';' before 'x'</code><br>Fix: use the star: <code>int total = 3 * 4;</code></li><li><b>Dividing two whole numbers (no error!):</b> <code>double half = 7 / 2;</code> prints <code>3</code>, not 3.5. C++ starts with the right side: 7 and 2 are both whole numbers, so it does integer division. Only then does 3 go into the double box. Too late! Fix: write one number with a dot: <code>double half = 7.0 / 2;</code> prints <code>3.5</code>.</li></ol></div>"
+  },
+  {
+   "heading": "Words to remember",
+   "html": "<ul><li><b>Operator</b>: a symbol that does one job, like <code>+</code>.</li><li><b>Operand</b>: a value an operator works on.</li><li><b>Integer division</b>: dividing whole numbers; only the whole part is kept.</li><li><b>Remainder</b>: what is left over after sharing.</li><li><b>Mod</b> (modulo): the <code>%</code> operator.</li><li><b>Assign</b>: to give; put a value into a box.</li><li><b>Increment</b>: add 1. <b>Decrement</b>: take away 1.</li></ul>"
+  }
+ ],
+ "practice": [
+  "What is <code>2 + 3 * 4</code>? And <code>(2 + 3) * 4</code>?",
+  "What do <code>17 / 5</code> and <code>17 % 5</code> give? Is 17 even or odd?",
+  "Write <code>party.cpp</code>: 25 sweets shared between 4 children. Print how many each child gets and how many are left over.",
+  "Find the bug: <code>double half = 7 / 2;</code> prints 3. How do you fix it?"
+ ],
+ "answers": "1: 14 and 20. 2: 3 and 2. 17 % 2 is 1, so 17 is odd. 4: 7 and 2 are both whole numbers, so C++ does integer division. Write double half = 7.0 / 2; to get 3.5."
+}

@@ -1,0 +1,47 @@
+{
+ "n": 6,
+ "title": "Variables: boxes that store values",
+ "sub": "Make a box, put a value in it, change it and print it",
+ "big": "A variable is a named box in memory. It holds one value, and that value can change.",
+ "sections": [
+  {
+   "heading": "Key points",
+   "html": "<ol><li><b>Memory</b> is where a program keeps things while it runs. Think of a cupboard with many shelves.</li><li>A <b>variable</b> is a box with a <b>name</b> on it. Inside the box there is a <b>value</b>. You just say the name, and C++ finds the box for you.</li><li>It is called a variable because the value can <b>vary</b> (change).</li><li><code>int</code> is short for <b>integer</b>: a whole number, like 5, 20 or -3. No dots, no parts.</li><li><b>Declare</b> = make the box: <code>int age;</code></li><li><b>Assign</b> = put a value in: <code>age = 20;</code> Here <code>=</code> means <b>put into</b>. Read it from <b>right to left</b>: take 20, put it into age.</li><li><b>Initialize</b> = give a box its first value when you make it: <code>int age = 20;</code> Good habit: always give a new box a value.</li><li>A box holds <b>only one value at a time</b>. When a new value goes in, the old one is gone.</li></ol>"
+  },
+  {
+   "heading": "Make a box and print it",
+   "html": "<div class=\"code\"><div class=\"ctitle\">declare.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int age;              // declare: make a box called age\n    age = 20;             // assign: put 20 into age\n    cout &lt;&lt; age &lt;&lt; endl;  // prints 20\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">print.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int age = 20;         // make the box and fill it, all at once\n    cout &lt;&lt; age &lt;&lt; endl;  // no quotes: open the box, print the value\n    cout &lt;&lt; &quot;I am &quot; &lt;&lt; age &lt;&lt; &quot; years old&quot; &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>20\nI am 20 years old</pre></div><p class=\"tip\">No quotes means <b>use the box</b>. Quotes mean <b>print the words</b> just as they are.</p>"
+  },
+  {
+   "heading": "Change a value",
+   "html": "<div class=\"code\"><div class=\"ctitle\">score.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int score = 50;\n    cout &lt;&lt; score &lt;&lt; endl;\n    score = 60;              // no int: the box already exists. 50 is thrown away\n    cout &lt;&lt; score &lt;&lt; endl;\n    score = score + 10;      // look inside (60), add 10, put 70 back\n    cout &lt;&lt; score &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>50\n60\n70</pre></div><p>In maths, <code>score = score + 10</code> looks wrong. But read it right to left. If this line runs one more time, the score becomes 80.</p>"
+  },
+  {
+   "heading": "Copying and a dry run",
+   "html": "<div class=\"code\"><div class=\"ctitle\">copy.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int a = 5;\n    int b = a;     // b gets a copy of 5 (like a photocopy)\n    a = 9;         // changing a does not change b\n    cout &lt;&lt; &quot;a is &quot; &lt;&lt; a &lt;&lt; endl;\n    cout &lt;&lt; &quot;b is &quot; &lt;&lt; b &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>a is 9\nb is 5</pre></div><p>A <b>dry run</b> means you run the code in your head, line by line, with boxes. Follow the code from top to bottom, and update each box as you go.</p><div class=\"code\"><div class=\"ctitle\">dryrun.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int apples = 3;\n    int oranges = 4;\n    int fruits = apples + oranges;   // 3 + 4 = 7 goes into fruits\n    apples = 10;                     // fruits does not change\n    cout &lt;&lt; fruits &lt;&lt; endl;          // prints 7\n    return 0;\n}</pre></div><p>The box does not remember how 7 was made. It only keeps the value.</p>"
+  },
+  {
+   "heading": "Fill a box with cin",
+   "html": "<div class=\"code\"><div class=\"ctitle\">cin.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int age = 0;\n    cout &lt;&lt; &quot;Enter your age: &quot;;\n    cin &gt;&gt; age;                  // what the user types goes into age\n    cout &lt;&lt; &quot;Next year you will be &quot; &lt;&lt; age + 1 &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Run (you type 20)</div><pre>Enter your age: 20\nNext year you will be 21</pre></div><p class=\"tip\">Printing <code>age + 1</code> does <b>not</b> change the box. It still holds 20. Only <code>=</code> or <code>cin</code> puts a new value in.</p>"
+  },
+  {
+   "heading": "Naming rules",
+   "html": "<table><tr><th>Rule</th><th>Wrong</th><th>Right</th></tr><tr><td>1. Use letters, digits and the underscore <code>_</code></td><td></td><td><code>total_marks</code></td></tr><tr><td>2. A name cannot start with a digit</td><td><code>2score</code></td><td><code>score2</code></td></tr><tr><td>3. No spaces inside a name</td><td><code>my age</code></td><td><code>myAge</code></td></tr><tr><td>4. You cannot use <b>keywords</b>, words C++ already owns</td><td><code>int</code></td><td><code>score</code></td></tr><tr><td>5. Big and small letters matter</td><td colspan=\"2\"><code>Age</code> and <code>age</code> are two different boxes</td></tr></table><p><b>Tip:</b> choose names that say what is inside. <code>x</code> tells you nothing, <code>score</code> tells you everything. For two words, start the second word with a capital: <code>totalPrice</code>.</p>"
+  },
+  {
+   "heading": "Three mistakes beginners make",
+   "html": "<div class=\"warn\"><ol><li><b>Using a box before you make it.</b><div class=\"code\"><pre>cout &lt;&lt; marks &lt;&lt; endl;   // &lt;- no box called marks yet\nint marks = 90;</pre></div><code>error: 'marks' was not declared in this scope</code><br>Fix: make the box first, then use it.</li><li><b>Using a box before you put a value in it.</b> <code>int coins;</code> then <code>cout &lt;&lt; coins;</code> The box holds some old leftover number, so it may print a strange number. With <code>-Wall</code> g++ warns:<br><code>warning: 'coins' is used uninitialized</code><br>Fix: <code>int coins = 0;</code></li><li><b>Quotes around the name:</b> <code>cout &lt;&lt; \"age\";</code> prints the word <b>age</b>, not 20. The box is never opened. Fix: <code>cout &lt;&lt; age;</code></li></ol></div>"
+  },
+  {
+   "heading": "Words to remember",
+   "html": "<ul><li><b>Variable</b>: a named box in memory. Its value can change.</li><li><b>Memory</b>: where a program keeps things while it runs.</li><li><b>Integer</b> (<code>int</code>): a whole number.</li><li><b>Declare</b>: make a new box.</li><li><b>Assign</b>: put a value into a box.</li><li><b>Initialize</b>: give a box its first value.</li><li><b>Dry run</b>: follow the code in your head, line by line.</li><li><b>Keyword</b>: a special word that C++ already owns, like <code>int</code>.</li></ul>"
+  }
+ ],
+ "practice": [
+  "Write <code>my_box.cpp</code>: make a box <code>score</code> with 50, add 10 two times with <code>score = score + 10;</code>, and print it after each change.",
+  "Dry run: <code>int a = 5; int b = a; a = 9;</code> What is in <code>b</code>?",
+  "Which names are wrong? <code>2score</code>, <code>score2</code>, <code>my age</code>, <code>total_marks</code>, <code>int</code>",
+  "What does each line print? <code>cout &lt;&lt; \"age\";</code> and <code>cout &lt;&lt; age;</code> (age holds 20)"
+ ],
+ "answers": "2: 5. b got a copy; changing a later does not change b. 3: 2score (starts with a digit), my age (has a space) and int (a keyword). 4: the first prints the word age, the second prints 20."
+}
