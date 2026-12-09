@@ -1,0 +1,51 @@
+{
+ "n": 12,
+ "title": "Loops part 1: the for loop",
+ "sub": "Repeat a job as many times as you want",
+ "big": "A for loop says: start here, keep going while this is true, and take this step each time.",
+ "sections": [
+  {
+   "heading": "Key points",
+   "html": "<ol><li>A <b>loop</b> is a piece of code that runs again and again, while a question is true.</li><li>Every for loop has three parts inside round brackets, split by semicolons: <b>start</b>, <b>check</b> and <b>step</b>.</li><li>Start runs <b>once</b>. The check runs <b>before</b> every round. The step runs <b>after</b> every round.</li><li><code>i++</code> means add one to i. It is the same as <code>i = i + 1</code>.</li><li>Programmers love the name <code>i</code> for a counter. You can use any name, like <code>count</code> or <code>lap</code>.</li><li>The code inside the curly brackets is the <b>body</b>: the job we repeat.</li><li>You can use <code>i</code> inside the body. The step can go up by one, up by two, or down.</li></ol>"
+  },
+  {
+   "heading": "Hello five times",
+   "html": "<p>The first idea is to write the same line five times:</p><div class=\"code\"><div class=\"ctitle\">hello_copy.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    cout &lt;&lt; &quot;Hello&quot; &lt;&lt; endl;\n    cout &lt;&lt; &quot;Hello&quot; &lt;&lt; endl;\n    cout &lt;&lt; &quot;Hello&quot; &lt;&lt; endl;\n    cout &lt;&lt; &quot;Hello&quot; &lt;&lt; endl;\n    cout &lt;&lt; &quot;Hello&quot; &lt;&lt; endl;   // what about 1000 times?\n    return 0;\n}</pre></div><p>It works, but for one hundred or one thousand times the file gets very long. And to change one word, you must change it everywhere. A loop does it in three lines:</p><div class=\"code\"><div class=\"ctitle\">hello_loop.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    for (int i = 1; i &lt;= 5; i++) {   // start; check; step\n        cout &lt;&lt; &quot;Hello&quot; &lt;&lt; endl;     // the body: the job we repeat\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Hello\nHello\nHello\nHello\nHello</pre></div>"
+  },
+  {
+   "heading": "The three parts",
+   "html": "<p>Like running laps on a track: start your count at one, ask before each lap if you are at five or less, and add one after each lap.</p><table><tr><th>Part</th><th>In the code</th><th>What it does</th></tr><tr><td>Start</td><td><code>int i = 1</code></td><td>makes the counter i. Runs only once.</td></tr><tr><td>Check</td><td><code>i &lt;= 5</code></td><td>asked before every round. The loop runs only while it is true.</td></tr><tr><td>Step</td><td><code>i++</code></td><td>adds one to i after every round.</td></tr><tr><td>Body</td><td><code>{ ... }</code></td><td>the job we repeat.</td></tr></table>"
+  },
+  {
+   "heading": "Round by round",
+   "html": "<table><tr><th>i</th><th>Check</th><th>What happens</th></tr><tr><td>1</td><td>1 &lt;= 5? yes</td><td>print Hello, then i becomes 2</td></tr><tr><td>2</td><td>2 &lt;= 5? yes</td><td>print Hello, then i becomes 3</td></tr><tr><td>3</td><td>3 &lt;= 5? yes</td><td>print Hello, then i becomes 4</td></tr><tr><td>4</td><td>4 &lt;= 5? yes</td><td>print Hello, then i becomes 5</td></tr><tr><td>5</td><td>5 &lt;= 5? yes</td><td>print Hello, then i becomes 6</td></tr><tr><td>6</td><td>6 &lt;= 5? <b>no</b></td><td>the loop stops; go to the next line after the loop</td></tr></table><p>The check ran six times: five yes answers, and one no.</p>"
+  },
+  {
+   "heading": "Count up, jump, count down",
+   "html": "<div class=\"code\"><div class=\"ctitle\">count.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    for (int i = 1; i &lt;= 5; i++) {\n        cout &lt;&lt; i &lt;&lt; &quot; &quot;;            // i is different every round\n    }\n    cout &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>1 2 3 4 5 </pre></div><p>To count to one hundred, change just one number: 5 becomes 100.</p><div class=\"code\"><div class=\"ctitle\">evens.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    for (int i = 2; i &lt;= 10; i += 2) {   // add two each round\n        cout &lt;&lt; i &lt;&lt; &quot; &quot;;\n    }\n    cout &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>2 4 6 8 10 </pre></div><div class=\"code\"><div class=\"ctitle\">countdown.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    for (int i = 10; i &gt;= 1; i--) {   // i-- takes one away\n        cout &lt;&lt; i &lt;&lt; &quot; &quot;;\n    }\n    cout &lt;&lt; endl;\n    cout &lt;&lt; &quot;Liftoff!&quot; &lt;&lt; endl;       // after the loop\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>10 9 8 7 6 5 4 3 2 1 \nLiftoff!</pre></div>"
+  },
+  {
+   "heading": "Add it up",
+   "html": "<p>A piggy bank: 1 rupee on day one, 2 on day two, and so on up to day five. How much is inside?</p><div class=\"code\"><div class=\"ctitle\">sum.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int total = 0;                    // the piggy bank starts empty\n    for (int i = 1; i &lt;= 5; i++) {\n        total = total + i;            // add i, put it back in the box\n    }\n    cout &lt;&lt; &quot;Total: &quot; &lt;&lt; total &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Total: 15</pre></div><table><tr><th>i</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr><tr><td>total</td><td>0 + 1 = 1</td><td>1 + 2 = 3</td><td>3 + 3 = 6</td><td>6 + 4 = 10</td><td>10 + 5 = 15</td></tr></table>"
+  },
+  {
+   "heading": "A times table",
+   "html": "<div class=\"code\"><div class=\"ctitle\">table.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int n;\n    cout &lt;&lt; &quot;Enter a number: &quot;;\n    cin &gt;&gt; n;\n    for (int i = 1; i &lt;= 10; i++) {\n        cout &lt;&lt; n &lt;&lt; &quot; x &quot; &lt;&lt; i &lt;&lt; &quot; = &quot; &lt;&lt; n * i &lt;&lt; endl;   // one line, ten times\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Run</div><pre>Enter a number: 7\n7 x 1 = 7\n7 x 2 = 14\n7 x 3 = 21\n7 x 4 = 28\n7 x 5 = 35\n7 x 6 = 42\n7 x 7 = 49\n7 x 8 = 56\n7 x 9 = 63\n7 x 10 = 70</pre></div><p>Ten lines of output, from just one <code>cout</code> line inside a loop.</p>"
+  },
+  {
+   "heading": "Three mistakes beginners make",
+   "html": "<div class=\"warn\"><ol><li><b>Off by one (no error!).</b> You want 1 to 5, but write <code>for (int i = 1; i &lt; 5; i++)</code>. It prints only <code>1 2 3 4</code>: when i is 5, <code>5 &lt; 5</code> is false. Fix: use <code>&lt;=</code>, or check your first and last round in your head.</li><li><b>A loop that never stops.</b> <code>for (int i = 1; i &lt;= 5; i--)</code> counts 1, 0, -1, -2 ... i never gets bigger than 5, so the check is always true. This is an <b>infinite loop</b>. Don't panic: press <b>Ctrl + C</b> in the terminal to stop it. Fix: make sure the step moves toward the end.</li><li><b>A semicolon after the round brackets.</b> It prints <code>Hello</code> only once, not five times.<div class=\"code\"><pre>for (int i = 1; i &lt;= 5; i++); {   // &lt;- this ; is an empty body\n    cout &lt;&lt; &quot;Hello&quot; &lt;&lt; endl;\n}</pre></div>The loop does nothing, five times. The curly brackets are not part of the loop, so they run just once. g++ warns you:<br><code>warning: this 'for' clause does not guard...</code><br>It means: this line is not inside the loop. Always read your warnings! Fix: delete that one semicolon.</li></ol></div>"
+  },
+  {
+   "heading": "Words to remember",
+   "html": "<ul><li><b>Loop</b>: code that runs again and again, while a question is true.</li><li><b>Lap</b>: one full round of a track.</li><li><b>Counter</b>: a box that counts the rounds, like <code>i</code>.</li><li><b>Body</b>: the code inside the curly brackets of a loop.</li><li><b>Off by one</b>: the loop runs one time too few, or one time too many.</li><li><b>Infinite</b>: without end.</li><li><b>Guard</b>: protect. <b>Statement</b>: one instruction in your code.</li></ul>"
+  }
+ ],
+ "practice": [
+  "How many times does this print Hi? <code>for (int i = 1; i &lt;= 3; i++) { cout &lt;&lt; \"Hi\" &lt;&lt; endl; }</code>",
+  "Change <code>4_evens.cpp</code> so it prints the odd numbers <code>1 3 5 7 9</code>.",
+  "Change <code>6_sum.cpp</code> to add the numbers from 1 to 10. What total does it print?",
+  "Find the bug: you want 1 to 5, but <code>for (int i = 1; i &lt; 5; i++)</code> prints only 1 2 3 4."
+ ],
+ "answers": "1: three times. 2: start at 1 and check i &lt;= 9: for (int i = 1; i &lt;= 9; i += 2). 3: Total: 55. 4: an off by one mistake. 5 &lt; 5 is false, so 5 never prints. Use i &lt;= 5."
+}

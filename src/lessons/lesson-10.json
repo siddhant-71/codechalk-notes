@@ -1,0 +1,47 @@
+{
+ "n": 10,
+ "title": "If and else: teaching your program to decide",
+ "sub": "Use a true or false answer to pick a road",
+ "big": "if asks a question, and your program picks a road. With else, exactly one road runs: never both, never none.",
+ "sections": [
+  {
+   "heading": "Key points",
+   "html": "<ol><li><code>if</code> checks a <b>condition</b>. A condition is a question with a true or false answer. It goes inside round brackets.</li><li>If the condition is <b>true</b>, the code inside the curly brackets runs. If it is <b>false</b>, that code is skipped, and C++ goes on to the next line.</li><li>The lines inside the curly brackets are a <b>block</b>. They all run, or none of them run.</li><li>The lines inside are pushed to the right, usually four spaces. This is <b>indentation</b>. C++ does not need it, but it helps people see the block.</li><li><code>else</code> means <b>otherwise</b>. Its block runs when the condition is false.</li><li>With if and else, exactly <b>one</b> of the two blocks runs. Never both. Never none.</li><li>The condition can be a bool box, a comparison, a maths check like <code>n % 2 == 0</code>, or questions joined with <code>&amp;&amp;</code>, <code>||</code> and <code>!</code>.</li></ol>"
+  },
+  {
+   "heading": "Your first if",
+   "html": "<p>The exam rule: if you get 40 marks or more, you pass. A drawing of this path, with a question box and a yes and a no arrow, is called a <b>flowchart</b>.</p><div class=\"code\"><div class=\"ctitle\">if_pass.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int marks = 75;\n    if (marks &gt;= 40) {                   // the condition\n        cout &lt;&lt; &quot;You passed!&quot; &lt;&lt; endl;   // runs only when it is true\n    }\n    cout &lt;&lt; &quot;Done&quot; &lt;&lt; endl;              // outside the if: always runs\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>You passed!\nDone</pre></div><p>Now make it <code>int marks = 30;</code>. Is 30 at least 40? No. The condition is false, so C++ skips the block and jumps to the next line:</p><div class=\"code\"><div class=\"ctitle\">Output with marks = 30</div><pre>Done</pre></div>"
+  },
+  {
+   "heading": "Rules to remember",
+   "html": "<ul><li>The condition goes inside <b>round brackets</b>: <code>if (marks &gt;= 40)</code>.</li><li>The work to do goes inside <b>curly brackets</b> <code>{ }</code>. Always use them, even for one line.</li><li><b>No semicolon</b> right after the round brackets of the if.</li><li><code>else</code> comes right after the closing curly bracket of the if, and gets its own curly brackets.</li><li><code>else</code> is optional. Add it only when you need the other road.</li><li><code>else</code> never has a condition of its own. It catches every false case.</li></ul>"
+  },
+  {
+   "heading": "else: the other road",
+   "html": "<p>Like a road that splits in two: you must take exactly one road.</p><div class=\"code\"><div class=\"ctitle\">umbrella.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    bool isRaining = true;\n    if (isRaining) {                          // the condition can be a bool box\n        cout &lt;&lt; &quot;Take an umbrella&quot; &lt;&lt; endl;\n    } else {                                  // otherwise\n        cout &lt;&lt; &quot;Take sunglasses&quot; &lt;&lt; endl;\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Take an umbrella</pre></div><p>Change <code>true</code> to <code>false</code>. Now the if block is skipped, and the else block runs:</p><div class=\"code\"><div class=\"ctitle\">Output with isRaining = false</div><pre>Take sunglasses</pre></div><p>Now the exam program can say something kind when Riya fails:</p><div class=\"code\"><div class=\"ctitle\">exam_else.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int marks = 30;\n    if (marks &gt;= 40) {\n        cout &lt;&lt; &quot;You passed!&quot; &lt;&lt; endl;\n    } else {                              // 30 &gt;= 40 is false\n        cout &lt;&lt; &quot;Try again.&quot; &lt;&lt; endl;\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Try again.</pre></div>"
+  },
+  {
+   "heading": "Even or odd?",
+   "html": "<p>Remember <code>%</code> from lesson 8? It gives the remainder. <code>7 % 2</code> is 1 and <code>6 % 2</code> is 0. If the remainder is 0, the number is even.</p><div class=\"code\"><div class=\"ctitle\">even_odd.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int n;\n    cout &lt;&lt; &quot;Enter a number: &quot;;\n    cin &gt;&gt; n;\n    if (n % 2 == 0) {                 // two equals signs: we ask\n        cout &lt;&lt; n &lt;&lt; &quot; is even&quot; &lt;&lt; endl;\n    } else {\n        cout &lt;&lt; n &lt;&lt; &quot; is odd&quot; &lt;&lt; endl;\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Run</div><pre>Enter a number: 7\n7 is odd</pre></div><div class=\"code\"><div class=\"ctitle\">Run</div><pre>Enter a number: 10\n10 is even</pre></div><p>One program, but a different answer for each number.</p>"
+  },
+  {
+   "heading": "The roller coaster gate",
+   "html": "<div class=\"code\"><div class=\"ctitle\">ride.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int age = 10;\n    int height = 125;\n    if (age &gt;= 8 &amp;&amp; height &gt;= 120) {        // both must be true\n        cout &lt;&lt; &quot;Enjoy the ride!&quot; &lt;&lt; endl;\n    } else {\n        cout &lt;&lt; &quot;Sorry, not today.&quot; &lt;&lt; endl;\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Enjoy the ride!</pre></div><table><tr><th>Who</th><th>Checks</th><th>Prints</th></tr><tr><td>Riya: 10 years, 125 cm</td><td>true <code>&amp;&amp;</code> true = true</td><td>Enjoy the ride!</td></tr><tr><td>Riya: 10 years, 119 cm</td><td>true <code>&amp;&amp;</code> false = false</td><td>Sorry, not today.</td></tr><tr><td>Aman: 6 years</td><td>the first check is false</td><td>Sorry, not today.</td></tr></table><p class=\"tip\">You see if and else everywhere. A game: if your lives reach 0, the game is over. A phone: if the battery is below 20 percent, show a warning. A phone lock: if the PIN is right, open. Else, show: wrong PIN. One question, two roads.</p>"
+  },
+  {
+   "heading": "Two mistakes beginners make",
+   "html": "<div class=\"warn\"><ol><li><b>No curly brackets.</b> Marks is 30, but it prints <code>Party time!</code><div class=\"code\"><pre>if (marks &gt;= 40)\n    cout &lt;&lt; &quot;You passed!&quot; &lt;&lt; endl;\n    cout &lt;&lt; &quot;Party time!&quot; &lt;&lt; endl;   // &lt;- not part of the if</pre></div>With no curly brackets, the if owns only the very next line. The spaces fool our eyes, but C++ ignores them. g++ warns:<br><code>warning: this 'if' clause does not guard...</code><br>Fix: always use curly brackets, even for one line. Then it prints only <code>Done</code>.</li><li><b>A semicolon after the round brackets.</b> Marks is 30, but it prints <code>You passed!</code><div class=\"code\"><pre>if (marks &gt;= 40); {              // &lt;- this ; ends the if\n    cout &lt;&lt; &quot;You passed!&quot; &lt;&lt; endl;\n}</pre></div>A semicolon means: this step is finished. So C++ reads: if marks is at least 40, do nothing. The curly brackets are now just a normal block that always runs. g++ warns, but the program still runs:<br><code>warning: this 'if' clause does not guard...</code><br>Fix: never put a semicolon right after the if brackets. Then it prints only <code>Done</code>.</li></ol></div>"
+  },
+  {
+   "heading": "Words to remember",
+   "html": "<ul><li><b>Condition</b>: a question with a true or false answer.</li><li><b>Flowchart</b>: a drawing that shows the path a program takes.</li><li><b>Block</b>: the group of lines inside curly brackets.</li><li><b>Indentation</b>: the space that pushes lines to the right.</li><li><b>Otherwise</b>: if not; this is what else means.</li><li><b>Optional</b>: you can use it, but you don't have to.</li></ul>"
+  }
+ ],
+ "practice": [
+  "What does <code>1_if_pass.cpp</code> print with <code>int marks = 50;</code>?",
+  "Write <code>battery.cpp</code>: make <code>int battery = 15;</code>. If the battery is below 20, print <code>Low battery</code>. Else, print <code>Battery OK</code>.",
+  "In the even or odd program, the user types 10. Which block runs, and what is printed?",
+  "Find the bug: <code>if (marks &gt;= 40); { cout &lt;&lt; \"You passed!\" &lt;&lt; endl; }</code>"
+ ],
+ "answers": "1: You passed! and then Done. 2: use if (battery &lt; 20) { ... } else { ... }. It prints Low battery. 3: 10 % 2 is 0, so the condition is true. The if block runs and prints 10 is even. 4: the semicolon after the round brackets ends the if, so the block always runs. Delete that semicolon."
+}

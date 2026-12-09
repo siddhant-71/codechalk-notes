@@ -1,0 +1,124 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9: Operators part 2: comparing and combining with and, or, not | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 9</div>
+<h1>Operators part 2: comparing and combining with and, or, not</h1><div class="sub">Ask yes or no questions, and join them together</div></div>
+<div class="big">These operators ask a question. The answer is always true or false. One = puts, two == ask.</div>
+<h2>Key points</h2><ol><li>The maths operators give a number. Today's operators answer a <b>question</b>, and the answer is always yes or no.</li><li>The answer is a <b>bool</b>: <code>true</code> (yes) or <code>false</code> (no). <code>cout</code> prints true as <b>1</b> and false as <b>0</b>.</li><li>Six <b>comparing</b> operators: <code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code> <code>==</code> <code>!=</code>. To compare means to check which one is bigger, or if they are the same.</li><li><code>&gt;=</code> means <b>at least</b>. <code>&lt;=</code> means <b>at most</b>. A number is not bigger than itself, so <code>120 &gt; 120</code> is false.</li><li>One <code>=</code> <b>puts</b> a value into a box. Two <code>==</code> <b>ask</b>: are these two values the same?</li><li>You can keep the answer in a bool box: <code>bool passed = marks &gt;= 40;</code></li><li>Three operators <b>join</b> questions: <code>&amp;&amp;</code> (and) needs both sides true, <code>||</code> (or) needs at least one side true, <code>!</code> (not) flips the answer.</li></ol><h2>The six comparing operators</h2><table><tr><th>Sign</th><th>Name</th><th>It asks</th><th>Example</th></tr><tr><td><code>&gt;</code></td><td>greater than</td><td>bigger?</td><td><code>50 &gt; 30</code> is true</td></tr><tr><td><code>&lt;</code></td><td>less than</td><td>smaller?</td><td><code>50 &lt; 30</code> is false</td></tr><tr><td><code>&gt;=</code></td><td>greater than or equal to</td><td>at least: bigger, or the same?</td><td><code>120 &gt;= 120</code> is true</td></tr><tr><td><code>&lt;=</code></td><td>less than or equal to</td><td>at most: smaller, or the same?</td><td>a lift for at most 8 people: 8 is okay, 9 is too many</td></tr><tr><td><code>==</code></td><td>equal to</td><td>the same?</td><td><code>typed == pin</code></td></tr><tr><td><code>!=</code></td><td>not equal to</td><td>different?</td><td><code>typed != pin</code></td></tr></table><p class="tip">The wide open side of <code>&gt;</code> and <code>&lt;</code> always faces the bigger number. The sharp point faces the smaller one.</p><h2>Compare two numbers</h2><div class="code"><div class="ctitle">greater_less.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int riya = 50;
+    int aman = 30;
+    cout &lt;&lt; (riya &gt; aman) &lt;&lt; endl;   // is 50 bigger than 30?
+    cout &lt;&lt; (riya &lt; aman) &lt;&lt; endl;   // is 50 smaller than 30?
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1
+0</pre></div><p>See the round brackets around each question? They are important. Without them, <code>cout</code> gets confused, and the compiler shows an error.</p><div class="code"><div class="ctitle">at_least.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int height = 120;
+    cout &lt;&lt; (height &gt; 120) &lt;&lt; endl;    // not bigger than itself
+    cout &lt;&lt; (height &gt;= 120) &lt;&lt; endl;   // bigger, or the same: yes
+    cout &lt;&lt; (height &lt;= 100) &lt;&lt; endl;   // at most 100? no
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>0
+1
+0</pre></div><h2>Equal, not equal, and a bool box</h2><p>A phone lock checks: is the PIN you typed the same as the real PIN? If yes, it opens. If no, it stays locked.</p><div class="code"><div class="ctitle">equal.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int pin = 4321;
+    int typed = 4321;
+    cout &lt;&lt; (typed == pin) &lt;&lt; endl;   // two equals signs ask: same?
+    cout &lt;&lt; (typed != pin) &lt;&lt; endl;   // different?
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1
+0</pre></div><div class="code"><div class="ctitle">bool_store.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int marks = 75;
+    bool passed = marks &gt;= 40;   // the answer goes into a bool box
+    cout &lt;&lt; &quot;Passed: &quot; &lt;&lt; passed &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Passed: 1</pre></div><p>C++ works out the right side first. Is 75 at least 40? Yes, that is true. Then true goes into the box called <code>passed</code>.</p><h2>And, or, not</h2><table><tr><th>A</th><th>B</th><th>A <code>&amp;&amp;</code> B</th><th>A <code>||</code> B</th></tr><tr><td>true</td><td>true</td><td>true</td><td>true</td></tr><tr><td>true</td><td>false</td><td>false</td><td>true</td></tr><tr><td>false</td><td>true</td><td>false</td><td>true</td></tr><tr><td>false</td><td>false</td><td>false</td><td>false</td></tr></table><p><b>And</b> is true only when both sides are true. <b>Or</b> is false only when both sides are false. <code>&amp;&amp;</code> is two ampersand signs (above the 7 key on most keyboards). <code>||</code> is two straight lines (on many keyboards, above the Enter key).</p><div class="code"><div class="ctitle">and.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    bool isSunny = true;
+    bool isDone = false;
+    cout &lt;&lt; (isSunny &amp;&amp; isDone) &lt;&lt; endl;   // homework not done yet
+    isDone = true;
+    cout &lt;&lt; (isSunny &amp;&amp; isDone) &lt;&lt; endl;   // now both are true
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>0
+1</pre></div><div class="code"><div class="ctitle">or.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    bool isMember = false;
+    int spent = 650;
+    cout &lt;&lt; (isMember || spent &gt;= 500) &lt;&lt; endl;   // one side is enough
+    spent = 200;
+    cout &lt;&lt; (isMember || spent &gt;= 500) &lt;&lt; endl;   // both sides false
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1
+0</pre></div><p>You can mix a comparison and an or in one line. C++ does the comparison first, then the or.</p><div class="code"><div class="ctitle">not.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    bool isRaining = true;
+    cout &lt;&lt; (!isRaining) &lt;&lt; endl;   // not true is false
+    isRaining = false;
+    cout &lt;&lt; (!isRaining) &lt;&lt; endl;   // not false is true
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>0
+1</pre></div><p><code>!</code> goes just before the value. Now you know why not equal, <code>!=</code>, starts with an exclamation mark: it means not the same.</p><h2>Which goes first?</h2><table><tr><th>Order</th><th>Operators</th></tr><tr><td>1. Not</td><td><code>!</code></td></tr><tr><td>2. Maths</td><td><code>*</code> <code>/</code> <code>%</code> <code>+</code> <code>-</code></td></tr><tr><td>3. Comparisons</td><td><code>&gt;</code> <code>&lt;</code> <code>&gt;=</code> <code>&lt;=</code> <code>==</code> <code>!=</code></td></tr><tr><td>4. And</td><td><code>&amp;&amp;</code></td></tr><tr><td>5. Or</td><td><code>||</code></td></tr></table><p>Example: <code>5 + 3 &gt; 7</code>. First 5 + 3 is 8. Then, is 8 greater than 7? True.</p><p class="tip">When you mix <code>&amp;&amp;</code> and <code>||</code> in one line, add brackets. Then everyone can see what goes first.</p><h2>Can Riya ride?</h2><p>The roller coaster rule: at least 120 centimetres tall, <b>and</b> 8 years or older. Riya is 10 and 125 cm. Aman is 6 and 110 cm.</p><div class="code"><div class="ctitle">ride.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age = 10;
+    int height = 125;
+    bool canRide = age &gt;= 8 &amp;&amp; height &gt;= 120;   // compare first, then join
+    cout &lt;&lt; &quot;Riya: &quot; &lt;&lt; canRide &lt;&lt; endl;
+    age = 6;
+    height = 110;
+    canRide = age &gt;= 8 &amp;&amp; height &gt;= 120;        // work it out again
+    cout &lt;&lt; &quot;Aman: &quot; &lt;&lt; canRide &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Riya: 1
+Aman: 0</pre></div><p>For Riya: 10 at least 8? True. 125 at least 120? True. True and true is true. For Aman: false and false is false.</p><h2>Two mistakes beginners make</h2><div class="warn"><ol><li><b>Writing a range like in maths:</b> <code>bool isTeen = 13 &lt;= age &lt;= 19;</code> with <code>age = 25</code> prints <code>1</code>. C++ checks one pair at a time, from left to right. 13 &lt;= 25 is true, kept as 1. Then 1 &lt;= 19 is also true. With <code>-Wall</code> g++ warns, but the program still runs:<br><code>warning: comparisons like 'X&lt;=Y&lt;=Z' do not have their mathematical meaning</code><br>Fix: two checks joined with and: <code>bool isTeen = age &gt;= 13 &amp;&amp; age &lt;= 19;</code> Now it prints <code>0</code>.</li><li><b>One equals sign instead of two (no error!):</b> the PIN is 4321 and someone types 1234.<div class="code"><pre>bool same = (typed = pin);   // &lt;- one = puts pin into typed</pre></div>It prints <code>1</code>, so the phone would open for the wrong PIN! One <code>=</code> puts 4321 into <code>typed</code>, and any number that is not zero counts as true. There is no error, and here not even a warning. Fix: <code>bool same = (typed == pin);</code> Now it prints <code>0</code>.</li></ol></div><h2>Words to remember</h2><ul><li><b>Compare</b>: check which one is bigger, or if two values are the same.</li><li><b>At least</b>: that number or more. <b>At most</b>: that number or less.</li><li><b>Equal</b>: the same.</li><li><b>PIN</b>: a secret number, like the one that opens a phone.</li><li><b>Ampersand</b>: the <code>&amp;</code> sign.</li><li><b>Flip</b>: turn true into false, and false into true.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li>Is each one true or false? <code>50 &gt; 30</code>, <code>120 &gt; 120</code>, <code>120 &gt;= 120</code>, <code>4321 != 4321</code></li><li><code>bool a = true;</code> and <code>bool b = false;</code> What do <code>(a &amp;&amp; b)</code>, <code>(a || b)</code> and <code>(!a)</code> print?</li><li>Write <code>lift.cpp</code>: a lift can carry at most 8 people. Make <code>int people = 9;</code> and print <code>(people &lt;= 8)</code>.</li><li>Find the bug: <code>bool same = (typed = pin);</code></li></ol><div class="ans">Answers: 1: true, false, true, false. 2: 0, 1 and 0. 3: it prints 0, because 9 is too many. 4: one = puts pin into typed. To ask if they are the same, use two: bool same = (typed == pin);</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>

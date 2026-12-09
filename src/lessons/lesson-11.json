@@ -1,0 +1,51 @@
+{
+ "n": 11,
+ "title": "Else-if ladders and the switch statement",
+ "sub": "Pick one road from many",
+ "big": "A ladder checks step by step and stops at the first yes. A switch jumps straight to the matching case.",
+ "sections": [
+  {
+   "heading": "Key points",
+   "html": "<ol><li><code>else if</code> is just <code>else</code> and then <code>if</code>. It means: if the question before was false, ask a new question.</li><li>An <b>else-if ladder</b> asks one question per step, from top to bottom. At the <b>first yes</b> it stops. It never looks at the steps below.</li><li>A plain <code>else</code> at the bottom is the floor of the ladder. It has no question. It catches everything else.</li><li>Put the <b>hardest</b> question first, then the next hardest, then the easiest.</li><li>A <code>switch</code> looks at one box and jumps to the matching <code>case</code>. A case is a label: if the box holds this value, start here.</li><li><code>break;</code> means: we are done, leave the switch now. <code>default</code> is like else: it runs when no case matches.</li><li>A switch works only with whole numbers and single chars, and only with <b>exact</b> values.</li></ol>"
+  },
+  {
+   "heading": "The grade ladder",
+   "html": "<table><tr><th>Marks</th><th>Result</th></tr><tr><td>90 or more</td><td>Grade A</td></tr><tr><td>60 or more</td><td>Grade B</td></tr><tr><td>40 or more</td><td>Grade C</td></tr><tr><td>below 40</td><td>Try again</td></tr></table><div class=\"code\"><div class=\"ctitle\">grade.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int marks = 72;\n    if (marks &gt;= 90) {                 // top step: hardest question\n        cout &lt;&lt; &quot;Grade A&quot; &lt;&lt; endl;\n    } else if (marks &gt;= 60) {          // 72 &gt;= 60: the first yes\n        cout &lt;&lt; &quot;Grade B&quot; &lt;&lt; endl;\n    } else if (marks &gt;= 40) {          // never asked for 72\n        cout &lt;&lt; &quot;Grade C&quot; &lt;&lt; endl;\n    } else {                           // the floor: no question\n        cout &lt;&lt; &quot;Try again&quot; &lt;&lt; endl;\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Grade B</pre></div><p>72 is also at least 40, but Grade C is not printed. The ladder already stopped at the first yes. With 95, the very first step says yes: only Grade A. With 25, every question says no, so we reach the floor: Try again.</p><p class=\"tip\">In the video, the top two lines (<code>#include &lt;iostream&gt;</code> and <code>using namespace std;</code>) are left off the cards. They are still at the top of every program.</p>"
+  },
+  {
+   "heading": "Battery warning with cin",
+   "html": "<div class=\"code\"><div class=\"ctitle\">battery.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int battery;\n    cout &lt;&lt; &quot;Battery level: &quot;;\n    cin &gt;&gt; battery;\n    if (battery &lt;= 5) {                  // 5 or less is the hardest test\n        cout &lt;&lt; &quot;Charge now!&quot; &lt;&lt; endl;\n    } else if (battery &lt;= 20) {\n        cout &lt;&lt; &quot;Low battery&quot; &lt;&lt; endl;\n    } else {\n        cout &lt;&lt; &quot;Battery OK&quot; &lt;&lt; endl;\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Run</div><pre>Battery level: 15\nLow battery</pre></div><div class=\"code\"><div class=\"ctitle\">Run</div><pre>Battery level: 3\nCharge now!</pre></div>"
+  },
+  {
+   "heading": "switch: the vending machine",
+   "html": "<p>Press 2 on a vending machine. It does not try button 1 first. It goes straight to slot 2. A switch works like that.</p><div class=\"code\"><div class=\"ctitle\">vending.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int choice = 2;\n    switch (choice) {                   // look in this one box\n        case 1:                         // a label: start here if choice is 1\n            cout &lt;&lt; &quot;Water&quot; &lt;&lt; endl;\n            break;                      // leave the switch now\n        case 2:\n            cout &lt;&lt; &quot;Juice&quot; &lt;&lt; endl;\n            break;\n        default:                        // no case matches\n            cout &lt;&lt; &quot;Wrong button&quot; &lt;&lt; endl;\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Juice</pre></div><p>With <code>choice = 5</code> there is no case 5, so <code>default</code> runs: Wrong button.</p>"
+  },
+  {
+   "heading": "The helpline and the traffic light",
+   "html": "<p>Each case can fit on one line: the label, the work, and break.</p><div class=\"code\"><div class=\"ctitle\">helpline.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int key;\n    cout &lt;&lt; &quot;Press 1, 2 or 3: &quot;;\n    cin &gt;&gt; key;\n    switch (key) {\n        case 1: cout &lt;&lt; &quot;English&quot; &lt;&lt; endl; break;\n        case 2: cout &lt;&lt; &quot;Hindi&quot; &lt;&lt; endl; break;\n        case 3: cout &lt;&lt; &quot;Please wait&quot; &lt;&lt; endl; break;   // talk to a person\n        default: cout &lt;&lt; &quot;Wrong key&quot; &lt;&lt; endl;\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Run</div><pre>Press 1, 2 or 3: 2\nHindi</pre></div><p>A switch can also use a <code>char</code>: one letter, in single quotes.</p><div class=\"code\"><div class=\"ctitle\">traffic_light.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    char light = 'y';                   // y for yellow\n    switch (light) {\n        case 'r': cout &lt;&lt; &quot;Stop&quot; &lt;&lt; endl; break;\n        case 'y': cout &lt;&lt; &quot;Get ready&quot; &lt;&lt; endl; break;\n        case 'g': cout &lt;&lt; &quot;Go&quot; &lt;&lt; endl; break;\n        default: cout &lt;&lt; &quot;Broken light&quot; &lt;&lt; endl;\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Get ready</pre></div>"
+  },
+  {
+   "heading": "Ladder or switch?",
+   "html": "<table><tr><th>Your question</th><th>Use</th><th>Example</th></tr><tr><td>Is it more, or less?</td><td>else-if ladder</td><td>marks at least 90, battery 20 or less</td></tr><tr><td>Is one box exactly this value?</td><td>switch</td><td>button 1, 2 or 3</td></tr></table><ul><li>A switch works with <code>int</code> and <code>char</code>.</li><li>It does <b>not</b> work with a <code>string</code>, or a number with a point like 2.5.</li><li>A case cannot ask: is it bigger than 90? It can only ask: is it exactly this value?</li><li>Any switch can be written as a ladder. But a switch is often easier to read.</li></ul>"
+  },
+  {
+   "heading": "Fall through on purpose",
+   "html": "<p>Day 1 is Monday, so day 6 is Saturday and day 7 is Sunday. Two labels can share the same work:</p><div class=\"code\"><div class=\"ctitle\">weekend.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int day = 7;\n    switch (day) {\n        case 6:                         // no work here: falls into case 7\n        case 7:\n            cout &lt;&lt; &quot;Weekend!&quot; &lt;&lt; endl;\n            break;\n        default:\n            cout &lt;&lt; &quot;School day&quot; &lt;&lt; endl;\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Weekend!</pre></div><p>Both 6 and 7 print Weekend!</p>"
+  },
+  {
+   "heading": "Three mistakes beginners make",
+   "html": "<div class=\"warn\"><ol><li><b>Separate ifs, with no else (no error!).</b> With <code>marks = 95</code>, three ifs one after the other print <code>Grade A</code>, <code>Grade B</code> and <code>Grade C</code>. Each if is its own question, so C++ asks all three, every time. Fix: join them with <code>else if</code>. Then only the first yes counts.</li><li><b>Steps in the wrong order (no error!).</b> The top step asks <code>if (marks &gt;= 40)</code>. With 95, that is yes, so it prints <code>Grade C</code> and stops. The A step is never reached. Fix: hardest question first: 90, then 60, then 40.</li><li><b>A missing break.</b> With <code>choice = 1</code>, it prints <code>Water</code> and then <code>Juice</code>: two drinks for one button!<div class=\"code\"><pre>case 1:\n    cout &lt;&lt; &quot;Water&quot; &lt;&lt; endl;   // &lt;- no break here\ncase 2:\n    cout &lt;&lt; &quot;Juice&quot; &lt;&lt; endl;\n    break;</pre></div>A case is only a label. It says where to start, not where to stop. Without break, C++ keeps going into the next case, without checking it. This is called <b>fall through</b>. The compiler usually does not even warn you. Fix: end every case with <code>break;</code></li></ol></div>"
+  },
+  {
+   "heading": "Words to remember",
+   "html": "<ul><li><b>Else-if ladder</b>: if, else if, ..., else: one question per step, from top to bottom.</li><li><b>Switch</b>: looks at one box and jumps to the matching case.</li><li><b>Case</b>: a label inside a switch. It says where to start.</li><li><b>Break</b>: leave the switch now.</li><li><b>Default</b>: the case that runs when no case matches.</li><li><b>Fall through</b>: with no break, the code falls into the next case.</li></ul>"
+  }
+ ],
+ "practice": [
+  "In the grade ladder, what is printed for <code>marks = 60</code>? And for <code>marks = 39</code>?",
+  "In the traffic light program, what is printed for <code>char light = 'g';</code>? And for <code>'b'</code>?",
+  "Ladder or switch? (a) battery 20 or less, (b) helpline key 1, 2 or 3, (c) marks at least 90.",
+  "Find the bug: the vending machine prints Water and Juice when you press 1."
+ ],
+ "answers": "1: Grade B (60 is at least 60) and Try again. 2: Go and Broken light (no case matches, so default runs). 3: (a) ladder, (b) switch, (c) ladder. 4: case 1 has no break, so the code falls through into case 2. Add break; after the Water line."
+}
