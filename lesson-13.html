@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 13: Loops part 2: while and do-while | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 13</div>
+<h1>Loops part 2: while and do-while</h1><div class="sub">Loops that keep going until something happens</div></div>
+<div class="big">A while loop keeps going, as long as its question gets a yes.</div>
+<h2>Key points</h2><ol><li>A <b>while loop</b> asks a question, and keeps repeating the job while the answer is yes (true).</li><li>The word <i>while</i> means: during the time that. While you are hungry, keep eating.</li><li>Write <code>while</code>, then the check in round brackets, then the job (the <b>body</b>) in curly brackets.</li><li>The same three parts as a for loop are here, in different places: the <b>start</b> is above the loop, the <b>check</b> is in the round brackets, the <b>step</b> is inside the body.</li><li>A while loop always checks <b>first</b>. Check, job, check, job. A no answer ends the loop.</li><li>Use a while loop when you <b>don't know the count</b>, like an ATM asking for a PIN until it is right.</li><li>A <b>do-while loop</b> does the job first, and checks after. It ends with a semicolon: <code>} while (check);</code></li><li>A while loop can run <b>zero</b> times. A do-while loop always runs <b>at least once</b>.</li></ol><h2>The while loop</h2><p>Counting from one to five, the while way:</p><div class="code"><div class="ctitle">1_while_count.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int count = 1;              // start: above the loop
+    while (count &lt;= 5) {        // check: in the round brackets
+        cout &lt;&lt; count &lt;&lt; &quot; &quot;;
+        count++;                // step: inside the body
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1 2 3 4 5 </pre></div><p>It does the same job as the for loop from lesson 12.</p><h2>Step by step</h2><table><tr><th>count</th><th>Check</th><th>What happens</th></tr><tr><td>1</td><td>1 &lt;= 5? yes</td><td>print 1, then count becomes 2</td></tr><tr><td>2</td><td>2 &lt;= 5? yes</td><td>print 2, then count becomes 3</td></tr><tr><td>3, 4, 5</td><td>yes</td><td>the same: print, then add one</td></tr><tr><td>6</td><td>6 &lt;= 5? <b>no</b></td><td>the loop stops</td></tr></table><h2>When you don't know the count</h2><p>You have 1 rupee. Every day your money doubles (two times as much). How many days until you have 1000 rupees or more? We don't know yet. That is the answer we want!</p><div class="code"><div class="ctitle">2_double_money.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int money = 1;
+    int days = 0;
+    while (money &lt; 1000) {      // we don't know how many days
+        money = money * 2;      // double it
+        days++;                 // one more day has passed
+    }
+    cout &lt;&lt; &quot;Days: &quot; &lt;&lt; days &lt;&lt; endl;
+    cout &lt;&lt; &quot;Money: &quot; &lt;&lt; money &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Days: 10
+Money: 1024</pre></div><p>The money goes 2, 4, 8, 16, 32, 64, 128, 256, 512 (still less than 1000), then 1024. Now the check says no. Ten days! The loop found the count for us.</p><h2>Counting digits</h2><p>A <b>digit</b> is one single sign, from 0 to 9. When you divide two whole numbers in C++, the part after the point is thrown away. So <code>4072 / 10</code> is <code>407</code>: the last digit falls off.</p><div class="code"><div class="ctitle">3_digits.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 4072;
+    int digits = 0;
+    while (n &gt; 0) {
+        n = n / 10;             // the last digit falls off
+        digits++;               // count the cut
+    }
+    cout &lt;&lt; &quot;Digits: &quot; &lt;&lt; digits &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Digits: 4</pre></div><table><tr><th>n</th><th>4072</th><th>407</th><th>40</th><th>4</th><th>0</th></tr><tr><td>digits</td><td>0</td><td>1</td><td>2</td><td>3</td><td>4</td></tr></table><p>When n is 0, the check <code>0 &gt; 0</code> is false, so the loop stops.</p><h2>The ATM PIN check</h2><p>Our secret PIN is 1234.</p><div class="code"><div class="ctitle">4_pin_while.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int pin;
+    cout &lt;&lt; &quot;Enter PIN: &quot;;      // ask once before the loop
+    cin &gt;&gt; pin;
+    while (pin != 1234) {       // != means not equal to
+        cout &lt;&lt; &quot;Wrong! Try again: &quot;;
+        cin &gt;&gt; pin;             // ask again inside the loop
+    }
+    cout &lt;&lt; &quot;Welcome!&quot; &lt;&lt; endl; // only with the right PIN
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Run</div><pre>Enter PIN: 1111
+Wrong! Try again: 4321
+Wrong! Try again: 1234
+Welcome!</pre></div><p>Three tries this time. Next time it could be one, or ten. But see: we ask for the PIN <b>two times</b> in the code. Once before the loop (so the check has a PIN to look at), and once inside it.</p><h2>The do-while loop</h2><p>Think of a game on your phone. You always play the first round. Then it asks: play again? Do the job first, then check.</p><div class="code"><div class="ctitle">5_pin_do_while.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int pin;
+    do {                        // do the job first
+        cout &lt;&lt; &quot;Enter PIN: &quot;;
+        cin &gt;&gt; pin;             // we ask in just one place
+    } while (pin != 1234);      // then check. Note the ; at the end!
+    cout &lt;&lt; &quot;Welcome!&quot; &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Run</div><pre>Enter PIN: 1111
+Enter PIN: 1234
+Welcome!</pre></div><p>The same job, but cleaner: we ask in just one place.</p><h2>while vs do-while</h2><p>Pause and think: x is 10, and both loops check <code>x &lt; 5</code>. What will each print?</p><div class="code"><div class="ctitle">6_at_least_once.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int x = 10;
+    while (x &lt; 5) {             // checks first: 10 &lt; 5? no
+        cout &lt;&lt; &quot;while ran&quot; &lt;&lt; endl;
+    }
+    do {                        // runs first, then checks
+        cout &lt;&lt; &quot;do-while ran&quot; &lt;&lt; endl;
+    } while (x &lt; 5);
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>do-while ran</pre></div><table><tr><th></th><th>while</th><th>do-while</th></tr><tr><td>Order</td><td>check first, then job</td><td>job first, then check</td></tr><tr><td>Runs at least</td><td>0 times</td><td>1 time</td></tr><tr><td>Like a shop guard who</td><td>checks your bag at the door</td><td>checks your bag on the way out</td></tr><tr><td>Semicolon at the end?</td><td>no</td><td><b>yes</b>: <code>} while (x &lt; 5);</code></td></tr></table><h2>Which loop should you pick?</h2><table><tr><th>If...</th><th>Use</th><th>Example</th></tr><tr><td>you know the count</td><td><code>for</code></td><td>ten rows of a times table</td></tr><tr><td>you wait for something to happen</td><td><code>while</code></td><td>doubling money until 1000</td></tr><tr><td>the job must happen at least once</td><td><code>do-while</code></td><td>asking for a PIN, a game menu</td></tr></table><p>In short: for counts, while waits, and do-while does first.</p><h2>Mistakes beginners make</h2><div class="warn"><ol><li><b>Forgetting the step.</b> In <code>7_mistake_forgot_step.cpp</code> there is no <code>count++</code>. count stays 1, the check is always true, and it prints <code>1 1 1 ...</code> forever. This is an <b>infinite loop</b>. Press <b>Ctrl + C</b> to stop it. Fix: inside the loop, always change something that the check looks at.</li><li><b>No semicolon after do-while.</b> <code>} while (pin != 1234)</code> without the <code>;</code> does not even build. g++ says:<br><code>error: expected ';' before 'cout'</code><br>Fix: put the semicolon back, right after the round brackets.</li><li><b>One = instead of two.</b> One equals sign does not compare. It puts a value into a box.</li></ol><div class="code"><div class="ctitle">9_mistake_assign.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char answer = 'y';
+    while (answer = 'y') {      // one = puts y into answer!
+        cout &lt;&lt; &quot;Playing...&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Again? (y/n): &quot;;
+        cin &gt;&gt; answer;
+    }
+    cout &lt;&lt; &quot;Bye!&quot; &lt;&lt; endl;
+    return 0;
+}</pre></div><p>Each time the check runs, it puts y into answer. So even when you type n, it changes back to y, and the game never ends! g++ <code>-Wall</code> warns you:<br><code>warning: suggest parentheses around assignment used as truth value</code><br>In simple words: did you really mean to put a value in here? Always read your warnings!</p></div><p>The fix: two equals signs compare (you learned this in lesson 9).</p><div class="code"><div class="ctitle">10_fixed_assign.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char answer = 'y';
+    while (answer == 'y') {     // two == compares
+        cout &lt;&lt; &quot;Playing...&quot; &lt;&lt; endl;
+        cout &lt;&lt; &quot;Again? (y/n): &quot;;
+        cin &gt;&gt; answer;
+    }
+    cout &lt;&lt; &quot;Bye!&quot; &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Run</div><pre>Playing...
+Again? (y/n): y
+Playing...
+Again? (y/n): n
+Bye!</pre></div><h2>Words to remember</h2><ul><li><b>while</b>: during the time that.</li><li><b>Body</b>: the code inside the curly brackets of a loop.</li><li><b>Double</b>: make two times as much.</li><li><b>Digit</b>: one single sign, from 0 to 9.</li><li><b>!=</b>: not equal to.</li><li><b>Infinite loop</b>: a loop without end. Stop it with Ctrl + C.</li><li><b>At least once</b>: one time or more.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li>What does this print? <code>int x = 3; while (x &gt; 0) { cout &lt;&lt; x &lt;&lt; " "; x--; }</code></li><li>Change <code>2_double_money.cpp</code> so it stops at 100 rupees or more (<code>money &lt; 100</code>). How many days does it print?</li><li>Run <code>3_digits.cpp</code> with <code>n = 95</code>. What does it print? And with <code>n = 0</code>?</li><li>Find the bug: <code>do { cout &lt;&lt; "Hi" &lt;&lt; endl; } while (false)</code> does not build. Why?</li></ol><div class="ans">Answers: 1: 3 2 1. 2: Days: 7 (the money goes 2, 4, 8, 16, 32, 64, 128). 3: Digits: 2. With n = 0 it prints Digits: 0, because 0 &gt; 0 is false and the while loop runs zero times. 4: the semicolon after while (false) is missing. A do-while must end with ;.</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>
