@@ -1,0 +1,159 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 15: Patterns part 1: squares and triangles of stars | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 15</div>
+<h1>Patterns part 1: squares and triangles of stars</h1><div class="sub">Two loops and one simple recipe to draw shapes with stars</div></div>
+<div class="big">Every pattern is two questions: how many rows? How many stars on each row?</div>
+<h2>Key points</h2><ol><li>A <b>pattern</b> is a picture that follows a rule, like the tiles on a floor. With nested loops, text can make a picture.</li><li>A <b>row</b> goes across, from left to right (one line of seats in a cinema). A <b>column</b> goes from top to bottom (a tall stack of books).</li><li>On screen, we print one row at a time, from top to bottom. We can't go back up. Inside a row, we print from left to right.</li><li><b>The recipe.</b> Question 1: how many rows? That is the <b>outer loop</b>. Question 2: on each row, how many stars? That is the <b>inner loop</b>.</li><li>After each row, print <code>endl</code> to go down to the next line.</li><li>Square: both loops run <code>n</code> times. Triangle: the inner loop goes up to <code>row</code>. Upside-down triangle: up to <code>n - row + 1</code>.</li><li>Make a table, find the rule, and the code almost writes itself.</li></ol><h2>A square of stars</h2><p>4 rows, and 4 stars on each row. We keep the size in a box called <code>n</code>, so we can change it in one place. <code>col</code> is short for column.</p><div class="code"><div class="ctitle">1_square.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 4;                                  // the size of the square
+    for (int row = 1; row &lt;= n; row++) {        // question 1: how many rows?
+        for (int col = 1; col &lt;= n; col++) {    // question 2: how many stars?
+            cout &lt;&lt; &quot;* &quot;;                       // a star and a space
+        }
+        cout &lt;&lt; endl;                           // row done: go down
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>* * * * 
+* * * * 
+* * * * 
+* * * * </pre></div><p>Why <code>"* "</code> with a space? Letters on screen are tall and thin. The space makes the square look like a square.</p><table><tr><th>row</th><th>col goes</th><th>Then</th></tr><tr><td>1</td><td>1, 2, 3, 4</td><td>col becomes 5: 5 is more than 4, inner loop stops. endl.</td></tr><tr><td>2</td><td>starts again: 1, 2, 3, 4</td><td>endl</td></tr><tr><td>3, 4</td><td>1, 2, 3, 4</td><td>endl</td></tr><tr><td>5</td><td></td><td>the outer loop stops too</td></tr></table><h2>Let the user pick the size</h2><p><code>cin</code> reads a number that the user types into n.</p><div class="code"><div class="ctitle">2_square_input.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n;
+    cout &lt;&lt; &quot;Size: &quot;;
+    cin &gt;&gt; n;                                   // the user picks the size
+    for (int row = 1; row &lt;= n; row++) {
+        for (int col = 1; col &lt;= n; col++) {
+            cout &lt;&lt; &quot;* &quot;;
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Run</div><pre>Size: 5
+* * * * * 
+* * * * * 
+* * * * * 
+* * * * * 
+* * * * * </pre></div><p>We changed nothing in the loops. Only n changed. That is why we use n.</p><p>Pause and think: if the user types 6, how many stars? 6 rows times 6 stars = <b>36</b>.</p><h2>A triangle of stars</h2><p>Think of a staircase: each step is a little bigger.</p><table><tr><th>Row</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>Stars</td><td>1</td><td>2</td><td>3</td><td>4</td></tr></table><p>The rule: the number of stars is the same as the row number. So the inner loop goes up to <code>row</code> instead of <code>n</code>. That one word is the whole difference.</p><div class="code"><div class="ctitle">3_triangle.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 4;
+    for (int row = 1; row &lt;= n; row++) {
+        for (int col = 1; col &lt;= row; col++) {  // up to row, not n
+            cout &lt;&lt; &quot;* &quot;;
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>* 
+* * 
+* * * 
+* * * * </pre></div><p>Each time the outer loop moves, the inner loop gets one more turn.</p><p>Pause and think: a triangle with 5 rows. How many stars? 1 + 2 + 3 + 4 + 5 = <b>15</b>.</p><h2>The upside-down triangle</h2><p>Think of an ice cream cone: wide at the top, thin at the bottom.</p><table><tr><th>Row</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td>Stars</td><td>4</td><td>3</td><td>2</td><td>1</td></tr><tr><td>Row + stars</td><td>5</td><td>5</td><td>5</td><td>5</td></tr></table><p>Always 5! So the stars are 5 minus the row. And 5 is n + 1. In code: <code>n - row + 1</code>.</p><div class="code"><div class="ctitle">4_triangle_down.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 4;
+    for (int row = 1; row &lt;= n; row++) {
+        for (int col = 1; col &lt;= n - row + 1; col++) {  // 4, 3, 2, 1 stars
+            cout &lt;&lt; &quot;* &quot;;
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>* * * * 
+* * * 
+* * 
+* </pre></div><p>Row 1: 4 - 1 + 1 = 4 stars. Row 4: 4 - 4 + 1 = 1 star.</p><p><b>A second way:</b> count the rows backwards. <code>row--</code> makes row smaller each time.</p><div class="code"><div class="ctitle">5_triangle_down_backwards.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 4;
+    for (int row = n; row &gt;= 1; row--) {        // row goes 4, 3, 2, 1
+        for (int col = 1; col &lt;= row; col++) {  // same as the first triangle
+            cout &lt;&lt; &quot;* &quot;;
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>* * * * 
+* * * 
+* * 
+* </pre></div><p>Two different programs, the same picture.</p><h2>A hollow square</h2><p>Like a picture frame: stars only on the edges, spaces in the middle. The top row is row 1, the bottom row is row n. The left edge is col 1, the right edge is col n. <code>||</code> means <b>or</b>: true if any one part is true.</p><div class="code"><div class="ctitle">6_hollow_square.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 5;
+    for (int row = 1; row &lt;= n; row++) {
+        for (int col = 1; col &lt;= n; col++) {
+            if (row == 1 || row == n ||         // top or bottom edge
+                col == 1 || col == n) {         // left or right edge
+                cout &lt;&lt; &quot;* &quot;;
+            } else {
+                cout &lt;&lt; &quot;  &quot;;                   // two spaces in the middle
+            }
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>* * * * * 
+*       * 
+*       * 
+*       * 
+* * * * * </pre></div><p>In the middle we print <b>two</b> spaces, because a star and its space take two places.</p><h2>Shapes and their rules</h2><table><tr><th>Shape</th><th>Outer loop</th><th>Inner loop goes up to</th></tr><tr><td>Square</td><td><code>row</code> 1 to n</td><td><code>n</code></td></tr><tr><td>Triangle</td><td><code>row</code> 1 to n</td><td><code>row</code></td></tr><tr><td>Upside-down triangle</td><td><code>row</code> 1 to n</td><td><code>n - row + 1</code></td></tr><tr><td>Upside-down triangle (way 2)</td><td><code>row</code> n down to 1</td><td><code>row</code></td></tr></table><h2>Mistakes beginners make</h2><div class="warn"><p><b>endl inside the inner loop.</b> Look closely at where endl is:</p><div class="code"><div class="ctitle">7_mistake_endl_inside.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 3;
+    for (int row = 1; row &lt;= n; row++) {
+        for (int col = 1; col &lt;= n; col++) {
+            cout &lt;&lt; &quot;* &quot;;
+            cout &lt;&lt; endl;       // wrong place: inside the inner loop!
+        }
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>* 
+* 
+* 
+* 
+* 
+* 
+* 
+* 
+* </pre></div><p>After every single star, we go to a new line. 9 lines: one tall line of stars, not a square! g++ <code>-Wall</code> gives <b>no error and no warning</b>, so you must look at the output.</p><p>Fix: move <code>cout &lt;&lt; endl;</code> down, after the inner loop's closing bracket (like in <code>1_square.cpp</code>). Then endl runs once for each row, not once for each star.</p></div><p>Remember: stars go inside the inner loop. endl goes outside it.</p><h2>Words to remember</h2><ul><li><b>Pattern</b>: a picture that follows a rule.</li><li><b>Row</b>: a line that goes across, left to right.</li><li><b>Column</b> (<code>col</code>): a line that goes from top to bottom.</li><li><b>Outer loop</b>: makes the rows.</li><li><b>Inner loop</b>: makes the stars on one row.</li><li><b>Hollow</b>: empty in the middle.</li><li><b>||</b>: or. True if any one part is true.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li>How many stars does <code>2_square_input.cpp</code> print if the user types 3?</li><li>Change <code>1_square.cpp</code> so it prints 3 rows of 6 stars (a rectangle). Which two things change?</li><li>In <code>4_triangle_down.cpp</code> with n = 6, how many stars are on row 2?</li><li>Find the bug: a square prints as one tall line of stars. What is wrong?</li></ol><div class="ans">Answers: 1: 3 times 3 = 9. 2: the outer loop goes up to 3 and the inner loop goes up to 6 (for example <code>row &lt;= 3</code> and <code>col &lt;= 6</code>). 3: 6 - 2 + 1 = 5. 4: <code>endl</code> is inside the inner loop. Move it after the inner loop's closing bracket.</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>
