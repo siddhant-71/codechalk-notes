@@ -1,0 +1,148 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 16: Patterns part 2: number and letter triangles | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 16</div>
+<h1>Patterns part 2: number and letter triangles</h1><div class="sub">The same loops, but we print numbers and letters instead of stars</div></div>
+<div class="big">Same loops. Change what you print, and you get a new pattern.</div>
+<h2>Key points</h2><ol><li>The recipe from last time: question 1, how many rows? (the outer loop). Question 2, how many things on each row? (the inner loop). For a triangle, the answer to question 2 is the row number.</li><li>Today we add <b>question 3: what do we print?</b> A star, a number or a letter. The loops stay the same.</li><li>Print <code>col</code> and you get 1, 1 2, 1 2 3. col starts again from 1 on every row.</li><li>Print <code>row</code> and you get 1, 2 2, 3 3 3. row stays the same along a row.</li><li>A box made <b>outside</b> the loops keeps its value from row to row. It keeps counting.</li><li>A <code>char</code> holds one letter, in single quotes: <code>'A'</code>. Inside the computer every letter is stored as a number: A is 65, B is 66, C is 67.</li><li>Adding one to a char moves it to the next letter: A becomes B.</li><li>To see a letter, keep it in a <code>char</code> box.</li></ol><h2>The number triangle</h2><p>Think of a small child learning to count: 1. Then 1, 2. Each time the child starts again from 1 and counts a little further. Which box goes 1, then 2? <code>col</code> does! So we print col instead of a star.</p><div class="code"><div class="ctitle">1_number_triangle.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 4;
+    for (int row = 1; row &lt;= n; row++) {
+        for (int col = 1; col &lt;= row; col++) {
+            cout &lt;&lt; col &lt;&lt; &quot; &quot;;     // print col, not a star
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1 
+1 2 
+1 2 3 
+1 2 3 4 </pre></div><p>There are no quotes around col, so C++ prints the value inside the box, not the word col.</p><table><tr><th>row</th><th>col goes</th><th>Prints</th></tr><tr><td>1</td><td>1, then 2 (2 is more than 1: stop)</td><td>1</td></tr><tr><td>2</td><td>1, 2, then 3 (stop)</td><td>1 2</td></tr><tr><td>3</td><td>1, 2, 3</td><td>1 2 3</td></tr></table><p>col always starts again from 1. That is why every row starts with 1.</p><h2>Print row instead</h2><p>Pause and think: what if we print row instead of col? On the second row, row is 2 the whole time, and the inner loop runs 2 times.</p><div class="code"><div class="ctitle">2_row_triangle.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 4;
+    for (int row = 1; row &lt;= n; row++) {
+        for (int col = 1; col &lt;= row; col++) {
+            cout &lt;&lt; row &lt;&lt; &quot; &quot;;     // row stays the same along a row
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1 
+2 2 
+3 3 3 
+4 4 4 4 </pre></div><p>The shape is the same. Only the numbers are different. col changes along a row. row stays the same along a row.</p><h2>Floyd's triangle: numbers that keep going</h2><p>Think of tickets at a bus counter. Each person gets the next number. A new bus comes, but the numbers do not start again. Here each row is like a new bus. This shape is called <b>Floyd's triangle</b>.</p><p>col can't do this, because it starts again at 1 on every row. So we need our own box, <code>num</code>, made <b>before both loops</b>. It never goes back to 1.</p><div class="code"><div class="ctitle">3_counting_triangle.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 4;
+    int num = 1;                    // made before both loops
+    for (int row = 1; row &lt;= n; row++) {
+        for (int col = 1; col &lt;= row; col++) {
+            cout &lt;&lt; num &lt;&lt; &quot; &quot;;
+            num++;                  // the next ticket is ready
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1 
+2 3 
+4 5 6 
+7 8 9 10 </pre></div><p>Row 1 prints 1, then num is 2. Row 2 prints 2 and 3, then num is 4. The row ends, but num does not go back, so row 3 starts with 4.</p><p>Pause and think: if n was 5, the last number would be 10 + 5 = <b>15</b>.</p><h2>Letters: the letter triangle</h2><p>A <code>char</code> holds one letter. Every letter is stored as a number:</p><table><tr><th>Letter</th><th>'A'</th><th>'B'</th><th>'C'</th></tr><tr><td>Number inside</td><td>65</td><td>66</td><td>67</td></tr></table><p>So <code>letter++</code> moves one step along the alphabet.</p><div class="code"><div class="ctitle">4_letter_triangle.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 4;
+    for (int row = 1; row &lt;= n; row++) {
+        char letter = 'A';          // every row starts again from A
+        for (int col = 1; col &lt;= row; col++) {
+            cout &lt;&lt; letter &lt;&lt; &quot; &quot;;
+            letter++;               // the next letter
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>A 
+A B 
+A B C 
+A B C D </pre></div><p>On row 3: letter starts at A. Print A, it becomes B. Print B, it becomes C. Print C. Three letters, so the row ends. On row 4, letter goes back to A, because <code>char letter = 'A';</code> is inside the outer loop.</p><h2>Letters that keep going</h2><p>Pause and think: what if we make letter just once, before both loops, like num in the ticket triangle? Move that one line up:</p><div class="code"><div class="ctitle">5_letters_keep_going.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 4;
+    char letter = 'A';              // moved up: made just once
+    for (int row = 1; row &lt;= n; row++) {
+        for (int col = 1; col &lt;= row; col++) {
+            cout &lt;&lt; letter &lt;&lt; &quot; &quot;;
+            letter++;
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>A 
+B C 
+D E F 
+G H I J </pre></div><table><tr><th>Where the box is made</th><th>What happens</th></tr><tr><td>inside the outer loop</td><td>starts again every row</td></tr><tr><td>outside both loops</td><td>keeps going</td></tr></table><h2>A times table triangle</h2><p>In C++, <code>*</code> means times. Row 3: col goes 1, 2, 3, so we get 3, 6, 9.</p><div class="code"><div class="ctitle">8_times_triangle.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int n = 4;
+    for (int row = 1; row &lt;= n; row++) {
+        for (int col = 1; col &lt;= row; col++) {
+            cout &lt;&lt; row * col &lt;&lt; &quot; &quot;;   // * means times
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1 
+2 4 
+3 6 9 
+4 8 12 16 </pre></div><p>A times table, in the shape of a triangle! You can print any maths you like, using row and col.</p><h2>Mistakes beginners make</h2><div class="warn"><p><b>Doing maths on a letter inside cout.</b> A + 1 is B, so you write this:</p><div class="code"><div class="ctitle">6_mistake_letter_maths.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; 'A' + 1 &lt;&lt; endl;        // we want B...
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>66</pre></div><p>It prints 66, not B! A is stored as 65. When you add a number to it, C++ gives you back a plain number: 65 + 1 = 66. And cout prints a plain number as a number. g++ <code>-Wall</code> gives <b>no error and no warning</b>.</p></div><p>The fix: put the answer into a char box first. Because next is a char, cout shows it as a letter.</p><div class="code"><div class="ctitle">7_fix_letter_maths.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    char next = 'A' + 1;            // keep the answer in a char box
+    cout &lt;&lt; next &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>B</pre></div><p>That is why, in our triangle, we kept the letter in a char box.</p><h2>Words to remember</h2><ul><li><b>col</b>: short for column. It counts the places across a row.</li><li><b>Floyd's triangle</b>: 1, 2 3, 4 5 6 ... The numbers keep going.</li><li><b>char</b>: a box that holds one letter, in single quotes like <code>'A'</code>.</li><li><b>65</b>: the number stored inside for capital A.</li><li><b>letter++</b>: move to the next letter.</li><li><b>*</b>: times.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li>In <code>1_number_triangle.cpp</code>, what does row 3 print if we print <code>col * 2</code>?</li><li>In <code>3_counting_triangle.cpp</code>, what is the first number on row 4?</li><li>In <code>4_letter_triangle.cpp</code>, change n to 5. What does the last row print?</li><li>Why does <code>cout &lt;&lt; 'A' + 1;</code> print 66? How do you make it print B?</li></ol><div class="ans">Answers: 1: 2 4 6. 2: 7 (row 1 uses 1, row 2 uses 2 and 3, row 3 uses 4, 5 and 6). 3: A B C D E. 4: A is stored as 65, and 'A' + 1 gives a plain number, 66. Put it in a char box first: <code>char next = 'A' + 1;</code> then <code>cout &lt;&lt; next;</code>.</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>
