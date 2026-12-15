@@ -1,0 +1,204 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 14: break, continue and loops inside loops | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 14</div>
+<h1>break, continue and loops inside loops</h1><div class="sub">Stop a loop early, skip a turn, and put a loop inside a loop</div></div>
+<div class="big">break means stop, continue means skip.</div>
+<h2>Key points</h2><ol><li>A for loop and a while loop stop only when the check becomes false. Two new words give you more control: <code>break</code> and <code>continue</code>.</li><li><b>break</b> means: stop this loop right now, and jump out of it. The program goes to the first line after the loop.</li><li>You saw break before, in the <code>switch</code> statement. It did the same job there: it jumped out.</li><li>Use break when you <b>search</b> for something and you have found it. Like your lost keys on shelf three: you stop looking.</li><li><b>continue</b> means: skip the rest of this turn, and go to the next turn. The loop does not end.</li><li>In a while loop, <b>change the variable before you continue</b>, or the loop never ends.</li><li>A <b>nested loop</b> is a loop inside a loop. The inner loop finishes all its turns before the outer loop moves one step.</li><li>break only leaves the <b>one loop it is inside</b>.</li></ol><h2>break: stop the loop</h2><p>This loop counts i from 1 to 10. But if i is 4, we break.</p><div class="code"><div class="ctitle">1_break_basic.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 10; i++) {
+        if (i == 4) {
+            break;              // stop the loop right now
+        }
+        cout &lt;&lt; i &lt;&lt; &quot; &quot;;
+    }
+    cout &lt;&lt; endl &lt;&lt; &quot;Loop is over&quot; &lt;&lt; endl;  // break jumps here
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1 2 3 
+Loop is over</pre></div><table><tr><th>i</th><th>i == 4?</th><th>What happens</th></tr><tr><td>1</td><td>no</td><td>print 1</td></tr><tr><td>2</td><td>no</td><td>print 2</td></tr><tr><td>3</td><td>no</td><td>print 3</td></tr><tr><td>4</td><td><b>yes</b></td><td>break! 4 is never printed. 5 to 10 never happen.</td></tr></table><p>After the break, the program jumps to the line after the loop and prints <code>Loop is over</code>.</p><p>Pause and think: what if the check is <code>i == 6</code>?</p><div class="code"><div class="ctitle">2_break_pause.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 10; i++) {
+        if (i == 6) {           // now the check is 6
+            break;
+        }
+        cout &lt;&lt; i &lt;&lt; &quot; &quot;;
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1 2 3 4 5 </pre></div><p>When i becomes 6, the loop stops. 6 is never printed.</p><h2>Using break to search</h2><p>We want the first number after 50 that 7 divides exactly. We call that a <b>multiple</b> of 7: 7, 14, 21, and so on. The <code>%</code> sign gives the left over part after we divide. If <code>n % 7</code> is 0, nothing is left over.</p><div class="code"><div class="ctitle">3_first_multiple_of_7.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int n = 50; n &lt;= 100; n++) {
+        if (n % 7 == 0) {       // nothing left over: a multiple of 7
+            cout &lt;&lt; &quot;First multiple of 7: &quot; &lt;&lt; n &lt;&lt; endl;
+            break;              // found it, stop searching
+        }
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>First multiple of 7: 56</pre></div><p>The loop checks 50, 51, 52 ... At 56 the check is true. We print it, then break. Without break, the loop would keep going all the way to 100. That is wasted work.</p><h2>while (true) and break</h2><p>break also works in a while loop. <code>true</code> is always true, so this loop never stops by itself. break is the only way out.</p><div class="code"><div class="ctitle">4_while_true_break.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int total = 0;
+    int n = 1;
+    while (true) {              // never stops by itself
+        total = total + n;
+        if (total &gt; 20) {
+            break;              // the only way out
+        }
+        n++;
+    }
+    cout &lt;&lt; &quot;Stopped at &quot; &lt;&lt; n &lt;&lt; endl;
+    cout &lt;&lt; &quot;Total is &quot; &lt;&lt; total &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Stopped at 6
+Total is 21</pre></div><p>1 + 2 + 3 + 4 + 5 + 6 = 21. 21 is above 20, so the loop stops at 6, with a total of 21.</p><h2>continue: skip one turn</h2><p>A teacher calls roll numbers 1, 2, 3. Student 4 is absent, so she skips 4 and goes on to 5. She does not stop the class.</p><div class="code"><div class="ctitle">5_continue_basic.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 6; i++) {
+        if (i == 4) {
+            continue;           // skip the rest of this turn
+        }
+        cout &lt;&lt; i &lt;&lt; &quot; &quot;;       // not done when i is 4
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1 2 3 5 6 </pre></div><p>When i is 4, continue jumps over the print line. But the loop does not end! It goes to the step, and i becomes 5.</p><p>A nice use: print only the <b>odd</b> numbers from 1 to 10. If <code>i % 2</code> is 0, the number is <b>even</b>, so we skip it.</p><div class="code"><div class="ctitle">6_continue_odd.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int i = 1; i &lt;= 10; i++) {
+        if (i % 2 == 0) {       // even number?
+            continue;           // skip it
+        }
+        cout &lt;&lt; i &lt;&lt; &quot; &quot;;
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1 3 5 7 9 </pre></div><p>If we skip the odd numbers instead, we print only the even ones: 2 4 6 8 10.</p><h2>break vs continue</h2><p>Think of the songs on your phone.</p><table><tr><th></th><th>break</th><th>continue</th></tr><tr><td>Like pressing</td><td>STOP: the music ends</td><td>NEXT: this song is skipped, the music goes on</td></tr><tr><td>What it does</td><td>leaves the loop</td><td>skips only this one turn</td></tr><tr><td>In 1 to 6, at i == 4</td><td>1 2 3</td><td>1 2 3 5 6</td></tr></table><h2>Loops inside loops</h2><p>A building has 3 floors. Each floor has 3 rooms. A guard checks every room: on floor 1, rooms 1, 2, 3. Then floor 2, rooms 1, 2, 3. Then floor 3. The floors are the <b>outer loop</b>. The rooms are the <b>inner loop</b>. <b>Nested</b> means one thing inside another, like small boxes inside a big box.</p><div class="code"><div class="ctitle">9_building.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int floorNo = 1; floorNo &lt;= 3; floorNo++) {   // outer loop: floors
+        for (int room = 1; room &lt;= 3; room++) {        // inner loop: rooms
+            cout &lt;&lt; floorNo &lt;&lt; &quot;-&quot; &lt;&lt; room &lt;&lt; &quot; &quot;;
+        }
+        cout &lt;&lt; endl;           // floor done: new line
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1-1 1-2 1-3 
+2-1 2-2 2-3 
+3-1 3-2 3-3 </pre></div><table><tr><th>floorNo</th><th>room goes</th><th>Then</th></tr><tr><td>1</td><td>1, 2, 3</td><td>room becomes 4: 4 is more than 3, the inner loop ends</td></tr><tr><td>2</td><td>starts again from 1: 1, 2, 3</td><td>inner loop ends</td></tr><tr><td>3</td><td>1, 2, 3</td><td>inner loop ends</td></tr></table><p>Every new floor gives the inner loop a fresh start. The inner loop finishes all its turns <b>before</b> the outer loop moves one step. Like a clock: the minute hand goes all the way round before the hour hand moves one step.</p><p>How many rooms were printed? 3 floors times 3 rooms = <b>9</b>.</p><h2>A box of stars</h2><p>Nested loops are how we draw shapes. The outer loop makes the rows. The inner loop prints 5 stars on each row. Then <code>endl</code> ends the row.</p><div class="code"><div class="ctitle">10_star_rectangle.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int row = 1; row &lt;= 3; row++) {          // 3 rows
+        for (int star = 1; star &lt;= 5; star++) {   // 5 stars on each row
+            cout &lt;&lt; &quot;* &quot;;
+        }
+        cout &lt;&lt; endl;           // end the row
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>* * * * * 
+* * * * * 
+* * * * * </pre></div><p>Pause and think: the outer loop runs 4 times and the inner loop runs 5 times. How many stars? 4 times 5 = <b>20</b>.</p><h2>Mistakes beginners make</h2><div class="warn"><ol><li><b>continue in a while loop jumps over the step.</b> This should print 1 to 6 but skip 3:<div class="code"><div class="ctitle">7_mistake_continue_while.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int i = 1;
+    while (i &lt;= 6) {
+        if (i == 3) {
+            continue;           // jumps over i++ below!
+        }
+        cout &lt;&lt; i &lt;&lt; endl;
+        i++;                    // never reached when i is 3
+    }
+    return 0;
+}</pre></div>When i is 3, continue jumps over <code>i++</code>. So i stays 3, and the loop checks 3 again, forever. It prints 1 and 2, then it is stuck. Press <b>Ctrl + C</b> to stop it. g++ <code>-Wall</code> gives <b>no error and no warning</b>: the program builds, but it is wrong.</li><li><b>break only leaves one loop.</b> The guard looks for a lost cat in room 2 on floor 2:<div class="code"><div class="ctitle">11_mistake_break_inner.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    for (int floorNo = 1; floorNo &lt;= 3; floorNo++) {
+        for (int room = 1; room &lt;= 3; room++) {
+            cout &lt;&lt; floorNo &lt;&lt; &quot;-&quot; &lt;&lt; room &lt;&lt; &quot; &quot;;
+            if (floorNo == 2 &amp;&amp; room == 2) {    // the cat!
+                break;          // leaves only the rooms loop
+            }
+        }
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1-1 1-2 1-3 2-1 2-2 3-1 3-2 3-3 </pre></div>The cat is found at 2-2, but the search goes on to floor 3! break only jumped out of the inner loop (the rooms). The outer loop (the floors) kept going. Again, g++ gives no error and no warning.</li></ol></div><p>Fix for the while loop: change i before you continue.</p><div class="code"><div class="ctitle">8_fixed_continue_while.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int i = 1;
+    while (i &lt;= 6) {
+        if (i == 3) {
+            i++;                // change i first
+            continue;           // then skip
+        }
+        cout &lt;&lt; i &lt;&lt; endl;
+        i++;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1
+2
+4
+5
+6</pre></div><p>Fix for the nested loop: use a <code>bool</code> called found (a bool holds true or false). Set it to true and break out of the inner loop. Then, in the outer loop, check it and break again. Two breaks, for two loops.</p><div class="code"><div class="ctitle">12_fixed_break_flag.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    bool found = false;
+    for (int floorNo = 1; floorNo &lt;= 3; floorNo++) {
+        for (int room = 1; room &lt;= 3; room++) {
+            cout &lt;&lt; floorNo &lt;&lt; &quot;-&quot; &lt;&lt; room &lt;&lt; &quot; &quot;;
+            if (floorNo == 2 &amp;&amp; room == 2) {
+                found = true;   // remember it
+                break;          // leave the rooms loop
+            }
+        }
+        if (found) break;       // leave the floors loop too
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>1-1 1-2 1-3 2-1 2-2 </pre></div><h2>Words to remember</h2><ul><li><b>break</b>: stop the loop right now and jump out.</li><li><b>continue</b>: skip the rest of this turn and go to the next turn.</li><li><b>Multiple of 7</b>: a number 7 divides exactly (7, 14, 21 ...).</li><li><b>Odd / even</b>: odd numbers are 1, 3, 5 ...; even numbers are 2, 4, 6 ... (<code>i % 2 == 0</code>).</li><li><b>Nested loop</b>: a loop inside a loop.</li><li><b>Outer loop / inner loop</b>: the loop outside / the loop inside.</li><li><b>Ctrl + C</b>: stops a program that is stuck.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li>What does this print? <code>for (int i = 1; i &lt;= 10; i++) { if (i == 3) break; cout &lt;&lt; i &lt;&lt; " "; }</code></li><li>Change <code>6_continue_odd.cpp</code> so it skips the odd numbers. Which numbers does it print?</li><li>The outer loop runs 3 times and the inner loop runs 4 times. How many times does the inner job run?</li><li>In <code>11_mistake_break_inner.cpp</code>, why does the program still print 3-1 3-2 3-3?</li></ol><div class="ans">Answers: 1: 1 2. 2: change the check to <code>i % 2 != 0</code>; it prints 2 4 6 8 10. 3: 3 times 4 = 12. 4: break only leaves the loop it is inside (the rooms loop). The floors loop keeps going. Fix it with a bool found and a second break.</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>
