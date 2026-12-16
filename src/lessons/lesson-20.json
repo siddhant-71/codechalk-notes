@@ -1,0 +1,59 @@
+{
+ "n": 20,
+ "title": "Arrays: many values under one name",
+ "sub": "A row of numbered boxes",
+ "big": "An array is a row of numbered boxes, and counting starts at zero.",
+ "sections": [
+  {
+   "heading": "Key points",
+   "html": "<ol><li>One variable for each value does not grow well. Think of 30 or 100 students!</li><li>An <b>array</b> is a row of boxes with <b>one name</b>. Every box holds the <b>same type</b> of value.</li><li>Each box has a number, called the <b>index</b>. The index <b>starts at 0</b>, not 1.</li><li>The last index is always <b>size - 1</b>. Five boxes: 0, 1, 2, 3, 4.</li><li>Make an array: <code>int marks[5] = {90, 75, 60, 85, 70};</code></li><li>Read or change one box with the name and the index in square brackets: <code>marks[2] = 65;</code></li><li>A <b>for loop</b> from <code>0</code> while <code>i &lt; 5</code> visits every box.</li><li>The size is <b>fixed</b>. Missing values become <b>0</b>.</li><li>Never go past the last box. Use <code>i &lt; 5</code>, not <code>i &lt;= 5</code>.</li></ol>"
+  },
+  {
+   "heading": "The problem: one variable for each value",
+   "html": "<p>Five marks in five variables:</p><div class=\"code\"><div class=\"ctitle\">1_five_vars.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n    int marks1 = 90;\n    int marks2 = 75;\n    int marks3 = 60;\n    int marks4 = 85;\n    int marks5 = 70;\n    int total = marks1 + marks2 + marks3 + marks4 + marks5;  // a long adding line\n    cout &lt;&lt; &quot;Total: &quot; &lt;&lt; total &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Total: 380</pre></div><p>It works. But with a hundred students, you need a hundred variables and a very long line. And if one more student joins, you must change the code in many places.</p>"
+  },
+  {
+   "heading": "Lockers in a corridor",
+   "html": "<p>Think of lockers in a school corridor. They stand in one long row, side by side. Each one holds the same kind of thing, and each has a <b>number</b> painted on it. You just say: locker number three. One name for the whole row, and a number for each locker. That is an array.</p><table><tr><th>index</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td><b>marks</b></td><td>90</td><td>75</td><td>60</td><td>85</td><td>70</td></tr></table><p>Think of the index as <b>steps from the start</b>. The first box is zero steps away, so its index is 0.</p>"
+  },
+  {
+   "heading": "Making an array and using one box",
+   "html": "<p><code>int marks[5] = {90, 75, 60, 85, 70};</code></p><ul><li><code>int</code>: every box holds a whole number.</li><li><code>marks</code>: the name of the whole array.</li><li><code>[5]</code>: the size. Five boxes.</li><li><code>{...}</code>: the values, in order, with commas. 90 goes into box 0, 75 into box 1, and so on.</li></ul><div class=\"code\"><div class=\"ctitle\">2_first_array.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n    int marks[5] = {90, 75, 60, 85, 70};    // 5 boxes, filled in one line\n    cout &lt;&lt; &quot;First: &quot; &lt;&lt; marks[0] &lt;&lt; endl;  // box 0: the first box\n    cout &lt;&lt; &quot;Last: &quot; &lt;&lt; marks[4] &lt;&lt; endl;   // box 4: the last box\n    marks[2] = 65;                          // change box 2 (60 is gone)\n    cout &lt;&lt; &quot;Box 2 is now: &quot; &lt;&lt; marks[2] &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>First: 90\nLast: 70\nBox 2 is now: 65</pre></div><p>Each box works just like a normal variable.</p>"
+  },
+  {
+   "heading": "Visiting every box with a loop",
+   "html": "<p>The index can be a <b>variable</b>. And a for loop counts 0, 1, 2, 3, 4. The variable <code>i</code> is like your finger, walking along the lockers.</p><div class=\"code\"><div class=\"ctitle\">3_loop.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n    int marks[5] = {90, 75, 65, 85, 70};\n    for (int i = 0; i &lt; 5; i++) {  // i = 0, 1, 2, 3, 4\n        cout &lt;&lt; marks[i] &lt;&lt; &quot; &quot;;   // print box i, then a space\n    }\n    cout &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>90 75 65 85 70 </pre></div><p>When <code>i</code> becomes 5, <code>i &lt; 5</code> is false, so the loop stops. With a hundred students, the loop stays three lines long. You only change the number.</p>"
+  },
+  {
+   "heading": "Total and average",
+   "html": "<p><code>total</code> starts at 0, like an empty basket. The loop drops each mark into the basket.</p><div class=\"code\"><div class=\"ctitle\">4_total.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n    int marks[5] = {90, 75, 65, 85, 70};\n    int total = 0;                 // the empty basket\n    for (int i = 0; i &lt; 5; i++) {\n        total = total + marks[i];  // add box i to the basket\n    }\n    double average = total / 5.0;  // 5.0 keeps the decimal part\n    cout &lt;&lt; &quot;Total: &quot; &lt;&lt; total &lt;&lt; endl;\n    cout &lt;&lt; &quot;Average: &quot; &lt;&lt; average &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Total: 385\nAverage: 77</pre></div><p>Remember: a whole number divided by a whole number drops the decimal part. <code>5.0</code> keeps it.</p>"
+  },
+  {
+   "heading": "Filling an array with cin",
+   "html": "<p>Here we make five boxes, but give no values yet. The first loop fills them. The second loop walks <b>backwards</b>: <code>i--</code> makes <code>i</code> one smaller each time.</p><div class=\"code\"><div class=\"ctitle\">5_input.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n    int nums[5];                    // 5 empty boxes\n    cout &lt;&lt; &quot;Enter 5 numbers: &quot;;\n    for (int i = 0; i &lt; 5; i++) {\n        cin &gt;&gt; nums[i];             // cin fills box i\n    }\n    cout &lt;&lt; &quot;Backwards: &quot;;\n    for (int i = 4; i &gt;= 0; i--) {  // from 4 down to 0\n        cout &lt;&lt; nums[i] &lt;&lt; &quot; &quot;;\n    }\n    cout &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output (we typed 3 8 1 9 4)</div><pre>Enter 5 numbers: 3 8 1 9 4\nBackwards: 4 9 1 8 3</pre></div>"
+  },
+  {
+   "heading": "Finding the biggest value",
+   "html": "<p>The computer can only look at one box at a time. So keep the <b>best value so far</b>, and check every box against it.</p><div class=\"code\"><div class=\"ctitle\">6_biggest.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n    int marks[5] = {75, 90, 65, 95, 70};\n    int biggest = marks[0];        // start with box 0\n    for (int i = 1; i &lt; 5; i++) {  // start at 1: box 0 is done\n        if (marks[i] &gt; biggest) {  // bigger than the best so far?\n            biggest = marks[i];    // then it is the new best\n        }\n    }\n    cout &lt;&lt; &quot;Highest mark: &quot; &lt;&lt; biggest &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Highest mark: 95</pre></div><table><tr><th>i</th><th>marks[i]</th><th>Bigger?</th><th>biggest</th></tr><tr><td>start</td><td>75</td><td>-</td><td>75</td></tr><tr><td>1</td><td>90</td><td>yes</td><td>90</td></tr><tr><td>2</td><td>65</td><td>no</td><td>90</td></tr><tr><td>3</td><td>95</td><td>yes</td><td>95</td></tr><tr><td>4</td><td>70</td><td>no</td><td>95</td></tr></table>"
+  },
+  {
+   "heading": "Three rules about arrays",
+   "html": "<ol><li><b>One type.</b> All boxes hold the same type. You can't mix numbers and words.</li><li><b>Fixed size.</b> Five boxes stay five boxes. (Later you will meet <code>vector</code>, which can grow.)</li><li><b>Missing values become 0.</b></li></ol><div class=\"code\"><div class=\"ctitle\">7_fewer_values.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n    int scores[5] = {7, 3};  // 5 boxes, only 2 values\n    for (int i = 0; i &lt; 5; i++) {\n        cout &lt;&lt; scores[i] &lt;&lt; &quot; &quot;;\n    }\n    cout &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>7 3 0 0 0 </pre></div>"
+  },
+  {
+   "heading": "Mistakes beginners make",
+   "html": "<div class=\"warn\"><p><b>Mistake 1: going out of bounds.</b></p><div class=\"code\"><div class=\"ctitle\">8_out_of_bounds_bad.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n    int marks[5] = {90, 75, 65, 85, 70};\n    for (int i = 0; i &lt;= 5; i++) {  // &lt;= 5 reads box 5: it does not exist!\n        cout &lt;&lt; marks[i] &lt;&lt; &quot; &quot;;\n    }\n    cout &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>90 75 65 85 70 0 </pre></div><p>The loop reads boxes 0 to <b>5</b>, but the array only has boxes 0 to 4. That last number is <b>not our data</b>: it is whatever was sitting in memory next to the array. Here it was 0; on another computer it may be a strange number, or the program may crash. g++ gives <b>no error and no warning</b> here. This is called going <b>out of bounds</b>. Fix: <code>i &lt; 5</code>.</p></div><p><b>Mistake 2: forgetting that counting starts at 0.</b></p><div class=\"code\"><div class=\"ctitle\">9_index_one_bad.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n    int marks[5] = {90, 75, 65, 85, 70};\n    cout &lt;&lt; &quot;First mark: &quot; &lt;&lt; marks[1] &lt;&lt; endl;  // marks[1] is the SECOND box\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>First mark: 75</pre></div><p>The first mark is 90! The first box is always <code>marks[0]</code>.</p>"
+  },
+  {
+   "heading": "Words to remember",
+   "html": "<ul><li><b>Array</b>: a row of boxes of the same type, with one name.</li><li><b>Index</b>: the number of a box. It starts at 0.</li><li><b>Size</b>: how many boxes. The last index is size - 1.</li><li><b>Out of bounds</b>: using an index outside 0 to size - 1. A common bug!</li><li><code>i--</code>: make <code>i</code> one smaller.</li></ul>"
+  }
+ ],
+ "practice": [
+  "Use the marks <code>{90, 75, 65, 85, 70}</code>. Count how many marks are 75 or more.",
+  "An array has 8 boxes. What is the index of the last box?",
+  "What does <code>int a[4] = {5};</code> hold in each box?",
+  "Find the bug: <code>for (int i = 1; i &lt;= 5; i++) cout &lt;&lt; marks[i];</code> for an array of size 5. What two things are wrong?"
+ ],
+ "answers": "1: 3 (90, 75 and 85). Use <code>int count = 0;</code>, a loop, and <code>if (marks[i] &gt;= 75) count++;</code> (see <code>10_practice.cpp</code>). 2: 7 (size - 1). 3: 5, 0, 0, 0. 4: it skips box 0, and it reads box 5, which is out of bounds. Use <code>for (int i = 0; i &lt; 5; i++)</code>."
+}
