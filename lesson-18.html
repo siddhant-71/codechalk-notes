@@ -1,0 +1,166 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 18: Functions part 1: why we need functions | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 18</div>
+<h1>Functions part 1: why we need functions</h1><div class="sub">Write it once, call it many times</div></div>
+<div class="big">A function is a group of steps, with a name. Write it once, call it many times.</div>
+<h2>Key points</h2><ol><li>Copying the same code again and again is <b>slow</b>, and it causes <b>mistakes</b>.</li><li>A <b>function</b> is a group of steps, with a name. You write it <b>once</b>, and use it <b>many times</b>.</li><li>Using a function is called <b>calling</b> it. Write the name, then round brackets, then a semicolon: <code>printLine();</code></li><li>A function has <b>4 parts</b>: <code>void</code>, the name, round brackets <code>()</code>, and the body inside curly brackets <code>{ }</code>.</li><li>When you call a function, the computer <b>jumps in</b>, runs the body, and <b>comes back</b> to the exact place it left.</li><li>A function does <b>nothing</b> until you call it.</li><li><code>main</code> is a function too. The computer calls it for you when the program starts.</li><li>Write the function <b>above</b> <code>main</code>, or put a short declaration at the top.</li><li>No brackets, no call: <code>sayHi;</code> does nothing.</li></ol><h2>The problem: copy and paste</h2><p>We want a welcome screen, with lines of stars between the words. With what we know so far, we write it like this:</p><div class="code"><div class="ctitle">1_repeat.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    cout &lt;&lt; &quot;**********&quot; &lt;&lt; endl;  // the same star line...
+    cout &lt;&lt; &quot;Welcome!&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;**********&quot; &lt;&lt; endl;  // ...again
+    cout &lt;&lt; &quot;Level 1&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;**********&quot; &lt;&lt; endl;  // ...again
+    cout &lt;&lt; &quot;Level 2&quot; &lt;&lt; endl;
+    cout &lt;&lt; &quot;**********&quot; &lt;&lt; endl;  // ...and again
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>**********
+Welcome!
+**********
+Level 1
+**********
+Level 2
+**********</pre></div><p>It works. But the same star line is written <b>four times</b>. Now your friend says: please use dashes, not stars. You must change all four lines, one by one. In a big program, that could be fifty places. Miss just one, and your screen looks broken.</p><h2>Real life: making tea</h2><p>Making tea has four steps: boil water, add tea leaves, add milk and sugar, pour it into a cup. At home, nobody says all four steps. They just say: <b>please make tea</b>. One short name, and everyone knows all the steps behind it.</p><p>A function is exactly this idea, in C++. You write the steps one time, and give them a name. Then, whenever you need those steps, you just say the name. Saying the name is called <b>calling</b> the function. Like calling a friend to come and help you.</p><h2>The 4 parts of a function</h2><div class="code"><div class="ctitle">A function called printLine</div><pre>void printLine() {
+    cout &lt;&lt; &quot;**********&quot; &lt;&lt; endl;   // the body: one step
+}</pre></div><table><tr><th>Part</th><th>Here</th><th>What it means</th></tr><tr><td>1. Return type</td><td><code>void</code></td><td>Void means empty. The function does its job, but gives nothing back.</td></tr><tr><td>2. Name</td><td><code>printLine</code></td><td>Says what the function does. Same rules as a variable name: no spaces, can't start with a number.</td></tr><tr><td>3. Round brackets</td><td><code>()</code></td><td>Empty for now. Next lesson we put things inside them.</td></tr><tr><td>4. Body</td><td><code>{ ... }</code></td><td>The steps, between the curly brackets.</td></tr></table><h2>Using a function in a program</h2><p>Write the function <b>above</b> <code>main</code>. Then call it from <code>main</code>.</p><div class="code"><div class="ctitle">2_printline.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+void printLine() {                 // write the steps once
+    cout &lt;&lt; &quot;**********&quot; &lt;&lt; endl;  // the body: print ten stars
+}
+
+int main() {
+    printLine();                   // call it: name, brackets, semicolon
+    cout &lt;&lt; &quot;Welcome!&quot; &lt;&lt; endl;
+    printLine();                   // call it again
+    cout &lt;&lt; &quot;Level 1&quot; &lt;&lt; endl;
+    printLine();                   // and one more time
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>**********
+Welcome!
+**********
+Level 1
+**********</pre></div><p>The star line is written only <b>once</b>, inside the function. <code>main</code> just calls it three times. Short, and easy to read.</p><h2>What really happens when you call it</h2><p>Pause and think: what will this print, and in what order?</p><div class="code"><div class="ctitle">3_flow.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+void sayHi() {
+    cout &lt;&lt; &quot;Hi!&quot; &lt;&lt; endl;
+}
+
+int main() {
+    cout &lt;&lt; &quot;Start&quot; &lt;&lt; endl;  // 1. a program starts in main
+    sayHi();                  // 2. jump up into sayHi
+    cout &lt;&lt; &quot;End&quot; &lt;&lt; endl;    // 4. back here, print End
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Start
+Hi!
+End</pre></div><ol><li>The program starts inside <code>main</code>. It prints <code>Start</code>.</li><li><code>sayHi();</code> is a call. The computer <b>jumps up</b> into the function.</li><li>It runs the body and prints <code>Hi!</code>. The function is finished.</li><li>The computer <b>jumps back</b> to the exact place it left, and prints <code>End</code>.</li></ol><p>It's like a book with a note that says: see page fifty. You jump to page fifty, read it, and come back to where you were.</p><h2>A function nobody calls</h2><p>Here, <code>sayHi</code> is written, but <code>main</code> never calls it. Will it print Hi?</p><div class="code"><div class="ctitle">4_drawer.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+                             // written, but never called
+void sayHi() {
+    cout &lt;&lt; &quot;Hi!&quot; &lt;&lt; endl;
+}
+
+int main() {
+    cout &lt;&lt; &quot;Done&quot; &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Done</pre></div><p>No! It only prints <code>Done</code>. A function does nothing until you call it. It's like a recipe card in a drawer: nobody cooks it until someone asks for it.</p><p><b>Fun fact:</b> <code>main</code> is a function too. It has a name, round brackets, and a body. It is special in one way: the computer calls it for you when the program starts. Every other function waits for you to call it.</p><h2>Change it in one place</h2><p>Remember your friend who wanted dashes? With a function, we change just <b>one line</b>, inside <code>printLine</code>:</p><div class="code"><div class="ctitle">6_dashes.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+void printLine() {
+    cout &lt;&lt; &quot;----------&quot; &lt;&lt; endl;  // the only line we changed
+}
+
+int main() {
+    printLine();
+    cout &lt;&lt; &quot;Welcome!&quot; &lt;&lt; endl;
+    printLine();
+    cout &lt;&lt; &quot;Level 1&quot; &lt;&lt; endl;
+    printLine();
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>----------
+Welcome!
+----------
+Level 1
+----------</pre></div><p>All three lines changed at once. Three reasons we use functions:</p><ol><li>Write it once, and use it many times.</li><li>Fix it or change it, in one place.</li><li>Your code becomes easier to read. A name like <code>printLine</code> tells you what happens.</li></ol><p><b>Simple rule:</b> if you are about to copy the same code a second time, stop. Put it in a function, and call it instead.</p><h2>Calling a function in a loop</h2><p>You can call a function inside a loop. The loop decides <b>how many times</b>. The function decides <b>what to do</b>.</p><div class="code"><div class="ctitle">6b_loop.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+void printLine() {
+    cout &lt;&lt; &quot;**********&quot; &lt;&lt; endl;
+}
+
+int main() {
+    for (int i = 0; i &lt; 3; i++) {  // the loop runs 3 times
+        printLine();               // each time, call printLine
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>**********
+**********
+**********</pre></div><h2>Mistakes beginners make</h2><div class="warn"><p><b>Mistake 1: the function is below main.</b></p><div class="code"><div class="ctitle">7_order_bad.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    sayHi();                // the compiler has not seen sayHi yet!
+    return 0;
+}
+
+void sayHi() {
+    cout &lt;&lt; &quot;Hi!&quot; &lt;&lt; endl;
+}</pre></div><div class="code"><div class="ctitle">g++ says</div><pre>7_order_bad.cpp:5:5: error: &#x27;sayHi&#x27; was not declared in this scope</pre></div><p>The compiler reads your file from <b>top to bottom</b>, like a book. When it reaches the call, it has never seen <code>sayHi</code>, so it stops.</p></div><p><b>Fix 1:</b> write the function above <code>main</code>. <b>Fix 2:</b> write one short line at the top, called a <b>declaration</b>. It is a promise to the compiler: a function called <code>sayHi</code> exists, you will find it below.</p><div class="code"><div class="ctitle">8_declare.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+void sayHi();               // declaration: a promise, ends with ;
+
+int main() {
+    sayHi();
+    return 0;
+}
+
+void sayHi() {
+    cout &lt;&lt; &quot;Hi!&quot; &lt;&lt; endl;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Hi!</pre></div><p><b>Mistake 2: forgetting the round brackets.</b> This one is sneaky, because the program still runs:</p><div class="code"><div class="ctitle">9_brackets_bad.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+void sayHi() {
+    cout &lt;&lt; &quot;Hi!&quot; &lt;&lt; endl;
+}
+
+int main() {
+    cout &lt;&lt; &quot;Start&quot; &lt;&lt; endl;
+    sayHi;                    // no brackets: this is NOT a call
+    cout &lt;&lt; &quot;End&quot; &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Start
+End</pre></div><p>Where is Hi? Without the brackets, you only said the name. You did not call it. Like looking at the tea recipe, but never making the tea. There is <b>no error</b>. g++ only gives a small warning (with <code>-Wall</code>): <code>statement is a reference, not call, to function 'sayHi'</code>. So always read your warnings. No brackets, no call.</p><h2>Words to remember</h2><ul><li><b>Function</b>: a group of steps, with a name.</li><li><b>Call</b>: using a function, by writing its name and round brackets, like <code>sayHi();</code></li><li><b>Body</b>: the steps inside the curly brackets.</li><li><b>void</b>: means empty. The function gives nothing back.</li><li><b>Declaration</b>: a short line like <code>void sayHi();</code> that tells the compiler a function exists.</li><li><b>main</b>: the function where every C++ program begins.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li>Write a function called <code>sayBye</code> that prints <code>Bye!</code>. Call it two times from <code>main</code>.</li><li>What does <code>3_flow.cpp</code> print if <code>main</code> calls <code>sayHi();</code> two times, one after the other?</li><li>In <code>6b_loop.cpp</code>, change the loop to <code>i &lt; 5</code>. How many star lines do you see?</li><li>Find the bug: <code>main</code> has the line <code>printLine;</code> and nothing is printed. What is wrong?</li></ol><div class="ans">Answers: 1: <code>void sayBye() { cout &lt;&lt; &quot;Bye!&quot; &lt;&lt; endl; }</code> above <code>main</code>, then <code>sayBye();</code> two times inside <code>main</code>. It prints <code>Bye!</code> two times (see <code>10_practice.cpp</code>). 2: Start, Hi!, Hi!, End. 3: five star lines. 4: the round brackets are missing, so it is not a call. Write <code>printLine();</code></div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>
