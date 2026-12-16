@@ -1,0 +1,168 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 19: Functions part 2: parameters, return values, pass by value and by reference | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 19</div>
+<h1>Functions part 2: parameters, return values, pass by value and by reference</h1><div class="sub">Values go in, an answer comes out</div></div>
+<div class="big">Values go in, an answer comes out. With &amp;, the function works on your real variable.</div>
+<h2>Key points</h2><ol><li>A <b>parameter</b> is an empty box inside the function, written in the round brackets: <code>void printLine(int n)</code>.</li><li>An <b>argument</b> is the value you put in the box when you call: <code>printLine(5);</code></li><li>A function can have more than one parameter. Put <b>commas</b> between them. The values fill the boxes <b>in order</b>.</li><li><b>Return</b> sends an answer back. Write the answer's type before the name: <code>int add(int a, int b)</code>.</li><li><code>return</code> gives back the answer and <b>ends the function at once</b>.</li><li><b>Pass by value</b> (the normal way): the function gets a <b>copy</b>. Changing the copy does not change your variable.</li><li><b>Pass by reference</b>: put <code>&amp;</code> before the parameter name. Now the function works on your <b>real</b> variable.</li><li>When a function returns an answer, <b>use it</b>: store it or print it.</li><li>A function that promises an answer must <b>always return</b> one.</li></ol><h2>Parameters: the tea shop</h2><p>At a tea shop, the tea maker knows the steps. But each time, they need one thing from you: <b>how many cups</b>. That number is an input. It comes in from outside.</p><p>In C++, an input to a function is called a <b>parameter</b>. It is like an empty box, waiting inside the function. The value you send in is called an <b>argument</b>.</p><ul><li>The parameter is the <b>box</b>.</li><li>The argument is <b>what you put in the box</b>.</li></ul><h2>printLine(n): any number of stars</h2><p>Last lesson, <code>printLine</code> always printed ten stars. Now it takes a number <code>n</code>:</p><div class="code"><div class="ctitle">1_stars.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+void printLine(int n) {            // parameter: a box called n
+    for (int i = 0; i &lt; n; i++) {  // the loop runs n times
+        cout &lt;&lt; &quot;*&quot;;               // one star each time
+    }
+    cout &lt;&lt; endl;                  // new line after the loop
+}
+int main() {
+    printLine(5);                  // 5 goes into the box n
+    printLine(10);                 // now n is 10
+    printLine(3);                  // now n is 3
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>*****
+**********
+***</pre></div><p>One function. Three different lines. We only changed the number in the brackets.</p><h2>More than one parameter</h2><p><code>printRow</code> takes two things: a character <code>c</code> and a number <code>n</code>. Put a comma between them.</p><div class="code"><div class="ctitle">2_row.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+void printRow(char c, int n) {  // two boxes: c and n
+    for (int i = 0; i &lt; n; i++) {
+        cout &lt;&lt; c;
+    }
+    cout &lt;&lt; endl;
+}
+int main() {
+    printRow(&#x27;#&#x27;, 4);           // c gets &#x27;#&#x27;, n gets 4
+    printRow(&#x27;-&#x27;, 8);           // c gets &#x27;-&#x27;, n gets 8
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>####
+--------</pre></div><p>The values go <b>in order</b>: the first value into the first box, the second into the second box.</p><h2>Getting an answer back: return</h2><p>Think of a juice machine. Oranges go in, juice comes out. Parameters bring values <b>in</b>. <code>return</code> sends an answer <b>out</b>, back to the place where the function was called.</p><div class="code"><div class="ctitle">3_add.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int add(int a, int b) {           // int = the type of the answer
+    return a + b;                 // here is my answer, take it back
+}
+
+int main() {
+    int total = add(3, 4);        // add(3, 4) becomes 7
+    cout &lt;&lt; total &lt;&lt; endl;
+    cout &lt;&lt; add(10, 20) &lt;&lt; endl;  // print the answer straight away
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>7
+30</pre></div><p>It's as if the call <code>add(3, 4)</code> is replaced by <code>7</code>.</p><table><tr><th>Start of function</th><th>Means</th></tr><tr><td><code>void</code></td><td>Does a job. Gives nothing back.</td></tr><tr><td><code>int</code></td><td>Gives back a whole number, with <code>return</code>.</td></tr></table><h2>return ends the function</h2><p><code>bigger</code> gives back the bigger of two numbers.</p><div class="code"><div class="ctitle">4_bigger.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+int bigger(int a, int b) {
+    if (a &gt; b) {
+        return a;  // stops here if a is bigger
+    }
+    return b;      // only reached if a is not bigger
+}
+
+int main() {
+    cout &lt;&lt; bigger(8, 3) &lt;&lt; endl;
+    cout &lt;&lt; bigger(2, 9) &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>8
+9</pre></div><p>When <code>return</code> runs, the function stops right there and goes back to <code>main</code>. So when <code>a</code> is bigger, the last line never runs.</p><h2>Pass by value: the photocopy</h2><p>Pause and think: will the last line print 50 or 60?</p><div class="code"><div class="ctitle">5_value.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+void addBonus(int score) {  // score here is a COPY
+    score = score + 10;     // changes the copy only
+    cout &lt;&lt; &quot;Inside: &quot; &lt;&lt; score &lt;&lt; endl;
+}
+
+int main() {
+    int score = 50;         // main&#x27;s own box
+    addBonus(score);
+    cout &lt;&lt; &quot;Outside: &quot; &lt;&lt; score &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Inside: 60
+Outside: 50</pre></div><p>The bonus got lost! The function did not get your score. It got a <b>copy</b>. Like giving your friend a photocopy of your homework: they write on the photocopy, and your real homework stays clean.</p><p>Main has a box called <code>score</code>. The function has its own box, also called <code>score</code>. 50 was copied in. The function changed its copy to 60. When the function ended, its box was thrown away. Main's box still says 50.</p><p>This is <b>pass by value</b>. It is the normal way in C++, and it is safe: a function can't change your variables by mistake.</p><h2>Pass by reference with &amp;</h2><p>To let the function change your real variable, give it the real notebook, not a photocopy. Put the <b>ampersand</b> <code>&amp;</code> before the parameter name. Only this one sign changes:</p><div class="code"><div class="ctitle">6_reference.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+void addBonus(int &amp;score) {  // &amp; : a second name for the real box
+    score = score + 10;
+    cout &lt;&lt; &quot;Inside: &quot; &lt;&lt; score &lt;&lt; endl;
+}
+
+int main() {
+    int score = 50;
+    addBonus(score);
+    cout &lt;&lt; &quot;Outside: &quot; &lt;&lt; score &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Inside: 60
+Outside: 60</pre></div><p>Now <code>score</code> inside the function is not a copy. It is a second name for main's real box. This is called <b>pass by reference</b>.</p><h2>Swapping two values</h2><p>Two cups: one has milk, one has juice. To swap them, you need a third, empty cup.</p><div class="code"><div class="ctitle">7_swap.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+void swapValues(int &amp;a, int &amp;b) {  // both use &amp;
+    int temp = a;                  // temp = the empty cup
+    a = b;                         // a gets b
+    b = temp;                      // b gets the old a
+}
+int main() {
+    int x = 5;
+    int y = 9;
+    swapValues(x, y);
+    cout &lt;&lt; x &lt;&lt; &quot; &quot; &lt;&lt; y &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>9 5</pre></div><p>Without the ampersands, only the copies would swap, and <code>x</code> and <code>y</code> would not change.</p><h2>How to choose</h2><table><tr><th>You want...</th><th>Use</th></tr><tr><td>The function only needs to use a value</td><td>Pass by value (normal)</td></tr><tr><td>An answer back</td><td><code>return</code></td></tr><tr><td>The function must change your own variable</td><td>Pass by reference, with <code>&amp;</code></td></tr></table><h2>Mistakes beginners make</h2><p><b>Mistake 1: the lost answer.</b></p><div class="code"><div class="ctitle">8_lost.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int square(int x) {
+    return x * x;
+}
+
+int main() {
+    square(5);  // the answer 25 is thrown away
+    cout &lt;&lt; &quot;Done&quot; &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Done</pre></div><p>No 25, and no error or warning. The function did return 25, but <code>main</code> did not catch it. Like ordering tea and walking away before it comes. The fix: store it in a variable, or print it.</p><div class="code"><div class="ctitle">9_fixed.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int square(int x) {
+    return x * x;
+}
+
+int main() {
+    cout &lt;&lt; square(5) &lt;&lt; endl;  // catch the answer: print it
+    cout &lt;&lt; &quot;Done&quot; &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>25
+Done</pre></div><div class="warn"><p><b>Mistake 2: forgetting the return line.</b></p><div class="code"><div class="ctitle">10_noreturn_bad.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int square(int x) {      // promises an int...
+    int answer = x * x;  // ...but never returns it
+}
+
+int main() {
+    cout &lt;&lt; square(5) &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">g++ -Wall says</div><pre>10_noreturn_bad.cpp:6:1: warning: no return statement in function returning non-void [-Wreturn-type]</pre></div><p>The answer is kept in <code>answer</code>, but nothing is sent back. If you run it anyway, the program may crash, or print a wrong number. A function that promises an answer must always return one: <code>return x * x;</code></p></div><h2>Words to remember</h2><ul><li><b>Parameter</b>: an empty box inside the function, in the round brackets.</li><li><b>Argument</b>: the value you put in the box when you call.</li><li><b>Return</b>: send an answer back to where the function was called.</li><li><b>Pass by value</b>: the function gets a copy.</li><li><b>Pass by reference</b>: with <code>&amp;</code>, the function gets the real box.</li><li><b>Ampersand</b>: the sign <code>&amp;</code>.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li>Write a function <code>triple</code> that takes a number and returns three times that number. Print <code>triple(7)</code> in <code>main</code>.</li><li>What does <code>printRow('*', 6);</code> print, using <code>2_row.cpp</code>?</li><li>In <code>5_value.cpp</code>, <code>score</code> starts at 50. What does Outside print? And what if you add <code>&amp;</code> to the parameter?</li><li>Find the bug: <code>int square(int x) { int answer = x * x; }</code>. What is missing?</li></ol><div class="ans">Answers: 1: <code>int triple(int x) { return x * 3; }</code>, then <code>cout &lt;&lt; triple(7) &lt;&lt; endl;</code> prints 21 (see <code>11_practice.cpp</code>). 2: <code>******</code> (six stars). 3: Outside: 50, because the function changed only a copy. With <code>&amp;</code>: Outside: 60. 4: the return line. Add <code>return answer;</code> (or <code>return x * x;</code>).</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>
