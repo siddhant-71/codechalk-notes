@@ -1,0 +1,153 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 23: Pointers part 1: every box has an address | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 23</div>
+<h1>Pointers part 1: every box has an address</h1><div class="sub">A sticky note with an address</div></div>
+<div class="big">A pointer is a sticky note with an address. Star means: go there.</div>
+<h2>Key points</h2><ol><li><b>Memory</b> is a very long row of small shelves. Each shelf holds one <b>byte</b>.</li><li>Every shelf has a number, called its <b>address</b>. Like the number on a house.</li><li>An <code>int</code> usually needs 4 bytes. The address of a box is the number of its <b>first</b> shelf.</li><li><code>&amp;age</code> means: the <b>address of</b> <code>age</code>.</li><li>A <b>pointer</b> is a variable that stores an address: <code>int* p = &amp;age;</code> We say p <b>points to</b> age.</li><li><code>*p</code> means: go to the address in p, and use the value there. This is called <b>dereferencing</b>.</li><li><code>p</code> alone is <b>where</b>. <code>*p</code> is <b>what is there</b>.</li><li>The pointer's type must <b>match</b> the box's type.</li><li>If a pointer has no box yet, give it <code>nullptr</code>. <b>Never leave a pointer empty.</b></li></ol><h2>Every box has an address</h2><p>Think of lockers at a train station: thousands of small shelves, each with a number. When you write <code>int age = 20;</code>, the computer finds four free shelves in a row. If they start at shelf 1000, the address of <code>age</code> is 1000. (1000 is just an easy number. Real addresses are much bigger.)</p><table><tr><th>Name</th><th>Address (outside)</th><th>Value (inside)</th></tr><tr><td><code>age</code></td><td>1000</td><td>20</td></tr></table><p>Every box in memory has a <b>value inside</b>, and an <b>address outside</b>.</p><h2>The address-of sign: &amp;</h2><p>Put <code>&amp;</code> in front of a variable's name, and you get its address. Read it as: <b>address of</b>.</p><div class="code"><div class="ctitle">p1_address.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age = 20;
+    cout &lt;&lt; &quot;Value: &quot; &lt;&lt; age &lt;&lt; endl;     // the value inside
+    cout &lt;&lt; &quot;Address: &quot; &lt;&lt; &amp;age &lt;&lt; endl;  // the address of the box
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output (your address will look different)</div><pre>Value: 20
+Address: 0x7ffeec4b4e54</pre></div><p><code>0x</code> means the number is written in <b>hexadecimal</b>: digits 0 to 9 and letters a to f. You don't need to read it. Just know it is a shelf number. Run it again, and the address may change. That is normal.</p><div class="code"><div class="ctitle">p2_two_boxes.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int a = 5;
+    int b = 7;
+    cout &lt;&lt; &quot;a lives at &quot; &lt;&lt; &amp;a &lt;&lt; endl;
+    cout &lt;&lt; &quot;b lives at &quot; &lt;&lt; &amp;b &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output (one run)</div><pre>a lives at 0x7ffd6d1c7000
+b lives at 0x7ffd6d1c7004</pre></div><p>Two boxes, two addresses. Here they sit 4 shelves apart: one int is 4 bytes.</p><p><b>Same sign, two jobs:</b> in lesson 19, <code>int &amp;score</code> inside a function's brackets meant pass by reference (part of a type). In front of a name, <code>&amp;age</code> means address of.</p><h2>A pointer: a sticky note with an address</h2><p>On a sticky note you write a locker number, not the bag inside. Later you read the note, walk to that locker and open it. A pointer is that sticky note.</p><div class="code"><div class="ctitle">p3_pointer.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age = 20;
+    int* p = &amp;age;  // int* = a pointer to an int
+    cout &lt;&lt; &quot;&amp;age: &quot; &lt;&lt; &amp;age &lt;&lt; endl;
+    cout &lt;&lt; &quot;p:    &quot; &lt;&lt; p &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output (one run)</div><pre>&amp;age: 0x7ffcce121dbc
+p:    0x7ffcce121dbc</pre></div><p>Both lines show the same number: <code>p</code> really holds the address of <code>age</code>.</p><ul><li><code>int*</code>: a pointer to an int.</li><li><code>p</code>: the pointer's name.</li><li><code>&amp;age</code>: the address we write on the note.</li></ul><p>A pointer is a box too. It lives at its own address, and it stores another box's address.</p><h2>Following the pointer: *p</h2><p>A star in front of the pointer means: go to the address in p, and look inside that box.</p><div class="code"><div class="ctitle">p4_read.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age = 20;
+    int* p = &amp;age;
+    cout &lt;&lt; &quot;p:  &quot; &lt;&lt; p &lt;&lt; endl;   // where: the address
+    cout &lt;&lt; &quot;*p: &quot; &lt;&lt; *p &lt;&lt; endl;  // what is there: the value
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output (one run)</div><pre>p:  0x7ffdc4ef097c
+*p: 20</pre></div><p><code>*p</code> can also <b>change</b> the box:</p><div class="code"><div class="ctitle">p5_change.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int age = 20;
+    int* p = &amp;age;
+    *p = 21;  // put 21 in the box p points to
+    cout &lt;&lt; &quot;age: &quot; &lt;&lt; age &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>age: 21</pre></div><p>We never wrote <code>age = 21</code>, but age changed. <code>*p</code> and <code>age</code> are the same box. Like a friend who has your locker number: they can open it and swap what is inside.</p><h2>Pointer types must match</h2><table><tr><th>Pointer</th><th>Points to</th></tr><tr><td><code>int*</code></td><td>an <code>int</code></td></tr><tr><td><code>double*</code></td><td>a <code>double</code></td></tr><tr><td><code>string*</code></td><td>a <code>string</code></td></tr></table><div class="code"><div class="ctitle">p6_types.cpp</div><pre>#include &lt;iostream&gt;
+#include &lt;string&gt;
+using namespace std;
+
+int main() {
+    double price = 9.5;
+    string name = &quot;Riya&quot;;
+    double* pp = &amp;price;  // points to price
+    string* pn = &amp;name;   // points to name
+    cout &lt;&lt; *pp &lt;&lt; endl;
+    cout &lt;&lt; *pn &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>9.5
+Riya</pre></div><p>If the types do not match, the compiler stops you:</p><div class="code"><div class="ctitle">wrong.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    double price = 9.5;
+    int* p = &amp;price;  // a double address in an int* note
+    cout &lt;&lt; *p &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">g++ says</div><pre>wrong.cpp:6:14: error: cannot convert &#x27;double*&#x27; to &#x27;int*&#x27; in initialization</pre></div><h2>nullptr: a blank note on purpose</h2><p>If you make a pointer before you know its box, give it <code>nullptr</code>. It means: this pointer points nowhere. Check before you use it.</p><div class="code"><div class="ctitle">p8_nullptr.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int* p = nullptr;    // a blank note
+    if (p == nullptr) {  // check first
+        cout &lt;&lt; &quot;p points nowhere yet&quot; &lt;&lt; endl;
+    }
+    int lives = 3;
+    p = &amp;lives;          // now it points to lives
+    if (p != nullptr) {
+        cout &lt;&lt; &quot;lives: &quot; &lt;&lt; *p &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>p points nowhere yet
+lives: 3</pre></div><h2>Mistakes beginners make</h2><p><b>Mistake 1: forgetting the star.</b></p><div class="code"><div class="ctitle">p7_star.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int score = 50;
+    int* p = &amp;score;
+    cout &lt;&lt; p &lt;&lt; endl;   // no star: prints the address
+    cout &lt;&lt; *p &lt;&lt; endl;  // with star: prints the value
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output (one run)</div><pre>0x7ffc3a19ae3c
+50</pre></div><p>If you see a strange <code>0x</code> number when you wanted a value, check for the missing star.</p><div class="warn"><p><b>Mistake 2: a pointer with no starting value.</b></p><div class="code"><div class="ctitle">p10_wild.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int* p;   // no address, not even nullptr
+    *p = 10;  // put 10 on some random shelf!
+    cout &lt;&lt; *p &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">g++ -Wall says</div><pre>p10_wild.cpp:6:8: warning: &#x27;p&#x27; is used uninitialized [-Wuninitialized]</pre></div><p>The note has some random old number on it. <code>*p = 10</code> goes to a random shelf. The program may crash, or worse, quietly break some other box. <b>Uninitialized</b> means: never given a starting value.</p></div><p>The fix: always give a pointer a starting value. Point it at a real box (<code>int* p = &amp;age;</code>) or start it as <code>nullptr</code>.</p><h2>Putting it all together</h2><div class="code"><div class="ctitle">p9_final.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int score = 10;
+    int* p = &amp;score;
+    cout &lt;&lt; &quot;Start: &quot; &lt;&lt; score &lt;&lt; endl;
+    *p = *p + 5;  // take the value, add 5, put it back
+    cout &lt;&lt; &quot;After: &quot; &lt;&lt; score &lt;&lt; endl;
+    cout &lt;&lt; &quot;Read through p: &quot; &lt;&lt; *p &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Start: 10
+After: 15
+Read through p: 15</pre></div><p><code>p</code> and <code>score</code> talk about the very same box.</p><h2>Words to remember</h2><ul><li><b>Memory</b>: where a running program keeps its values.</li><li><b>Byte</b>: the smallest numbered shelf.</li><li><b>Address</b>: the number of a shelf.</li><li><b>Pointer</b>: a variable that stores an address.</li><li><b>Dereferencing</b>: following the pointer with <code>*p</code>.</li><li><b>nullptr</b>: a pointer that points nowhere.</li><li><b>Uninitialized</b>: never given a starting value.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li>Make <code>int x = 7;</code> and a pointer <code>q</code> that points to it. Print <code>x</code> using only <code>q</code>.</li><li><code>int a = 4; int* p = &amp;a; *p = *p * 2;</code> What is <code>a</code> now?</li><li>Which line is wrong: <code>double d = 2.5; int* p = &amp;d;</code>? Why?</li><li>Find the bug: <code>int* p; *p = 5;</code>. What is wrong, and how do you fix it?</li></ol><div class="ans">Answers: 1: <code>int* q = &amp;x;</code> then <code>cout &lt;&lt; *q &lt;&lt; endl;</code> prints 7. 2: 8, because <code>*p</code> is the box <code>a</code>. 3: <code>int* p = &amp;d;</code>. The types do not match: <code>d</code> is a double, so use <code>double* p = &amp;d;</code>. 4: p was never given an address, so <code>*p = 5</code> writes to a random shelf. Point it at a real box first, like <code>int x; int* p = &amp;x;</code>, or start with <code>nullptr</code> and check it.</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>
