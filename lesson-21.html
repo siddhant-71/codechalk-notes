@@ -1,0 +1,145 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 21: 2D arrays: grids and tables | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 21</div>
+<h1>2D arrays: grids and tables</h1><div class="sub">Row first, then column</div></div>
+<div class="big">Row first, then column, and two loops to visit them all.</div>
+<h2>Key points</h2><ol><li>When data looks like a <b>table</b>, we want one name for the whole table.</li><li>A <b>row</b> goes across (friends side by side). A <b>column</b> goes down (people in a queue).</li><li>A <b>2D array</b> is a table of boxes with one name. It is really an <b>array of rows</b>.</li><li>Make one: <code>int marks[3][4]</code>: 3 rows, 4 columns, 12 boxes.</li><li>One box: <code>marks[row][column]</code>. <b>Row first, then column.</b> Both start at <b>0</b>.</li><li>Two loops, one inside the other, visit every box. The <b>outer</b> loop picks the row, the <b>inner</b> loop walks along it.</li><li>To add up each row, start a new total <b>inside</b> the outer loop.</li><li>To go down a column, put the column loop outside. Still write <code>marks[i][j]</code>.</li><li>A 2D array can hold any type, like <code>char</code> for a game board.</li></ol><h2>The problem: many arrays, many names</h2><p>Three students wrote four tests. With last lesson's idea, we need one array for each student:</p><div class="code"><div class="ctitle">1_table_three_arrays.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int marks0[4] = {90, 75, 60, 85};  // student 0
+    int marks1[4] = {70, 88, 92, 65};  // student 1
+    int marks2[4] = {55, 80, 78, 95};  // student 2
+    cout &lt;&lt; marks0[0] &lt;&lt; &quot; &quot; &lt;&lt; marks1[0] &lt;&lt; &quot; &quot;;
+    cout &lt;&lt; marks2[0] &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>90 70 55</pre></div><p>Three arrays, three names. For a class of forty, that is forty names. The same old problem again.</p><h2>Rows and columns</h2><p>Think of cinema seats. To find one seat, you need two numbers: which row, and which seat in that row. <b>Row first, then the seat.</b></p><table><tr><th></th><th>col 0</th><th>col 1</th><th>col 2</th><th>col 3</th></tr><tr><th>row 0</th><td>90</td><td>75</td><td>60</td><td>85</td></tr><tr><th>row 1</th><td>70</td><td>88</td><td>92</td><td>65</td></tr><tr><th>row 2</th><td>55</td><td>80</td><td>78</td><td>95</td></tr></table><p>Rows are 0, 1, 2. Columns are 0, 1, 2, 3. The box in row 1, column 2 holds 92. In C++ we write it <code>marks[1][2]</code>. The bottom right box is <code>marks[2][3]</code>. Three rows of four: 3 × 4 = 12 boxes.</p><h2>Making a 2D array and using one box</h2><div class="code"><div class="ctitle">2_grid_basics.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int marks[3][4] = {           // 3 rows, 4 columns
+        {90, 75, 60, 85},         // row 0: student 0
+        {70, 88, 92, 65},         // row 1: student 1
+        {55, 80, 78, 95}          // row 2: student 2
+    };
+    cout &lt;&lt; marks[0][0] &lt;&lt; endl;  // row 0, column 0: top left
+    cout &lt;&lt; marks[2][3] &lt;&lt; endl;  // row 2, column 3: bottom right
+    marks[1][2] = 99;             // change one box (92 is gone)
+    cout &lt;&lt; marks[1][2] &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>90
+95
+99</pre></div><p>Each row gets its own curly brackets, and one more pair holds all the rows together. The code looks just like the table.</p><h2>Printing the whole table</h2><p>This is the same idea as our pattern lessons: a loop inside a loop.</p><div class="code"><div class="ctitle">3_print_table.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int marks[3][4] = {{90, 75, 60, 85},
+                       {70, 88, 92, 65},
+                       {55, 80, 78, 95}};
+    for (int i = 0; i &lt; 3; i++) {        // outer loop: picks row i
+        for (int j = 0; j &lt; 4; j++) {    // inner loop: walks along the row
+            cout &lt;&lt; marks[i][j] &lt;&lt; &quot; &quot;;  // print box [i][j]
+        }
+        cout &lt;&lt; endl;                    // new line after each row
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>90 75 60 85 
+70 88 92 65 
+55 80 78 95 </pre></div><p>When <code>j</code> becomes 4, the inner loop stops, we print <code>endl</code>, and <code>i</code> moves to the next row. When <code>i</code> becomes 3, we are done.</p><h2>Row totals and column totals</h2><p><b>Each student's total</b> = add up each row. Each row gets a fresh basket:</p><div class="code"><div class="ctitle">4_row_totals.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int marks[3][4] = {{90, 75, 60, 85}, {70, 88, 92, 65},
+                       {55, 80, 78, 95}};
+    for (int i = 0; i &lt; 3; i++) {      // new empty basket for every row
+        int total = 0;
+        for (int j = 0; j &lt; 4; j++) {  // add each box in this row
+            total = total + marks[i][j];
+        }
+        cout &lt;&lt; &quot;Student &quot; &lt;&lt; i &lt;&lt; &quot;: &quot; &lt;&lt; total &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Student 0: 310
+Student 1: 315
+Student 2: 308</pre></div><p>If <code>int total = 0;</code> came before the outer loop, the basket is never emptied, and each total would keep the marks of the students before it.</p><p><b>Each subject's total</b> = add up each column. Just swap the loops:</p><div class="code"><div class="ctitle">5_column_totals.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int marks[3][4] = {{90, 75, 60, 85}, {70, 88, 92, 65},
+                       {55, 80, 78, 95}};
+    for (int j = 0; j &lt; 4; j++) {         // outer loop picks column j
+        int total = 0;
+        for (int i = 0; i &lt; 3; i++) {     // inner loop goes down the rows
+            total = total + marks[i][j];  // still row first: [i][j]
+        }
+        cout &lt;&lt; &quot;Subject &quot; &lt;&lt; j &lt;&lt; &quot;: &quot; &lt;&lt; total &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>Subject 0: 215
+Subject 1: 243
+Subject 2: 230
+Subject 3: 245</pre></div><table><tr><th>To go...</th><th>Outer loop</th><th>Inner loop</th></tr><tr><td>across (each row)</td><td>rows, <code>i</code></td><td>columns, <code>j</code></td></tr><tr><td>down (each column)</td><td>columns, <code>j</code></td><td>rows, <code>i</code></td></tr></table><h2>A tic-tac-toe board</h2><p>A 2D array can hold any type. Here each box holds one <code>char</code>. A dot means empty.</p><div class="code"><div class="ctitle">6_tic_tac_toe.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    char board[3][3] = {{&#x27;.&#x27;, &#x27;.&#x27;, &#x27;O&#x27;}, {&#x27;.&#x27;, &#x27;.&#x27;, &#x27;.&#x27;},  // O already in the top right
+                        {&#x27;.&#x27;, &#x27;.&#x27;, &#x27;.&#x27;}};
+    board[1][1] = &#x27;X&#x27;;                                     // X in the middle
+    for (int i = 0; i &lt; 3; i++) {
+        for (int j = 0; j &lt; 3; j++) {
+            cout &lt;&lt; board[i][j] &lt;&lt; &quot; &quot;;
+        }
+        cout &lt;&lt; endl;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>. . O 
+. X . 
+. . . </pre></div><p>Game boards, maps, seats, and even the pixels of a photo are all tables like this.</p><h2>Mistakes beginners make</h2><div class="warn"><p><b>Mistake 1: row and column swapped.</b> We want student 1, subject 2. That is 92.</p><div class="code"><div class="ctitle">7_mistake_swapped.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int marks[3][4] = {{90, 75, 60, 85},
+                       {70, 88, 92, 65},
+                       {55, 80, 78, 95}};
+    // student 1, subject 2
+    cout &lt;&lt; marks[2][1] &lt;&lt; endl;  // wrong: this is row 2, column 1
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>80</pre></div><p>80, not 92! g++ gives <b>no error and no warning</b>: both boxes exist, it just reads the wrong one. Fix: <code>marks[1][2]</code>. Like your cinema ticket: row first, then the seat.</p></div><p><b>Mistake 2: no endl after each row.</b></p><div class="code"><div class="ctitle">8_mistake_no_endl.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+int main() {
+    int marks[3][4] = {{90, 75, 60, 85},
+                       {70, 88, 92, 65},
+                       {55, 80, 78, 95}};
+    for (int i = 0; i &lt; 3; i++) {
+        for (int j = 0; j &lt; 4; j++) {
+            cout &lt;&lt; marks[i][j] &lt;&lt; &quot; &quot;;
+        }
+    }  // the endl line is missing here
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>90 75 60 85 70 88 92 65 55 80 78 95 </pre></div><p>All twelve marks come out in one long line. The <code>endl</code> after the inner loop breaks the rows apart.</p><h2>Words to remember</h2><ul><li><b>Row</b>: a line of boxes going across.</li><li><b>Column</b>: a line of boxes going down.</li><li><b>2D array</b>: a table of boxes with one name; an array of rows.</li><li><b>Outer loop / inner loop</b>: a loop, and a loop inside it.</li><li><code>marks[i][j]</code>: row <code>i</code>, column <code>j</code>.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li>Cinema seats: <code>{{1,0,1,1,0},{0,0,1,0,0},{1,1,1,0,1}}</code> (1 = booked, 0 = free). Count the booked seats with two loops.</li><li><code>int grid[4][6];</code> How many rows, how many columns, and how many boxes?</li><li>Using the marks table above, what is <code>marks[2][0]</code>?</li><li>Find the bug: a program wants student 1, subject 3 and writes <code>marks[3][1]</code>. What is wrong?</li></ol><div class="ans">Answers: 1: Booked: 8. Start <code>booked = 0</code>, then <code>booked = booked + seats[i][j];</code> inside two loops (see <code>9_cinema_practice.cpp</code>). 15 seats - 8 booked = 7 free. 2: 4 rows, 6 columns, 24 boxes. 3: 55. 4: row and column are swapped. And row 3 does not exist (rows are 0 to 2)! Write <code>marks[1][3]</code>, which is 65.</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>
