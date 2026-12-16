@@ -1,0 +1,47 @@
+{
+ "n": 24,
+ "title": "Pointers part 2: pointers with arrays and functions",
+ "sub": "Walk along the street, house by house",
+ "big": "A pointer can walk along an array, and lead a function to your real boxes.",
+ "sections": [
+  {
+   "heading": "Key points",
+   "html": "<ol><li>Array boxes sit <b>side by side</b> in memory, with no gaps. Each <code>int</code> box is 4 bytes, so the addresses go 1000, 1004, 1008, 1012.</li><li>The array's <b>name</b>, used alone, is the <b>address of its first box</b>: <code>marks</code> is the same as <code>&amp;marks[0]</code>.</li><li><code>int* p = marks;</code> needs no <code>&amp;</code>, because <code>marks</code> is already an address.</li><li><code>p + 1</code> moves <b>one whole box</b> ahead, not one byte. <code>*(p + 1)</code> reads the box there.</li><li><code>marks[3]</code> really means <code>*(marks + 3)</code>.</li><li><code>p++</code> moves the pointer to the next box.</li><li>When you pass an array to a function, C++ passes the <b>address of the first box</b>, not a copy. So the function can change it. <b>Pass the size too.</b></li><li>To let a function change a normal int, pass its <b>address</b> with <code>&amp;</code>, and use an <code>int*</code> parameter.</li><li>A pointer must <b>stay inside the array</b>. Never read past the last box.</li></ol>"
+  },
+  {
+   "heading": "The name is the first box's address",
+   "html": "<table><tr><th>Box</th><th>marks[0]</th><th>marks[1]</th><th>marks[2]</th><th>marks[3]</th></tr><tr><td>Value</td><td>10</td><td>20</td><td>30</td><td>40</td></tr><tr><td>Address (easy example)</td><td>1000</td><td>1004</td><td>1008</td><td>1012</td></tr></table><div class=\"code\"><div class=\"ctitle\">p1_array_address.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int marks[4] = {10, 20, 30, 40};\n    cout &lt;&lt; marks &lt;&lt; endl;      // the name alone\n    cout &lt;&lt; &amp;marks[0] &lt;&lt; endl;  // address of the first box\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output (your address will look different)</div><pre>0x7fff4c88c550\n0x7fff4c88c550</pre></div><p>Both lines show the same address.</p>"
+  },
+  {
+   "heading": "Pointer steps: p + 1",
+   "html": "<div class=\"code\"><div class=\"ctitle\">p2_pointer_steps.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int marks[4] = {10, 20, 30, 40};\n    int* p = marks;                                   // no &amp; needed: marks is an address\n    cout &lt;&lt; *p &lt;&lt; endl;                               // the first box: 10\n    cout &lt;&lt; *(p + 1) &lt;&lt; endl;                         // one box ahead: 20\n    cout &lt;&lt; *(p + 2) &lt;&lt; endl;                         // two boxes ahead: 30\n    cout &lt;&lt; marks[3] &lt;&lt; &quot; &quot; &lt;&lt; *(marks + 3) &lt;&lt; endl;  // the same box, two ways\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>10\n20\n30\n40 40</pre></div><p><code>p</code> is an int pointer, so <code>p + 1</code> means: the next <b>locker</b>, not the next tiny shelf. That is 4 bytes ahead. The brackets in <code>*(p + 1)</code> matter: first we move, then we look.</p><p>This is the secret of square brackets: <code>marks[3]</code> means start at the first box, move 3 boxes ahead, and look inside. And it explains why indexes start at 0: the first box is zero steps from the start.</p>"
+  },
+  {
+   "heading": "Walking an array with p++",
+   "html": "<p>Like a postman walking down the street, one house at a time:</p><div class=\"code\"><div class=\"ctitle\">p3_walk.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int marks[4] = {10, 20, 30, 40};\n    int* p = marks;         // start at the first box\n    for (int i = 0; i &lt; 4; i++) {\n        cout &lt;&lt; *p &lt;&lt; &quot; &quot;;  // read the box\n        p++;                // move to the next box\n    }\n    cout &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>10 20 30 40 </pre></div><p>After the last step, <code>p</code> points just <b>after</b> the array. We don't read it there, so it is fine. But remember this spot!</p>"
+  },
+  {
+   "heading": "Arrays in functions",
+   "html": "<p>A normal int is passed <b>by value</b> (a copy). But for an array, C++ passes only the <b>address of the first box</b>. Like giving your friend the address of the first house on the street.</p><div class=\"code\"><div class=\"ctitle\">p4_double_all.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nvoid doubleAll(int arr[], int n) {  // arr = the address, n = the size\n    for (int i = 0; i &lt; n; i++) {\n        arr[i] = arr[i] * 2;        // changes the real box\n    }\n}\n\nint main() {\n    int marks[4] = {10, 20, 30, 40};\n    doubleAll(marks, 4);            // pass the name and the size\n    for (int i = 0; i &lt; 4; i++) {\n        cout &lt;&lt; marks[i] &lt;&lt; &quot; &quot;;\n    }\n    cout &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>20 40 60 80 </pre></div><p>The marks really changed. The function only gets the first address, so it cannot know how long the street is. That is why we pass <code>n</code>.</p><p><code>int arr[]</code> in the brackets means the same as <code>int* arr</code>. You may see either one.</p>"
+  },
+  {
+   "heading": "Swapping two ints with pointers",
+   "html": "<p>First try, with copies:</p><div class=\"code\"><div class=\"ctitle\">p5a_swap_copy.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nvoid swapBoxes(int a, int b) {      // a and b are copies\n    int temp = a;\n    a = b;\n    b = temp;\n}\n\nint main() {\n    int x = 5, y = 9;\n    swapBoxes(x, y);\n    cout &lt;&lt; x &lt;&lt; &quot; &quot; &lt;&lt; y &lt;&lt; endl;  // passes the values\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>5 9</pre></div><p>Nothing changed: the function swapped the copies. Now we pass <b>addresses</b>:</p><div class=\"code\"><div class=\"ctitle\">p5_swap.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nvoid swapBoxes(int* a, int* b) {  // a and b are pointers\n    int temp = *a;                // copy a&#x27;s value\n    *a = *b;                      // put b&#x27;s value into a&#x27;s box\n    *b = temp;                    // put the saved value into b&#x27;s box\n}\n\nint main() {\n    int x = 5, y = 9;\n    swapBoxes(&amp;x, &amp;y);            // pass the addresses with &amp;\n    cout &lt;&lt; x &lt;&lt; &quot; &quot; &lt;&lt; y &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>9 5</pre></div><table><tr><th>Step</th><th>x</th><th>y</th><th>temp</th></tr><tr><td>start (a points to x, b points to y)</td><td>5</td><td>9</td><td>-</td></tr><tr><td><code>temp = *a</code></td><td>5</td><td>9</td><td>5</td></tr><tr><td><code>*a = *b</code></td><td>9</td><td>9</td><td>5</td></tr><tr><td><code>*b = temp</code></td><td>9</td><td>5</td><td>5</td></tr></table><p>Pass by reference (lesson 19) can do this job too, and is easier to read. Pointers are the older way.</p>"
+  },
+  {
+   "heading": "Mistakes beginners make",
+   "html": "<div class=\"warn\"><p><b>Walking one step too far.</b></p><div class=\"code\"><div class=\"ctitle\">p6_mistake_too_far.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int marks[4] = {10, 20, 30, 40};\n    int* p = marks;\n    for (int i = 0; i &lt;= 4; i++) {  // &lt;= 4 means 5 steps!\n        cout &lt;&lt; *p &lt;&lt; &quot; &quot;;          // step 5 reads past the array\n        p++;\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output (one run)</div><pre>10 20 30 40 0</pre></div><p>i is 0, 1, 2, 3 and 4: five steps, but only four boxes. On the fifth step, <code>*p</code> reads the locker next to yours. It could be any number, and the program may even crash. g++ gives <b>no error and no warning</b> here: C++ does not check where your pointer goes. That job is yours.</p></div><p>The fix is one character: <code>i &lt; 4</code>. For an array of n boxes, loop while <code>i &lt; n</code>.</p>"
+  },
+  {
+   "heading": "Words to remember",
+   "html": "<ul><li><b>Side by side</b>: array boxes sit in one row in memory, with no gaps.</li><li><b>p + 1</b>: one whole box ahead.</li><li><b>p++</b>: move the pointer to the next box.</li><li><b>Pass by address</b>: giving a function the address of a box, so it can change the real box.</li><li><b>Out of bounds</b>: reading past the last box of an array.</li></ul>"
+  }
+ ],
+ "practice": [
+  "<code>int a[5] = {2, 4, 6, 8, 10}; int* p = a;</code> What is <code>*(p + 3)</code>?",
+  "Write <code>*(marks + 2)</code> in the short way, with square brackets.",
+  "Write a function <code>void addOne(int arr[], int n)</code> that adds 1 to every box. What does <code>{10, 20, 30, 40}</code> become?",
+  "Find the bug: <code>void swapBoxes(int* a, int* b)</code> is called as <code>swapBoxes(x, y);</code>. What is missing?"
+ ],
+ "answers": "1: 8 (three boxes ahead of the first). 2: <code>marks[2]</code>. 3: loop <code>for (int i = 0; i &lt; n; i++) arr[i] = arr[i] + 1;</code>. It becomes 11, 21, 31, 41. 4: the <code>&amp;</code> signs. The function wants addresses: <code>swapBoxes(&amp;x, &amp;y);</code> (g++ gives an error: invalid conversion from 'int' to 'int*')."
+}

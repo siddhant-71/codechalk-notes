@@ -1,0 +1,130 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 24: Pointers part 2: pointers with arrays and functions | CodeChalk notes</title><style>
+@import url('https://fonts.googleapis.com/css2?family=Fredericka+the+Great&family=JetBrains+Mono:wght@400;700&family=Nunito:wght@400;700;800&display=swap');
+@page { size: A4; margin: 14mm 14mm 16mm; }
+* { box-sizing: border-box; }
+body { font-family: 'Nunito', Arial, sans-serif; color: #1d2b24; font-size: 11pt; line-height: 1.5; margin: 0; background: #fff; }
+.head { background: #1f3a2e; color: #fff; border-radius: 12px; padding: 16px 22px; position: relative; }
+.brand { font-family: 'Fredericka the Great', serif; font-size: 15pt; letter-spacing: .5px; }
+.brand span { color: #f5c542; }
+.lesson { position: absolute; right: 22px; top: 18px; background: #f5c542; color: #1f3a2e; font-weight: 800; border-radius: 20px; padding: 3px 12px; font-size: 10pt; }
+h1 { font-family: 'Fredericka the Great', serif; font-weight: 400; font-size: 25pt; margin: 8px 0 0; line-height: 1.15; }
+.sub { color: #cfe3d8; margin-top: 2px; }
+.big { border-left: 5px solid #f5c542; background: #fff8e1; padding: 10px 14px; margin: 14px 0 6px; font-size: 12pt; font-weight: 700; border-radius: 0 8px 8px 0; }
+h2 { font-family: 'Fredericka the Great', serif; font-weight: 400; color: #1f3a2e; font-size: 16pt; margin: 16px 0 4px; border-bottom: 2px dashed #b8cfc3; padding-bottom: 2px; break-after: avoid; }
+code { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; background: #eef4f0; padding: 1px 4px; border-radius: 4px; }
+.code { background: #1f3a2e; border-radius: 10px; padding: 10px 14px; margin: 8px 0; break-inside: avoid; }
+.code pre { font-variant-ligatures: none; font-feature-settings: 'liga' 0, 'calt' 0; margin: 0; color: #f3f7f4; font-family: 'JetBrains Mono', monospace; font-size: 9.5pt; white-space: pre-wrap; line-height: 1.45; }
+.ctitle { color: #f5c542; font-weight: 700; font-size: 9pt; margin-bottom: 4px; font-family: 'JetBrains Mono', monospace; }
+.warn { background: #fdecea; border: 1.5px solid #e57368; border-radius: 10px; padding: 6px 14px; break-inside: avoid; }
+.warn .code { margin: 6px 0; }
+.tip { background: #e8f3ec; border-radius: 8px; padding: 8px 12px; }
+.out code { background: #fff8e1; }
+table { width: 100%; border-collapse: collapse; margin: 6px 0; break-inside: avoid; }
+th { background: #1f3a2e; color: #fff; text-align: left; padding: 6px 8px; font-size: 10pt; }
+td { border-bottom: 1px solid #d7e4dc; padding: 6px 8px; vertical-align: top; font-size: 10pt; }
+li { margin: 3px 0; }
+.practice { background: #f6faf7; border: 2px dashed #1f3a2e; border-radius: 12px; padding: 4px 16px 8px; margin-top: 14px; break-inside: avoid; }
+.ans { color: #6b7d73; font-size: 9pt; margin-top: 4px; }
+.foot { margin-top: 16px; text-align: center; color: #4a5d53; font-size: 9.5pt; border-top: 1px solid #d7e4dc; padding-top: 8px; }
+.foot a { color: #1f3a2e; font-weight: 700; }
+</style></head><body>
+<div class="head"><div class="brand">Code<span>Chalk</span> · C++ notes</div><div class="lesson">LESSON 24</div>
+<h1>Pointers part 2: pointers with arrays and functions</h1><div class="sub">Walk along the street, house by house</div></div>
+<div class="big">A pointer can walk along an array, and lead a function to your real boxes.</div>
+<h2>Key points</h2><ol><li>Array boxes sit <b>side by side</b> in memory, with no gaps. Each <code>int</code> box is 4 bytes, so the addresses go 1000, 1004, 1008, 1012.</li><li>The array's <b>name</b>, used alone, is the <b>address of its first box</b>: <code>marks</code> is the same as <code>&amp;marks[0]</code>.</li><li><code>int* p = marks;</code> needs no <code>&amp;</code>, because <code>marks</code> is already an address.</li><li><code>p + 1</code> moves <b>one whole box</b> ahead, not one byte. <code>*(p + 1)</code> reads the box there.</li><li><code>marks[3]</code> really means <code>*(marks + 3)</code>.</li><li><code>p++</code> moves the pointer to the next box.</li><li>When you pass an array to a function, C++ passes the <b>address of the first box</b>, not a copy. So the function can change it. <b>Pass the size too.</b></li><li>To let a function change a normal int, pass its <b>address</b> with <code>&amp;</code>, and use an <code>int*</code> parameter.</li><li>A pointer must <b>stay inside the array</b>. Never read past the last box.</li></ol><h2>The name is the first box's address</h2><table><tr><th>Box</th><th>marks[0]</th><th>marks[1]</th><th>marks[2]</th><th>marks[3]</th></tr><tr><td>Value</td><td>10</td><td>20</td><td>30</td><td>40</td></tr><tr><td>Address (easy example)</td><td>1000</td><td>1004</td><td>1008</td><td>1012</td></tr></table><div class="code"><div class="ctitle">p1_array_address.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int marks[4] = {10, 20, 30, 40};
+    cout &lt;&lt; marks &lt;&lt; endl;      // the name alone
+    cout &lt;&lt; &amp;marks[0] &lt;&lt; endl;  // address of the first box
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output (your address will look different)</div><pre>0x7fff4c88c550
+0x7fff4c88c550</pre></div><p>Both lines show the same address.</p><h2>Pointer steps: p + 1</h2><div class="code"><div class="ctitle">p2_pointer_steps.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int marks[4] = {10, 20, 30, 40};
+    int* p = marks;                                   // no &amp; needed: marks is an address
+    cout &lt;&lt; *p &lt;&lt; endl;                               // the first box: 10
+    cout &lt;&lt; *(p + 1) &lt;&lt; endl;                         // one box ahead: 20
+    cout &lt;&lt; *(p + 2) &lt;&lt; endl;                         // two boxes ahead: 30
+    cout &lt;&lt; marks[3] &lt;&lt; &quot; &quot; &lt;&lt; *(marks + 3) &lt;&lt; endl;  // the same box, two ways
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>10
+20
+30
+40 40</pre></div><p><code>p</code> is an int pointer, so <code>p + 1</code> means: the next <b>locker</b>, not the next tiny shelf. That is 4 bytes ahead. The brackets in <code>*(p + 1)</code> matter: first we move, then we look.</p><p>This is the secret of square brackets: <code>marks[3]</code> means start at the first box, move 3 boxes ahead, and look inside. And it explains why indexes start at 0: the first box is zero steps from the start.</p><h2>Walking an array with p++</h2><p>Like a postman walking down the street, one house at a time:</p><div class="code"><div class="ctitle">p3_walk.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int marks[4] = {10, 20, 30, 40};
+    int* p = marks;         // start at the first box
+    for (int i = 0; i &lt; 4; i++) {
+        cout &lt;&lt; *p &lt;&lt; &quot; &quot;;  // read the box
+        p++;                // move to the next box
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>10 20 30 40 </pre></div><p>After the last step, <code>p</code> points just <b>after</b> the array. We don't read it there, so it is fine. But remember this spot!</p><h2>Arrays in functions</h2><p>A normal int is passed <b>by value</b> (a copy). But for an array, C++ passes only the <b>address of the first box</b>. Like giving your friend the address of the first house on the street.</p><div class="code"><div class="ctitle">p4_double_all.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+void doubleAll(int arr[], int n) {  // arr = the address, n = the size
+    for (int i = 0; i &lt; n; i++) {
+        arr[i] = arr[i] * 2;        // changes the real box
+    }
+}
+
+int main() {
+    int marks[4] = {10, 20, 30, 40};
+    doubleAll(marks, 4);            // pass the name and the size
+    for (int i = 0; i &lt; 4; i++) {
+        cout &lt;&lt; marks[i] &lt;&lt; &quot; &quot;;
+    }
+    cout &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>20 40 60 80 </pre></div><p>The marks really changed. The function only gets the first address, so it cannot know how long the street is. That is why we pass <code>n</code>.</p><p><code>int arr[]</code> in the brackets means the same as <code>int* arr</code>. You may see either one.</p><h2>Swapping two ints with pointers</h2><p>First try, with copies:</p><div class="code"><div class="ctitle">p5a_swap_copy.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+void swapBoxes(int a, int b) {      // a and b are copies
+    int temp = a;
+    a = b;
+    b = temp;
+}
+
+int main() {
+    int x = 5, y = 9;
+    swapBoxes(x, y);
+    cout &lt;&lt; x &lt;&lt; &quot; &quot; &lt;&lt; y &lt;&lt; endl;  // passes the values
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>5 9</pre></div><p>Nothing changed: the function swapped the copies. Now we pass <b>addresses</b>:</p><div class="code"><div class="ctitle">p5_swap.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+void swapBoxes(int* a, int* b) {  // a and b are pointers
+    int temp = *a;                // copy a&#x27;s value
+    *a = *b;                      // put b&#x27;s value into a&#x27;s box
+    *b = temp;                    // put the saved value into b&#x27;s box
+}
+
+int main() {
+    int x = 5, y = 9;
+    swapBoxes(&amp;x, &amp;y);            // pass the addresses with &amp;
+    cout &lt;&lt; x &lt;&lt; &quot; &quot; &lt;&lt; y &lt;&lt; endl;
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output</div><pre>9 5</pre></div><table><tr><th>Step</th><th>x</th><th>y</th><th>temp</th></tr><tr><td>start (a points to x, b points to y)</td><td>5</td><td>9</td><td>-</td></tr><tr><td><code>temp = *a</code></td><td>5</td><td>9</td><td>5</td></tr><tr><td><code>*a = *b</code></td><td>9</td><td>9</td><td>5</td></tr><tr><td><code>*b = temp</code></td><td>9</td><td>5</td><td>5</td></tr></table><p>Pass by reference (lesson 19) can do this job too, and is easier to read. Pointers are the older way.</p><h2>Mistakes beginners make</h2><div class="warn"><p><b>Walking one step too far.</b></p><div class="code"><div class="ctitle">p6_mistake_too_far.cpp</div><pre>#include &lt;iostream&gt;
+using namespace std;
+
+int main() {
+    int marks[4] = {10, 20, 30, 40};
+    int* p = marks;
+    for (int i = 0; i &lt;= 4; i++) {  // &lt;= 4 means 5 steps!
+        cout &lt;&lt; *p &lt;&lt; &quot; &quot;;          // step 5 reads past the array
+        p++;
+    }
+    return 0;
+}</pre></div><div class="code"><div class="ctitle">Output (one run)</div><pre>10 20 30 40 0</pre></div><p>i is 0, 1, 2, 3 and 4: five steps, but only four boxes. On the fifth step, <code>*p</code> reads the locker next to yours. It could be any number, and the program may even crash. g++ gives <b>no error and no warning</b> here: C++ does not check where your pointer goes. That job is yours.</p></div><p>The fix is one character: <code>i &lt; 4</code>. For an array of n boxes, loop while <code>i &lt; n</code>.</p><h2>Words to remember</h2><ul><li><b>Side by side</b>: array boxes sit in one row in memory, with no gaps.</li><li><b>p + 1</b>: one whole box ahead.</li><li><b>p++</b>: move the pointer to the next box.</li><li><b>Pass by address</b>: giving a function the address of a box, so it can change the real box.</li><li><b>Out of bounds</b>: reading past the last box of an array.</li></ul>
+<div class="practice"><h2>Try it yourself</h2><ol><li><code>int a[5] = {2, 4, 6, 8, 10}; int* p = a;</code> What is <code>*(p + 3)</code>?</li><li>Write <code>*(marks + 2)</code> in the short way, with square brackets.</li><li>Write a function <code>void addOne(int arr[], int n)</code> that adds 1 to every box. What does <code>{10, 20, 30, 40}</code> become?</li><li>Find the bug: <code>void swapBoxes(int* a, int* b)</code> is called as <code>swapBoxes(x, y);</code>. What is missing?</li></ol><div class="ans">Answers: 1: 8 (three boxes ahead of the first). 2: <code>marks[2]</code>. 3: loop <code>for (int i = 0; i &lt; n; i++) arr[i] = arr[i] + 1;</code>. It becomes 11, 21, 31, 41. 4: the <code>&amp;</code> signs. The function wants addresses: <code>swapBoxes(&amp;x, &amp;y);</code> (g++ gives an error: invalid conversion from 'int' to 'int*').</div></div>
+<div class="foot">Free notes from <a href="https://www.youtube.com/@codechalk_type">CodeChalk on YouTube</a> · Learn C++ from zero. One step at a time.</div>
+</body></html>
