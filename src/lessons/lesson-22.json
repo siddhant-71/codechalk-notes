@@ -1,0 +1,55 @@
+{
+ "n": 22,
+ "title": "Strings: char arrays and the string type",
+ "sub": "A word is a row of letters",
+ "big": "A word is just a row of letters, and string is the easy way to keep it.",
+ "sections": [
+  {
+   "heading": "Key points",
+   "html": "<ol><li>A <code>char</code> holds one character, in <b>single quotes</b>: <code>'R'</code>.</li><li>A word is a <b>row of letters</b>. A row of boxes is an array.</li><li>A <b>char array</b> keeps one letter in each box, and an <b>end mark</b> <code>'\\0'</code> (the null character) in the last box.</li><li>A word with 4 letters needs <b>5 boxes</b>. Double quotes <code>\"hello\"</code> add the end mark for you.</li><li>Char arrays have a <b>fixed size</b>, and you cannot write <code>name = \"Sam\";</code></li><li>A <b>string</b> is a stretchy row of letters. Add <code>#include &lt;string&gt;</code>.</li><li><code>name.length()</code> tells you how many letters. <code>name[0]</code> gives the first letter.</li><li><code>+</code> joins strings. <code>==</code> compares them, letter by letter.</li><li><code>cin</code> reads <b>one word</b>. <code>getline(cin, name)</code> reads the <b>whole line</b>.</li></ol>"
+  },
+  {
+   "heading": "A char array",
+   "html": "<p>Think of a pill box with a small cup for each day. Each cup holds one thing. A char array is the same: each box holds one letter.</p><table><tr><th>index</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th></tr><tr><td><b>name</b></td><td>R</td><td>i</td><td>y</td><td>a</td><td>\\0</td></tr></table><div class=\"code\"><div class=\"ctitle\">1_char_array.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n    char name[5] = {&#x27;R&#x27;, &#x27;i&#x27;, &#x27;y&#x27;, &#x27;a&#x27;, &#x27;\\0&#x27;};  // 4 letters + the end mark\n    cout &lt;&lt; name &lt;&lt; endl;                       // prints the word, stops at \\0\n    cout &lt;&lt; name[0] &lt;&lt; endl;                    // just the first letter\n    name[0] = &#x27;M&#x27;;                              // change one letter\n    cout &lt;&lt; name &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Riya\nR\nMiya</pre></div><p>The end mark <code>'\\0'</code> is like the full stop at the end of a sentence. It tells C++ where to stop reading.</p>"
+  },
+  {
+   "heading": "The double-quotes shortcut",
+   "html": "<p>With empty square brackets, C++ counts the boxes for us. <code>\"hello\"</code> has 5 letters, so C++ makes <b>6 boxes</b> and adds the end mark by itself.</p><div class=\"code\"><div class=\"ctitle\">2_count_letters.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\nint main() {\n    char word[] = &quot;hello&quot;;         // 6 boxes: h e l l o \\0\n    int count = 0;\n    while (word[count] != &#x27;\\0&#x27;) {  // walk until the end mark\n        count++;                   // one more letter\n    }\n    cout &lt;&lt; &quot;Letters: &quot; &lt;&lt; count &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Letters: 5</pre></div>"
+  },
+  {
+   "heading": "The trouble with char arrays",
+   "html": "<ul><li><b>The size is fixed.</b> Five boxes stay five boxes. <code>Samarth</code> (7 letters) will not fit. Writing past the last box is dangerous, and C++ may not even warn you.</li><li><b>You cannot simply assign a new word.</b></li></ul><div class=\"code\"><div class=\"ctitle\">Trying it</div><pre>char name[5] = &quot;Riya&quot;;\nname = &quot;Sam&quot;;     // not allowed for a char array</pre></div><div class=\"code\"><div class=\"ctitle\">g++ says</div><pre>error: incompatible types in assignment of &#x27;const char [4]&#x27; to &#x27;char [5]&#x27;</pre></div>"
+  },
+  {
+   "heading": "The string type",
+   "html": "<p>A string is like a <b>stretchy bag</b>. It grows and shrinks to fit the word. No counting boxes, no end mark to add.</p><div class=\"code\"><div class=\"ctitle\">3_string_basics.cpp</div><pre>#include &lt;iostream&gt;\n#include &lt;string&gt;                   // needed for string\nusing namespace std;\nint main() {\n    string name = &quot;Riya&quot;;           // a string, just like an int\n    cout &lt;&lt; name &lt;&lt; endl;\n    name = &quot;Samarth&quot;;               // 7 letters: the bag stretches\n    cout &lt;&lt; name &lt;&lt; endl;\n    cout &lt;&lt; name.length() &lt;&lt; endl;  // ask the string: how many letters?\n    cout &lt;&lt; name[0] &lt;&lt; endl;        // still a row of letters inside\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Riya\nSamarth\n7\nS</pre></div><p>The dot means: ask this string to do something.</p>"
+  },
+  {
+   "heading": "Joining strings with +",
+   "html": "<p>Like hooking two train coaches together:</p><div class=\"code\"><div class=\"ctitle\">4_join.cpp</div><pre>#include &lt;iostream&gt;\n#include &lt;string&gt;\nusing namespace std;\nint main() {\n    string first = &quot;Riya&quot;;\n    string last = &quot;Sharma&quot;;\n    string full = first + &quot; &quot; + last;  // + joins words; &quot; &quot; adds a space\n    cout &lt;&lt; full &lt;&lt; endl;\n    cout &lt;&lt; full.length() &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Riya Sharma\n11</pre></div><p>4 letters + 1 space + 6 letters = 11. The space is a character too. Without it, we get <code>RiyaSharma</code>.</p>"
+  },
+  {
+   "heading": "Comparing strings with ==",
+   "html": "<p>For strings, <code>==</code> checks every letter, one by one, in the same place.</p><div class=\"code\"><div class=\"ctitle\">5_password.cpp</div><pre>#include &lt;iostream&gt;\n#include &lt;string&gt;\nusing namespace std;\nint main() {\n    string password = &quot;mango&quot;;\n    string guess;\n    cin &gt;&gt; guess;             // waits for the user to type a word\n    if (guess == password) {  // same letters? same places?\n        cout &lt;&lt; &quot;Welcome!&quot; &lt;&lt; endl;\n    } else {\n        cout &lt;&lt; &quot;Wrong password&quot; &lt;&lt; endl;\n    }\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Run 1: we type mango</div><pre>mango\nWelcome!</pre></div><div class=\"code\"><div class=\"ctitle\">Run 2: we type Mango</div><pre>Mango\nWrong password</pre></div><p>A capital <code>M</code> is different from a small <code>m</code>.</p>"
+  },
+  {
+   "heading": "Walking through a string",
+   "html": "<p>Count how many times <code>a</code> appears in <code>banana</code>:</p><div class=\"code\"><div class=\"ctitle\">6_count_a.cpp</div><pre>#include &lt;iostream&gt;\n#include &lt;string&gt;\nusing namespace std;\nint main() {\n    string word = &quot;banana&quot;;\n    int n = word.length();                // 6\n    int count = 0;\n    for (int i = 0; i &lt; n; i++) {\n        if (word[i] == &#x27;a&#x27;) { count++; }  // &#x27;a&#x27; in single quotes: one letter\n    }\n    cout &lt;&lt; &quot;a appears &quot; &lt;&lt; count &lt;&lt; &quot; times&quot; &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>a appears 3 times</pre></div><table><tr><th>Write</th><th>Type</th></tr><tr><td><code>'a'</code> (single quotes)</td><td>one char</td></tr><tr><td><code>\"banana\"</code> (double quotes)</td><td>a whole word</td></tr></table>"
+  },
+  {
+   "heading": "Mistakes beginners make",
+   "html": "<div class=\"warn\"><p><b>cin forgets half the name.</b></p><div class=\"code\"><div class=\"ctitle\">7_mistake_cin.cpp</div><pre>#include &lt;iostream&gt;\n#include &lt;string&gt;\nusing namespace std;\nint main() {\n    string name;\n    cout &lt;&lt; &quot;Your name: &quot;;\n    cin &gt;&gt; name;\n    cout &lt;&lt; &quot;Hello, &quot; &lt;&lt; name &lt;&lt; &quot;!&quot; &lt;&lt; endl;  // stops at the first space!\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">We type Riya Sharma</div><pre>Your name: Riya Sharma\nHello, Riya!</pre></div><p>The surname is gone! <code>cin</code> stops reading at the first space, so it takes only one word. There is <b>no error and no warning</b>, just a missing surname.</p></div><p>The fix is <code>getline</code>. It reads the whole line, spaces and all, until you press Enter.</p><div class=\"code\"><div class=\"ctitle\">8_fix_getline.cpp</div><pre>#include &lt;iostream&gt;\n#include &lt;string&gt;\nusing namespace std;\nint main() {\n    string name;\n    cout &lt;&lt; &quot;Your name: &quot;;\n    getline(cin, name);\n    cout &lt;&lt; &quot;Hello, &quot; &lt;&lt; name &lt;&lt; &quot;!&quot; &lt;&lt; endl;  // reads the whole line\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">We type Riya Sharma</div><pre>Your name: Riya Sharma\nHello, Riya Sharma!</pre></div>"
+  },
+  {
+   "heading": "Words to remember",
+   "html": "<ul><li><b>Char array</b>: a fixed row of letter boxes.</li><li><b>Null character</b> <code>'\\0'</code>: the end mark of a char array.</li><li><b>String</b>: a stretchy row of letters. Needs <code>#include &lt;string&gt;</code>.</li><li><code>.length()</code>: how many letters.</li><li><b>getline</b>: reads a whole line, with spaces.</li></ul>"
+  }
+ ],
+ "practice": [
+  "Print the name <code>Riya</code> backwards, one letter at a time.",
+  "How many boxes does <code>char word[] = \"code\";</code> make? Why?",
+  "What is the length of <code>\"Hi there\"</code>?",
+  "Find the bug: a program uses <code>cin &gt;&gt; city;</code> and the user types <code>New Delhi</code>. What is stored, and what is the fix?"
+ ],
+ "answers": "1: <code>for (int i = n - 1; i &gt;= 0; i--) cout &lt;&lt; name[i];</code> where <code>n = name.length()</code>. It prints <code>ayiR</code> (see <code>9_reverse.cpp</code>). 2: 5 boxes: 4 letters and the end mark <code>'\\0'</code>. 3: 8 (the space counts). 4: only <code>New</code>, because cin stops at the space. Use <code>getline(cin, city);</code>"
+}
