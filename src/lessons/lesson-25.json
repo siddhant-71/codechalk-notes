@@ -1,0 +1,55 @@
+{
+ "n": 25,
+ "title": "References: a second name for the same box",
+ "sub": "One box, two names",
+ "big": "A reference is a second name for a box. One box, two names.",
+ "sections": [
+  {
+   "heading": "Key points",
+   "html": "<ol><li>A <b>reference</b> is a <b>second name</b> for a box that already exists. It is not a new box, and it does not copy the value.</li><li>Make one with <code>&amp;</code> after the type: <code>int&amp; s = score;</code></li><li>Change the reference, and you change the real box.</li><li><b>Rule 1:</b> a reference must get its box the moment you make it.</li><li><b>Rule 2:</b> once tied to a box, it stays with that box <b>forever</b>.</li><li>A reference parameter <code>int&amp; points</code> lets a function change your real variable. The call looks normal: <code>addBonus(score);</code></li><li>References can swap two values with <b>no stars</b> and no addresses to send.</li><li><code>const string&amp; name</code>: no copy, and no changes. Safe and fast for big things.</li><li><code>r = b;</code> copies b's value into r's box. It never moves r to b.</li></ol>"
+  },
+  {
+   "heading": "A second name for the same box",
+   "html": "<p>Your friend Robert is called Bob at home. Bob gets a haircut, so Robert has a new haircut too. Two names, one person. Or think of a school bag: your mum calls it the blue bag, you call it my bag. Only one bag.</p><div class=\"code\"><div class=\"ctitle\">p1_nickname.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int score = 50;\n    int&amp; s = score;         // s is a second name for score\n    cout &lt;&lt; score &lt;&lt; &quot; &quot; &lt;&lt; s &lt;&lt; endl;\n    s = 80;                 // we only touch s...\n    cout &lt;&lt; score &lt;&lt; endl;  // ...but score changes\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>50 50\n80</pre></div><table><tr><th>Box</th><th>Name tags</th><th>Value</th></tr><tr><td>one int box</td><td><code>score</code>, <code>s</code></td><td>80</td></tr></table>"
+  },
+  {
+   "heading": "Proof: the same address",
+   "html": "<div class=\"code\"><div class=\"ctitle\">p2_same_box.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int score = 50;\n    int&amp; s = score;\n    score = score + 5;               // change score...\n    cout &lt;&lt; s &lt;&lt; endl;               // ...s shows it\n    cout &lt;&lt; (&amp;s == &amp;score) &lt;&lt; endl;  // same address? 1 means true\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>55\n1</pre></div><p>Same address means same box. There is no second box anywhere.</p><p><b>Quick test:</b> <code>int a = 5; int&amp; r = a; r = r + 10;</code> What is <code>a</code>?</p><div class=\"code\"><div class=\"ctitle\">p3_think.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int a = 5;\n    int&amp; r = a;\n    r = r + 10;\n    cout &lt;&lt; a &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>15</pre></div>"
+  },
+  {
+   "heading": "Two rules for references",
+   "html": "<ol><li><b>Tie it at once.</b> A name tag needs something to stick to.</li></ol><div class=\"code\"><div class=\"ctitle\">x_no_box.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int&amp; r;  // a reference with no box\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">g++ says</div><pre>x_no_box.cpp:5:10: error: &#x27;r&#x27; declared as reference but not initialized</pre></div><ol start=\"2\"><li><b>It never moves.</b> Once tied to a box, it stays with that box forever. (See the big mistake below.)</li></ol>"
+  },
+  {
+   "heading": "References in functions",
+   "html": "<p>Normally a function gets a <b>copy</b> (a photocopy of your homework). With a reference parameter, it works on your <b>real</b> box.</p><div class=\"code\"><div class=\"ctitle\">p4_bonus.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nvoid addBonus(int&amp; points) {  // points is a second name for score\n    points = points + 10;\n}\n\nint main() {\n    int score = 50;\n    addBonus(score);          // a normal call: no &amp; or *\n    cout &lt;&lt; score &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>60</pre></div><p>Without the ampersand, <code>points</code> is just a copy:</p><div class=\"code\"><div class=\"ctitle\">p4b_bonus_copy.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nvoid addBonus(int points) {  // no &amp;: a copy\n    points = points + 10;\n}\n\nint main() {\n    int score = 50;\n    addBonus(score);\n    cout &lt;&lt; score &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>50</pre></div><p>One small sign, and a very different answer. The <code>&amp;</code> goes <b>only in the parameter</b>.</p>"
+  },
+  {
+   "heading": "Swapping, the easy way",
+   "html": "<div class=\"code\"><div class=\"ctitle\">p5_swap.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nvoid swapBoxes(int&amp; a, int&amp; b) {  // a = x, b = y (second names)\n    int temp = a;                 // temp = the empty cup\n    a = b;\n    b = temp;\n}\nint main() {\n    int x = 5, y = 9;\n    swapBoxes(x, y);\n    cout &lt;&lt; x &lt;&lt; &quot; &quot; &lt;&lt; y &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>9 5</pre></div><table><tr><th></th><th>Pointer version (lesson 24)</th><th>Reference version</th></tr><tr><td>Parameters</td><td><code>int* a, int* b</code></td><td><code>int&amp; a, int&amp; b</code></td></tr><tr><td>Inside</td><td><code>*a</code>, <code>*b</code></td><td><code>a</code>, <code>b</code> (no stars)</td></tr><tr><td>Call</td><td><code>swapBoxes(&amp;x, &amp;y)</code></td><td><code>swapBoxes(x, y)</code></td></tr></table>"
+  },
+  {
+   "heading": "Pointer or reference?",
+   "html": "<table><tr><th>Pointer</th><th>Reference</th></tr><tr><td>A sticky note with an address</td><td>A name tag on one box</td></tr><tr><td>Can move to a new box</td><td>Never moves</td></tr><tr><td>Needs a star to reach the value</td><td>Used just like the normal name</td></tr><tr><td>A box of its own, with its own address</td><td>Think of it as only a name</td></tr></table><p><b>Easy rule:</b> if a function must change your variable, use a reference. You will still need pointers later, for things like memory.</p>"
+  },
+  {
+   "heading": "const references: no copy, no changes",
+   "html": "<p>Passing a long string by value copies every letter. A reference makes no copy. Add <code>const</code> if you only want to <b>read</b> it.</p><div class=\"code\"><div class=\"ctitle\">p6_const_ref.cpp</div><pre>#include &lt;iostream&gt;\n#include &lt;string&gt;\nusing namespace std;\n\nvoid greet(const string&amp; name) {  // read-only second name\n    cout &lt;&lt; &quot;Hello, &quot; &lt;&lt; name &lt;&lt; &quot;!&quot; &lt;&lt; endl;\n}\n\nint main() {\n    string friendName = &quot;Riya&quot;;\n    greet(friendName);\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>Hello, Riya!</pre></div><p>If <code>greet</code> tried to change <code>name</code>, the compiler stops you:</p><div class=\"code\"><div class=\"ctitle\">x_const_change.cpp</div><pre>#include &lt;iostream&gt;\n#include &lt;string&gt;\nusing namespace std;\n\nvoid greet(const string&amp; name) {\n    name = &quot;Sam&quot;;  // not allowed: name is const\n    cout &lt;&lt; name &lt;&lt; endl;\n}\n\nint main() {\n    string friendName = &quot;Riya&quot;;\n    greet(friendName);\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">g++ says (first line)</div><pre>x_const_change.cpp:6:12: error: no match for &#x27;operator=&#x27; (operand types are &#x27;const std::string&#x27; ...</pre></div><p>For one small int, a copy is fine. For big things like long strings, a const reference saves a lot of work.</p>"
+  },
+  {
+   "heading": "Mistakes beginners make",
+   "html": "<div class=\"warn\"><p><b>Thinking a reference can move.</b></p><div class=\"code\"><div class=\"ctitle\">p7_mistake.cpp</div><pre>#include &lt;iostream&gt;\nusing namespace std;\n\nint main() {\n    int a = 5;\n    int b = 9;\n    int&amp; r = a;  // r is a second name for a\n    r = b;       // copies 9 into box a!\n    b = 100;     // only box b changes\n    cout &lt;&lt; a &lt;&lt; &quot; &quot; &lt;&lt; b &lt;&lt; endl;\n    return 0;\n}</pre></div><div class=\"code\"><div class=\"ctitle\">Output</div><pre>9 100</pre></div><p>Many beginners think <code>r = b;</code> moves the name r over to box b. But a reference <b>never moves</b>. r is still box a. So <code>r = b</code> just copies b's value, 9, into a. g++ gives <b>no error and no warning</b>: the code is legal, it just does something else. And r now holds 9, because r is a.</p></div><p>Remember: <code>r = b</code> means put b's value into r's box. It never means: now r is b.</p>"
+  },
+  {
+   "heading": "Words to remember",
+   "html": "<ul><li><b>Reference</b>: a second name for a box that already exists.</li><li><code>int&amp; r = a;</code>: r is a second name for a.</li><li><b>Reference parameter</b>: lets a function change your real variable.</li><li><b>const</b>: constant, cannot change.</li><li><code>const string&amp;</code>: read a big thing with no copy and no changes.</li></ul>"
+  }
+ ],
+ "practice": [
+  "<code>int a = 5; int&amp; r = a; r = r + 10;</code> What does <code>cout &lt;&lt; a;</code> print?",
+  "Write a function <code>void doubleIt(int&amp; n)</code> that doubles your variable. If <code>x</code> is 7, what is <code>x</code> after <code>doubleIt(x);</code>?",
+  "Why is <code>int&amp; r;</code> on its own an error?",
+  "<code>int a = 1, b = 2; int&amp; r = a; r = b; b = 3;</code> What are <code>a</code>, <code>b</code> and <code>r</code>?"
+ ],
+ "answers": "1: 15 (see <code>p3_think.cpp</code>). 2: <code>void doubleIt(int&amp; n) { n = n * 2; }</code>. x becomes 14. 3: a reference must get its box the moment you make it: 'r' declared as reference but not initialized. 4: a = 2, b = 3, r = 2 (r is still a; <code>r = b</code> only copied 2 into a)."
+}
